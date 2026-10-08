@@ -1,0 +1,6 @@
+==> Launching QEMU (timeout=1500.0s)
+==> Serial settled at 816783 bytes after 670.3s
+screendump reply: {"timestamp": {"seconds": 1781640096, "microseconds": 123161}, "event": "RTC_CHANGE", "data": {"offset": -1, "qom-path": "/machine/unattached/device[2]/rtc"}}
+{"timestamp": {"seconds": 1781640096, "m
+==> Wrote D:\AETHER\qemu\screen.png
+==> Done

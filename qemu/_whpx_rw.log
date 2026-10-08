@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @197s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4789:[  188.430804][    T1] init: Unable to move mount at '' to '/first_stage_ramdisk': Invalid argument
+4807:[  189.601407][    T1] init: InitFatalReboot: signal 6
+4849:[  194.429524][    T1] init:   #00 pc 00000000001ccdbc  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4851:[  194.475348][    T1] init:   #01 pc 000000000015c030  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4852:[  194.526505][    T1] init:   #02 pc 0000000000025ca0  /system/lib64/libbase.so (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4867:[  194.783401][   T55] init: Reboot ending, jumping to kernel
+4887:[  195.126057][    T1] init:   #03 pc 00000000000251a0  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+352) (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4892:[  195.223124][    T1] init:   #04 pc 00000000001d857c  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+--- last iter ---
+[dbt] #0x0000000004ba0000

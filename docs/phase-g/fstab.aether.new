@@ -1,0 +1,18 @@
+# fstab.aether — AETHER flat PMEM bring-up.
+# No dynamic super partitions, no A/B slotselect, no AVB, no encryption.
+# First-stage /system + /vendor mounts come from the hypervisor DT fstab
+# (/proc/device-tree/firmware/android/fstab); this file is read by
+# second-stage init / vold. Devices: /dev/block/pmem0 = system image,
+# /dev/block/pmem1 = vendor image. No userdata/metadata/misc partitions
+# are staged, so /data is a writable tmpfs and there is no FBE/metadata crypto.
+#
+# Format: <source>   <mount_point>   <fs_type>   <mount_options>   <fs_mgr_flags>
+
+# System partition — flat ext4 off the first PMEM device.
+/dev/block/pmem0   /system   ext4    ro,barrier=1,discard    wait,first_stage_mount
+
+# Vendor partition — flat ext4 off the second PMEM device.
+/dev/block/pmem1   /vendor   ext4    ro,barrier=1,discard    wait,first_stage_mount
+
+# Userdata — writable tmpfs, no encryption (no real userdata partition staged).
+tmpfs              /data     tmpfs   noatime,nosuid,nodev,noexec,rw    wait

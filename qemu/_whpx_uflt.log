@@ -1,0 +1,9 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @167s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+3494:[  145.909716][    T1] VFS: Mounted root (ext4 filesystem) readonly on device 259:0.
+4792:[stall] init: no syscall for 2M dispatches -- forcing diag dump
+--- last iter ---
+[dbt] #0x00000000049b0000

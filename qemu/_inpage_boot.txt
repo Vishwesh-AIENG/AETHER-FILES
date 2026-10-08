@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+(clean exit — no watchdog intervention)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+7490:[  559.441064][    T1] init: Command 'restorecon /postinstall' action=early-init (/system/etc/init/hw/init.rc:28) took 355ms and succeeded
+7500:[  560.701907][    T1] init: Command 'mkdir /acct/uid' action=early-init (/system/etc/init/hw/init.rc:30) took 1046ms and failed: mkdir() failed on /acct/uid: Read-only file system
+7503:[  561.066792][    T1] init: Command 'chown root system /dev/memcg/memory.pressure_level' action=early-init (/system/etc/init/hw/init.rc:33) took 107ms and succeeded
+7506:[  561.449981][    T1] init: Command 'chmod 0040 /dev/memcg/memory.pressure_level' action=early-init (/system/etc/init/hw/init.rc:34) took 158ms and succeeded
+7525:[  564.134056][    T1] init: Command 'mkdir /dev/memcg/apps/ 0755 system system' action=early-init (/system/etc/init/hw/init.rc:36) took 2476ms and succeeded
+7549:[  567.942611][    T1] init: Command 'mkdir /dev/net 0755 root root' action=early-init (/system/etc/init/hw/init.rc:41) took 1309ms and succeeded
+7562:[  569.531133][    T1] init: Command 'symlink ../tun /dev/net/tun' action=early-init (/system/etc/init/hw/init.rc:42) took 1471ms and succeeded
+7578:[  571.821608][    T1] init: Command 'mkdir /linkerconfig/bootstrap 0755' action=early-init (/system/etc/init/hw/init.rc:54) took 1755ms and succeeded
+--- last iter ---
+[dbt] #0x000000000d290000

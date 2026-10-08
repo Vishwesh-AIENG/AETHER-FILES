@@ -1,0 +1,21 @@
+---
+name: phase-g-dbt-atomic-store-audit-clean
+description: "keystore2 varying-SIGSEGV — 4-agent + manual audit verdict; live DBT atomic/store/SIMD/W-form paths all CORRECT; lower_atomic.rs is DEAD; keystore2 crash is likely RO-/data env, not a miscompile"
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 9cacf9ad-18f9-4930-870c-8e108713751b
+---
+
+2026-06-29. keystore2 (Rust+crypto+binder) crash-loops SIGSEGV at VARYING PC+FAR, no UD2 — classic silent-heap-corruption signature. Per the RULE ([[rule-codebase-review-not-multiboot]]) ran 4 code-review agents (2 groups of 2) over the suspect subsystems, then verified the top leads myself by reading the live code. VERDICT: **the live DBT paths are all correct.** Do NOT re-hunt keystore2 in the DBT lowering.
+
+- **Atomics: CORRECT.** Live path = `dbt.rs:453 → IntLower::lower_block_with_pc` (lower_int.rs). `backend/lower_atomic.rs` is **DEAD** (never called — verified). One agent's "W-form atomics ignore size → 8-byte access + upper-32 leak" smoking gun was IN THAT DEAD FILE. The LIVE arms (lower_int.rs LoadExclusive 2142, StoreExclusive 2176, AtomicRmw 2322, AtomicCas 2375) honor `*size`/`ty` via `emit_w_load`/`emit_w_store` (zero-extend W-form) and AtomicCas has an explicit width-correct compare (already-fixed qspinlock/SLUB atomic_t bug, documented inline). CAS writes old value back to Rs correctly. STXR always-success(0) is CORRECT on single-vCPU.
+- **Stores: CORRECT.** Addressing scale/extend/writeback, STP pair, width, spill-safety (addr_in + src_in), cross-page scatter — all verified, exec-proven.
+- **SIMD/crypto: CORRECT or fail-loud.** AES/PMULL2/SHA256 implemented + correct (algebraically verified). Unimplemented NEON forms are UD2 (fail-loud) — excluded by "no UD2" symptom. `lower_simd.rs` (SimdLower) is also DEAD; live SIMD = lower_simd_ctx.rs + the GPR-copy family in lower_int.rs.
+- **W-form integer: CORRECT.** ReadGpr sf=false zero-extends at source; shifts/EXTR/MUL/DIV/CLZ/CLS/REV/bitfield all width-correct. `WriteGpr{sf:false}` in-place `emit_mov_rr32(rs,rs)` (lower_int.rs:2806) PROVEN safe (half-open liveness intervals + every W-write site passes a fresh single-use value) — recommended 1-mov non-mutating hardening anyway (deferred to next build).
+
+**Latent (not the current cause):** `addr_in` (lower_int.rs:261) returns `Some(gpr()→RAX)` for an UNASSIGNED address (never None), so the caller `else{ud2}` branches are dead; a real regalloc use-tracking miss on an address → RAX-deref → varying SIGSEGV. Benign IFF regalloc assigns every used value (it should). Converting to UD2 would break the empty-alloc structural tests — needs a production-vs-test distinction if ever pursued.
+
+**Most likely real cause of keystore2 crashes:** RO `/data`. keystore2's DB is `/data/misc/keystore`; `/data` was an empty dir on RO system.raw with no mount (same root cause as the apexd wedge — see [[phase-g-tbl-multireg-t12187]]). The 2026-06-28 image fix (aether_metadata.rc: tmpfs /metadata + /data in on early-init) makes /data writable → should fix keystore2 too. Booting to confirm.
+
+**★★★ CORRECTION 2026-07-03 — the "atomics CLEAN" verdict was INCOMPLETE: it audited the LOWERING (lower_int.rs atomic arms — genuinely clean) but MISSED the LIFT stage.** A Fable 5 lift/mod.rs review found a SEVERE systematic bug: ALL 9 exclusive/acq-rel/LSE-atomic lift arms (Ldxr/Stxr/Ldar/Ldapr/Stlr/Cas/Casp/LdAtomicRmw/Swp) lift the BASE register with `read_reg(rn,true)` instead of `read_reg_or_sp` → `ReadGpr{reg:31}`→xor→0, so `[SP]`-based atomics read address 0 (NULL). clang emits `[sp]`-based atomics for stack-local std::atomic at frame offset 0 → PERVASIVE. **This is a strong alternative root cause for the keystore2/binder varying-PC SIGSEGVs — a NULL deref blamed on the app, NOT (or in addition to) the RO-/data theory.** Also found: CMP SP,#imm compares 0 (L2), LDR/STR B/H FP→GPR clobber (L3), AND/ORR/EOR SP,#imm write-discarded (L4). Fixes = read_reg→read_reg_or_sp (mechanical). See docs/phase-g/fable5-lift-review.md + [[phase-g-tbl-multireg-t12187]]. LESSON: "audit the lowering" ≠ "audit the whole DBT path" — the lift stage (reg-31 SP-vs-XZR context) is a distinct silent-bug surface the earlier audits never covered.

@@ -1,0 +1,12 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @167s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+[dbt] block UNSAFE -> inject undef at pc=0x0000007fb65231f8 iter=0x00000000047f2624 cnt=0x0000000000000000
+[dbt] block UNSAFE -> inject undef at pc=0x0000007fb65231f8 iter=0x00000000048ed2a1 cnt=0x0000000000000001
+--- init / panic / mount ---
+3481:[  145.998207][    T1] EXT4-fs (pmem0): mounted filesystem without journal. Quota mode: none.
+3482:[  146.020180][    T1] VFS: Mounted root (ext4 filesystem) readonly on device 259:0.
+4797:[  187.604607][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004
+--- last iter ---
+[dbt] #0x00000000048f0000

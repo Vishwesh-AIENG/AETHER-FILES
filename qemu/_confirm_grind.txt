@@ -1,0 +1,7 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+INFINITE_LOOP iter=[dbt] #0x0000000028c10000 (+659357696 dispatches, no kernel/init output 300s) @335s — killed qemu
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+--- last iter ---
+[dbt] #0x0000000028c80000

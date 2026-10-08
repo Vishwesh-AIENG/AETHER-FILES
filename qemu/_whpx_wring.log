@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @182s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4775:[  185.410729][    T1] init: Cannot create /first_stage_ramdisk/system/bin: Read-only file system
+4793:[  186.569172][    T1] init: InitFatalReboot: signal 6
+4832:[  190.649385][    T1] init:   #00 pc 00000000001ccdbc  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4833:[  190.689236][    T1] init:   #01 pc 000000000015c030  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4834:[  190.730580][    T1] init:   #02 pc 0000000000025ca0  /system/lib64/libbase.so (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4837:[  190.849535][    T1] init:   #03 pc 00000000000251a0  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+352) (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4838:[  190.894505][    T1] init:   #04 pc 0000000000189da0  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4841:[  190.977620][    T1] init: Reboot ending, jumping to kernel
+--- last iter ---
+[dbt] #0x0000000004a30000

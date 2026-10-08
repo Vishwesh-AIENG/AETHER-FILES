@@ -1,0 +1,15 @@
+=== STEP 1 START 18:27:59 ===
+grep: Makefile: No such file or directory
+grep: Makefile: No such file or directory
+grep: Makefile: No such file or directory
+[tc] /root/aarch64--glibc--stable-2024.02-1/bin/aarch64-buildroot-linux-gnu-gcc
+[apt] installing build deps...
+Processing triggers for install-info (7.1-3build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+[apt] done
+[git] cloning kernel source from local bare repo...
+fatal: destination path '/root/gki-src' already exists and is not an empty directory.
+fatal: not a git repository (or any of the parent directories): .git
+[ver]   
+[tree] Makefile= arch/arm64=
+STEP1_DONE

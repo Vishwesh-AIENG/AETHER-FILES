@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git -C /d/AETHER config user.name)",
+      "Bash(git -C /d/AETHER config user.email)",
+      "Bash(git -C /d/AETHER status)",
+      "Bash(git -C /d/AETHER add HARDWARE_VALIDATION.md qemu/run-x86.sh .gitignore)",
+      "Bash(git -C /d/AETHER commit -m ' *)",
+      "Bash(cargo +nightly check -Z build-std=core,compiler_builtins -Z build-std-features=compiler-builtins-mem --target aarch64-unknown-uefi -p hypervisor)",
+      "Bash(cmd.exe /c \"cargo --version\")",
+      "Bash(cmd.exe)",
+      "Bash(ls \"/c/Users/VAJRA/.cargo/bin/\" 2>&1 | head -20)",
+      "Bash(mkdir -p /tmp/fake-aosp && echo 'set PATH=%USERPROFILE%\\\\.cargo\\\\bin;%PATH% && cargo run -q -p aether-install -- --prepare-aosp-tree=D:\\\\AETHER\\\\target\\\\fake-aosp' | cmd.exe 2>&1 | tail -60)",
+      "Bash(bash tools/aosp-device-port/scripts/check-drift.sh)",
+      "PowerShell(cargo +nightly *)",
+      "PowerShell(cargo test *)",
+      "Bash(python tools/dva.py 0xffffffc0081f2980 90)",
+      "Bash(powershell -Command \"Start-Process cmd -Verb RunAs -ArgumentList '/c echo # Copyright \\(c\\) 1993-2009 Microsoft Corp. > C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts && echo. >> C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts && echo # localhost name resolution is handled within DNS itself. >> C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts && echo \t127.0.0.1       localhost >> C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts && echo \t::1             localhost >> C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts && ipconfig /flushdns && pause'\")",
+      "Bash(powershell -Command \"Start-Process -FilePath 'C:\\\\Users\\\\VAJRA\\\\fix_hosts.bat' -Verb RunAs -Wait\")"
+    ]
+  }
+}

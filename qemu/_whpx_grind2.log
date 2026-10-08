@@ -1,0 +1,8 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @197s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+2523:[stall] init: no syscall for 2M dispatches -- forcing diag dump
+--- last iter ---
+[dbt] #0x0000000003e30000

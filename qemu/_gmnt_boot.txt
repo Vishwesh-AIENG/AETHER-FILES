@@ -1,0 +1,14 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @91s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+3672: 181.239593][    T1] Run /init as init process
+4230:[  183.243348][    T1] init: init first stage started!
+4235:[  183.387860][    T1] init: Unable to open /lib/modules, skipping module loading.
+4238:[  183.643903][    T1] init: Copied ramdisk prop to /second_stage_resources/system/etc/ramdisk/build.prop
+4255:[  184.048084][    T1] init: Switching root to '/first_stage_ramdisk'
+4257:[  184.112980][    T1] init: Unable to move mount at '' to '/first_stage_ramdisk': Invalid argument
+4258:[  184.135849][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+--- last iter ---
+[dbt] #0x00000000047c0000

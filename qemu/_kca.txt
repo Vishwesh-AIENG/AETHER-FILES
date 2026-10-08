@@ -1,0 +1,135 @@
+
+/root/gki-src/out/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+ffffffc00831a600 <kmem_cache_alloc>:
+ffffffc00831a600:	d503233f 	paciasp
+ffffffc00831a604:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+ffffffc00831a608:	d5384102 	mrs	x2, sp_el0
+ffffffc00831a60c:	910003fd 	mov	x29, sp
+ffffffc00831a610:	a90153f3 	stp	x19, x20, [sp, #16]
+ffffffc00831a614:	aa0003f3 	mov	x19, x0
+ffffffc00831a618:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffffffc00831a61c:	2a0103f6 	mov	w22, w1
+ffffffc00831a620:	a90363f7 	stp	x23, x24, [sp, #48]
+ffffffc00831a624:	aa1e03f7 	mov	x23, x30
+ffffffc00831a628:	d50320ff 	xpaclri
+ffffffc00831a62c:	a9046bf9 	stp	x25, x26, [sp, #64]
+ffffffc00831a630:	b25963d9 	orr	x25, x30, #0xffffff8000000000
+ffffffc00831a634:	f9431c43 	ldr	x3, [x2, #1592]
+ffffffc00831a638:	f90037e3 	str	x3, [sp, #104]
+ffffffc00831a63c:	d2800003 	mov	x3, #0x0                   	// #0
+ffffffc00831a640:	b7b8005e 	tbnz	x30, #55, ffffffc00831a648 <kmem_cache_alloc+0x48>
+ffffffc00831a644:	9249bfd9 	and	x25, x30, #0xff80007fffffffff
+ffffffc00831a648:	b000a918 	adrp	x24, ffffffc00983b000 <cpuset_memory_pressure_enabled>
+ffffffc00831a64c:	b9476f14 	ldr	w20, [x24, #1900]
+ffffffc00831a650:	b9401e7a 	ldr	w26, [x19, #28]
+ffffffc00831a654:	aa1303e0 	mov	x0, x19
+ffffffc00831a658:	0a1402d4 	and	w20, w22, w20
+ffffffc00831a65c:	f90033ff 	str	xzr, [sp, #96]
+ffffffc00831a660:	2a1403e1 	mov	w1, w20
+ffffffc00831a664:	97fea50f 	bl	ffffffc0082c3aa0 <should_failslab>
+ffffffc00831a668:	35000fa0 	cbnz	w0, ffffffc00831a85c <kmem_cache_alloc+0x25c>
+ffffffc00831a66c:	14000061 	b	ffffffc00831a7f0 <kmem_cache_alloc+0x1f0>
+ffffffc00831a670:	37b00074 	tbnz	w20, #22, ffffffc00831a67c <kmem_cache_alloc+0x7c>
+ffffffc00831a674:	b9400a60 	ldr	w0, [x19, #8]
+ffffffc00831a678:	36d00bc0 	tbz	w0, #26, ffffffc00831a7f0 <kmem_cache_alloc+0x1f0>
+ffffffc00831a67c:	94008c91 	bl	ffffffc00833d8c0 <get_obj_cgroup_from_current>
+ffffffc00831a680:	aa0003f5 	mov	x21, x0
+ffffffc00831a684:	b4000b60 	cbz	x0, ffffffc00831a7f0 <kmem_cache_alloc+0x1f0>
+ffffffc00831a688:	b9401a62 	ldr	w2, [x19, #24]
+ffffffc00831a68c:	2a1403e1 	mov	w1, w20
+ffffffc00831a690:	91002042 	add	x2, x2, #0x8
+ffffffc00831a694:	94008e7b 	bl	ffffffc00833e080 <obj_cgroup_charge>
+ffffffc00831a698:	35000de0 	cbnz	w0, ffffffc00831a854 <kmem_cache_alloc+0x254>
+ffffffc00831a69c:	f9002bfb 	str	x27, [sp, #80]
+ffffffc00831a6a0:	b4001613 	cbz	x19, ffffffc00831a960 <kmem_cache_alloc+0x360>
+ffffffc00831a6a4:	d503201f 	nop
+ffffffc00831a6a8:	f90033ff 	str	xzr, [sp, #96]
+ffffffc00831a6ac:	f9400260 	ldr	x0, [x19]
+ffffffc00831a6b0:	d538d082 	mrs	x2, tpidr_el1
+ffffffc00831a6b4:	8b020003 	add	x3, x0, x2
+ffffffc00831a6b8:	f9400461 	ldr	x1, [x3, #8]
+ffffffc00831a6bc:	f9400863 	ldr	x3, [x3, #16]
+ffffffc00831a6c0:	f8626800 	ldr	x0, [x0, x2]
+ffffffc00831a6c4:	f90033e0 	str	x0, [sp, #96]
+ffffffc00831a6c8:	f100007f 	cmp	x3, #0x0
+ffffffc00831a6cc:	fa401804 	ccmp	x0, #0x0, #0x4, ne	// ne = any
+ffffffc00831a6d0:	54001360 	b.eq	ffffffc00831a93c <kmem_cache_alloc+0x33c>  // b.none
+ffffffc00831a6d4:	b9402a64 	ldr	w4, [x19, #40]
+ffffffc00831a6d8:	f9406e74 	ldr	x20, [x19, #216]
+ffffffc00831a6dc:	8b040003 	add	x3, x0, x4
+ffffffc00831a6e0:	d5384102 	mrs	x2, sp_el0
+ffffffc00831a6e4:	f8646804 	ldr	x4, [x0, x4]
+ffffffc00831a6e8:	aa0203e0 	mov	x0, x2
+ffffffc00831a6ec:	b9401042 	ldr	w2, [x2, #16]
+ffffffc00831a6f0:	dac00c63 	rev	x3, x3
+ffffffc00831a6f4:	ca040294 	eor	x20, x20, x4
+ffffffc00831a6f8:	11000442 	add	w2, w2, #0x1
+ffffffc00831a6fc:	ca030294 	eor	x20, x20, x3
+ffffffc00831a700:	b9001002 	str	w2, [x0, #16]
+ffffffc00831a704:	97ffe50b 	bl	ffffffc008313b30 <__kern_my_cpu_offset>
+ffffffc00831a708:	91008023 	add	x3, x1, #0x20
+ffffffc00831a70c:	f9400264 	ldr	x4, [x19]
+ffffffc00831a710:	f94033e5 	ldr	x5, [sp, #96]
+ffffffc00831a714:	8b000084 	add	x4, x4, x0
+ffffffc00831a718:	1400007a 	b	ffffffc00831a900 <kmem_cache_alloc+0x300>
+ffffffc00831a71c:	aa0503e0 	mov	x0, x5
+ffffffc00831a720:	aa1403e2 	mov	x2, x20
+ffffffc00831a724:	aa0103e6 	mov	x6, x1
+ffffffc00831a728:	48207c82 	casp	x0, x1, x2, x3, [x4]
+ffffffc00831a72c:	ca050000 	eor	x0, x0, x5
+ffffffc00831a730:	ca060021 	eor	x1, x1, x6
+ffffffc00831a734:	aa010000 	orr	x0, x0, x1
+ffffffc00831a738:	aa0003fb 	mov	x27, x0
+ffffffc00831a73c:	d5384100 	mrs	x0, sp_el0
+ffffffc00831a740:	f9400801 	ldr	x1, [x0, #16]
+ffffffc00831a744:	d1000421 	sub	x1, x1, #0x1
+ffffffc00831a748:	b9001001 	str	w1, [x0, #16]
+ffffffc00831a74c:	b4000801 	cbz	x1, ffffffc00831a84c <kmem_cache_alloc+0x24c>
+ffffffc00831a750:	f9400800 	ldr	x0, [x0, #16]
+ffffffc00831a754:	b40007c0 	cbz	x0, ffffffc00831a84c <kmem_cache_alloc+0x24c>
+ffffffc00831a758:	b5fffabb 	cbnz	x27, ffffffc00831a6ac <kmem_cache_alloc+0xac>
+ffffffc00831a75c:	b9402a60 	ldr	w0, [x19, #40]
+ffffffc00831a760:	f8a06a90 	prfm	pstl1keep, [x20, x0]
+ffffffc00831a764:	f94033e0 	ldr	x0, [sp, #96]
+ffffffc00831a768:	d503201f 	nop
+ffffffc00831a76c:	d503201f 	nop
+ffffffc00831a770:	f9402660 	ldr	x0, [x19, #72]
+ffffffc00831a774:	b4000d80 	cbz	x0, ffffffc00831a924 <kmem_cache_alloc+0x324>
+ffffffc00831a778:	b9476f14 	ldr	w20, [x24, #1900]
+ffffffc00831a77c:	0a1402d4 	and	w20, w22, w20
+ffffffc00831a780:	2a1403e2 	mov	w2, w20
+ffffffc00831a784:	aa1503e1 	mov	x1, x21
+ffffffc00831a788:	910183e4 	add	x4, sp, #0x60
+ffffffc00831a78c:	aa1303e0 	mov	x0, x19
+ffffffc00831a790:	d2800023 	mov	x3, #0x1                   	// #1
+ffffffc00831a794:	97fff237 	bl	ffffffc008317070 <memcg_slab_post_alloc_hook>
+ffffffc00831a798:	f9402bfb 	ldr	x27, [sp, #80]
+ffffffc00831a79c:	f94033f4 	ldr	x20, [sp, #96]
+ffffffc00831a7a0:	aa1703fe 	mov	x30, x23
+ffffffc00831a7a4:	d50320ff 	xpaclri
+ffffffc00831a7a8:	9249bfc1 	and	x1, x30, #0xff80007fffffffff
+ffffffc00831a7ac:	b6b8005e 	tbz	x30, #55, ffffffc00831a7b4 <kmem_cache_alloc+0x1b4>
+ffffffc00831a7b0:	b25963c1 	orr	x1, x30, #0xffffff8000000000
+ffffffc00831a7b4:	d503201f 	nop
+ffffffc00831a7b8:	d5384100 	mrs	x0, sp_el0
+ffffffc00831a7bc:	f94037e2 	ldr	x2, [sp, #104]
+ffffffc00831a7c0:	f9431c01 	ldr	x1, [x0, #1592]
+ffffffc00831a7c4:	eb010042 	subs	x2, x2, x1
+ffffffc00831a7c8:	d2800001 	mov	x1, #0x0                   	// #0
+ffffffc00831a7cc:	54000d01 	b.ne	ffffffc00831a96c <kmem_cache_alloc+0x36c>  // b.any
+ffffffc00831a7d0:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffffffc00831a7d4:	aa1403e0 	mov	x0, x20
+ffffffc00831a7d8:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffffffc00831a7dc:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffffffc00831a7e0:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ffffffc00831a7e4:	a8c77bfd 	ldp	x29, x30, [sp], #112
+ffffffc00831a7e8:	d50323bf 	autiasp
+ffffffc00831a7ec:	d65f03c0 	ret
+ffffffc00831a7f0:	d2800015 	mov	x21, #0x0                   	// #0
+ffffffc00831a7f4:	f9002bfb 	str	x27, [sp, #80]
+ffffffc00831a7f8:	17ffffaa 	b	ffffffc00831a6a0 <kmem_cache_alloc+0xa0>
+ffffffc00831a7fc:	9000af40 	adrp	x0, ffffffc009902000 <partial_attr+0x8>

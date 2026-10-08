@@ -1,0 +1,6 @@
+==> Launching QEMU (timeout=2400.0s)
+==> Hard timeout 2400.0s reached
+screendump reply: {"timestamp": {"seconds": 1781439221, "microseconds": 50666}, "event": "RTC_CHANGE", "data": {"offset": -1, "qom-path": "/machine/unattached/device[2]/rtc"}}
+{"timestamp": {"seconds": 1781439221, "mi
+==> Wrote D:\AETHER\qemu\screen.png
+==> Done

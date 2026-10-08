@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+(clean exit — no watchdog intervention)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4329:[  191.178153][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/pmem0
+4333:[  191.824255][    T1] EXT4-fs (pmem0): mounted filesystem without journal. Quota mode: none.
+4334:[  191.853695][    T1] init: [libfs_mgr] __mount(source=/dev/block/pmem0,target=/system,type=ext4)=0: Success
+4337:[  192.097279][    T1] init: Switching root to '/system'
+4340:[  192.518911][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/pmem1
+4343:[  192.927060][    T1] EXT4-fs (pmem1): mounted filesystem without journal. Quota mode: none.
+4344:[  192.956841][    T1] init: [libfs_mgr] __mount(source=/dev/block/pmem1,target=/vendor,type=ext4)=0: Success
+4355:[  194.212905][    T1] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+--- last iter ---
+[dbt] #0x0000000004ec0000

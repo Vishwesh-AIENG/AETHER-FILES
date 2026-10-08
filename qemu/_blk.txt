@@ -1,0 +1,31 @@
+
+/tmp/blk.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	d2869b69 	mov	x9, #0x34db                	// #13531
+   4:	b0fff260 	adrp	x0, 0xffffffffffe4d000
+   8:	911e4800 	add	x0, x0, #0x792
+   c:	f2baf6c9 	movk	x9, #0xd7b6, lsl #16
+  10:	f2dbd049 	movk	x9, #0xde82, lsl #32
+  14:	f2e86369 	movk	x9, #0x431b, lsl #48
+  18:	9b497d08 	smulh	x8, x8, x9
+  1c:	9352fd09 	asr	x9, x8, #18
+  20:	8b48fd28 	add	x8, x9, x8, lsr #63
+  24:	9e220100 	scvtf	s0, x8
+  28:	52a88f48 	mov	w8, #0x447a0000            	// #1148846080
+  2c:	1e270101 	fmov	s1, w8
+  30:	910023e8 	add	x8, sp, #0x8
+  34:	1e211800 	fdiv	s0, s0, s1
+  38:	1e22c000 	fcvt	d0, s0
+  3c:	94043f6e 	bl	0x10fdf4
+  40:	3cc083e0 	ldur	q0, [sp, #8]
+  44:	f9400fe8 	ldr	x8, [sp, #24]
+  48:	3d800be0 	str	q0, [sp, #32]
+  4c:	f9001be8 	str	x8, [sp, #48]
+  50:	17ffffa2 	b	0xfffffffffffffed8
+  54:	94043dc0 	bl	0x10f754
+  58:	aa0003fa 	mov	x26, x0
+  5c:	b9400015 	ldr	w21, [x0]

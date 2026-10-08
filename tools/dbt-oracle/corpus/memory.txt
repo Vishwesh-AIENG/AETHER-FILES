@@ -1,0 +1,50 @@
+# dbt-oracle memory corpus — proves the flat (MMU-off) load/store path.
+#
+# The scratch region is allocated by the harness; its host base is the flat
+# guest VA. `rebase 2` means the seeded value of x2 is a scratch OFFSET that the
+# harness adds the real base to (so both the DBT soft-MMU window and the
+# reference RefMem address the same bytes). Diff covers GPRs + memory bytes.
+
+block str_then_ldr
+  pc 0x1000
+  mem_size 64
+  rebase 2                 # x2 holds a scratch offset -> rebased to host base
+  x2 0x10                  # base + 0x10 is the target address
+  x0 0xdeadbeefcafef00d    # value to store
+  # STR X0, [X2]          = 0xF9000040
+  # LDR X1, [X2]          = 0xF9400041
+  insn 0xF9000040 0xF9400041
+end
+
+block strb_zero_extend_ldrb
+  pc 0x2000
+  mem_size 32
+  rebase 3
+  x3 0x8
+  x0 0x00000000000000AB    # low byte 0xAB
+  # STRB W0,[X3]  = 0x39000060
+  # LDRB W1,[X3]  = 0x39400061   (zero-extends -> x1 = 0xAB)
+  insn 0x39000060 0x39400061
+end
+
+block ldrsw_sign_extend
+  pc 0x3000
+  mem_size 32
+  rebase 4
+  x4 0x0
+  # Seed a 32-bit 0xFFFFFFFF at offset 0 so LDRSW sign-extends to 0xFFFF..FFFF
+  mem 0 ffffffff
+  # LDRSW X1,[X4]  = 0xB9800081
+  insn 0xB9800081
+end
+
+block ldr_q_vector
+  pc 0x4000
+  mem_size 64
+  rebase 5
+  x5 0x10
+  # Seed 16 bytes at offset 0x10 (LE): low64=0x0807060504030201 hi64=0x100f...
+  mem 16 0102030405060708090a0b0c0d0e0f10
+  # LDR Q0,[X5]  = 0x3DC000A0   (Rn=5 in bits [9:5])
+  insn 0x3DC000A0
+end

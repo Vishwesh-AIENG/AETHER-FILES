@@ -1,0 +1,37 @@
+---
+name: m4b-design-blueprint-pointer
+description: Where the M4b implementation blueprint lives + how to start M4b next session
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: d96e1e3d-2e7a-43cf-8af1-9151f976b2b7
+---
+
+M4b (the path to a real GKI kernel reaching `init` on the x86 Ryzen) was DESIGNED via an Opus design workflow at the end of the 2026-05-29 session (context was filling, so implementation is next session).
+
+**The canonical M4b blueprint** (dependency-ordered sub-milestones M4b-1.., each with files/change/host-test/on-silicon-proof, critical path = MMU walker) is in the workflow task output:
+`C:\Users\VAJRA\AppData\Local\Temp\claude\D--AETHER\d96e1e3d-2e7a-43cf-8af1-9151f976b2b7\tasks\wtfvvuhrz.output`
+(run id wf_4a3ce8ce-3ff). The `spec` field is the synthesized blueprint; `reports[0..2]` are the MMU-walker / platform / exceptions+SIMD+closeout design details. Read it first thing next session. If that temp file is gone, re-run the design workflow (script saved under the session workflows/scripts dir as m4b-design-*.js).
+
+**M4b scope (the gate is the MMU walker):**
+1. Software ARM64 MMU page-table walker — when SCTLR_EL1.M=1, translate guest VA via TTBR0/1_EL1 + TCR_EL1 + MAIR_EL1 (4KB/4-level descriptors) to guest PA (== host PA in the ~0xAC400000 handoff window). Recommended integration: a hypervisor helper `mmu_xlate(ctx, va, is_write, size) -> host_pa` (with a software TLB) that Load/Store/fetch CALL when M=1 (flat when M=0); fault path sets a pending Data Abort. Sysreg side-effects (MSR SCTLR/TTBR/TCR + TLBI) flush the TLB. This is THE blocker: kernel dies at __enable_mmu without it. [[x86-jit-execution-engine-missing]]
+2. GICv3 (GICD/GICR via MMIO/NPF + ICC_* via sysreg model), ARM generic timer (CNTVCT_EL0 -> RDTSC scaled to 24MHz; CNTV_CVAL/CTL stored), PSCI (HVC #0: PSCI_VERSION=0x10000, CPU_ON denied for single-core first).
+3. Exception injection via VBAR_EL1: set SPSR/ELR/ESR/FAR, pc=VBAR+offset, EL1h — driven by a pending-exception flag the dispatcher checks after each block (SVC, Data/Instruction Abort from the walker).
+4. SIMD/FP minimal: FMOV/LDR-STR-Q/FADD/FMUL/MOVI (V regs at [R15+0x128]) -> x86 SSE; the kernel + bionic memcpy/memset NEON paths.
+5. Feed real GKI kernel through the dispatch loop; grind [dbt] TranslateFail / [idt] #PF / Data-Abort diagnostics until init.
+6. M4a carry-overs (do FIRST — low risk): real Adcs/Sbcs carry-in (add emit_bt_mem: BT [R15+0x108],29 -> CF, then ADC/SBB, then build_nzcv); real CCmp (branched: eval cond -> cmp+build_nzcv OR store literal nzcv_if_false<<28); hoist boot_x86 block byte-gate into dbt::block_is_safe_to_enter(host_va,len) and call it at the svm.rs/vtx.rs production NPF Resume site (currently only the boot_x86 proof loops CALL translated code; M4b real execution must gate there too).
+
+**CONDENSED BLUEPRINT (from the synthesis — start here; full detail in the task file).**
+Order: M4b-1 → M4b-2 (critical path) → M4b-3 (interleave w/ 2) → M4b-4 → M4b-5.
+GROUNDING DELTAS the design corrected: guest RAM base = STAGED_BOOT_IMG_PA = **0x8000_0000** (window HANDOFF_REGION_SIZE ≤1 GiB; 0xAC40_0000 is a sub-offset). Decoder variants: `IccSreEl1`/`IccIar1El1`/`CntvctEl0`/`CntvCtlEl0`/`CntvCvalEl0`/`CntvTvalEl0`; TLBI = `DecodedInsn::SysTlbi{op1,crm,op2,rt}`. Sysreg slots 0..55 used, **56..62 FREE**, 63 sink. CTX_U64S=229, no struct grow needed. guest-PA==host-PA in the handoff window (read PTEs via read_volatile(gpa as *const u64), mirror svm::npt_lookup_host_pa). Dispatch reads pc from M2_REGFILE[PC_SLOT=32]; enter_host_block CALLs with R15=ctx, saves Win64 nonvolatiles.
+
+- **M4b-1 (do first, low-risk):** encode.rs add emit_bt_mem(base,disp,bit)=`0F BA /4 ib`, emit_adc_rr64=REX.W 0x11, emit_sbb_rr64=REX.W 0x19, emit_cmp_r64_imm32, patch_rel32. lower_int Adcs/Sbcs: load operands, emit_bt_mem(R15,NZCV_DISP,29) to seed CF from ARM C, mov rd,ra, adc/sbb, store_dest (preserves CF, before build_nzcv), build_nzcv. CCmp: mov SCRATCH0,[R15+NZCV]; emit_arm_cond_to_bool; test; jz→false-path(store nzcv_if_false<<28); true-path(cmp+build_nzcv(SUB)); patch both. dbt.rs add `pub fn block_is_safe_to_enter(host_va,len)->bool` (len!=0 && last==0xC3 && no 0F 0B); replace the 2 inline gates in boot_x86 + gate svm.rs/vtx.rs NPF Resume (Terminate if unsafe). Host tests + on-silicon ADCS-carry+CCMP proof.
+- **M4b-2a (walker, no JIT change):** new aether-translator/src/runtime/mmu.rs (no_std,no alloc). context.rs pending-fault ABI in free sysreg slots: PEND_PENDING=idx56, PEND_FAR=idx57, PEND_ESR=idx58 (byte disp 0x328+idx*8) — LOCK this ABI (seam with M4b-3). walk(ctx,va,is_write): VA[55]→TTBR1(idx2)/TTBR0(idx1), 4KB granule 4-level, index (va>>(12+9*(3-lvl)))&0x1FF, table base desc&0x0000FFFFFFFFF000, bit0=valid bit1=table/block, leaf OA L3=4K/L2=2M/L1=1G, bit10=AF(0→fault), bit7=AP[2] RO(write+RO→perm fault). extern "C" aether_mmu_xlate(ctx,va,is_write,size)->u64: if SCTLR(idx0)&1==0 return va (flat); else 256-entry direct-mapped TLB→walk; fault→write PEND_*+return sentinel 0. aether_mmu_tlbi/flush_all. Host tests: 4K/2M/1G walks, AF/RO/invalid faults, VA[55] select, M-gate, TLB.
+- **M4b-2b (Load/Store always-CALL):** lower_int Load/Store emit emit_mmu_xlate_call (new emit_call_abs, helper host VA baked imm64; helper in identity-mapped low BSS). Save block-live GPRs, Win64 args RDI=R15/RSI=addr/RDX=is_write/RCX=size, CALL, test rax,rax; jz fault_exit(early RET→dispatch sees PEND), restore, mov rd,[rax]/store. Byte-gate stays valid. Host+silicon: MSR SCTLR=1;ISB;LDR through a built page table → correct value.
+- **M4b-2c (fetch through walker):** boot_amd loop + svm NPF: if SCTLR.M, walk pc (exec perm PXN/UXN+AF)→fetch_gpa before npt_read_guest_window; fault→inject I-Abort. **Block-cache key stays the VA pc.** DONE = real GKI survives __enable_mmu.
+- **M4b-2d (TLBI + side-effects):** lift SysTlbi→IrOp::TlbInval{kind}→CALL aether_mmu_tlbi. MSR to TTBR0/1/TCR/MAIR → CALL flush_all + invalidate JIT block cache (VA→x86 stale). VMALLE1/ALLE1 flush whole TLB+block cache.
+- **M4b-3 (exceptions, interleave w/ 2 — walker fault NEEDS it):** dispatcher checks PEND_PENDING after each block; if set, inject: SPSR_EL1=PSTATE, ELR_EL1=faulting pc, ESR_EL1=syndrome (SVC/Data-Abort/Inst-Abort encodings), FAR_EL1=PEND_FAR, pc=VBAR_EL1(idx6)+offset(0x000 sync/0x080 IRQ/EL1h SP sel), clear PEND. SVC/HVC terminators set PEND too.
+- **M4b-4 (platform, after MMU):** GICD/GICR via MMIO/NPF→mmio_emu (accept writes, sane reads, no real delivery yet); ICC_* via sysreg model (storage+sane reads); CNTVCT_EL0→special-cased Mrs to RDTSC scaled to CNTFRQ=24MHz; CNTV_CVAL/CTL stored; PSCI via HVC#0: PSCI_VERSION=0x10000, CPU_ON denied (single-core first).
+- **M4b-5:** feed real GKI through dispatch loop; grind [dbt] TranslateFail / [idt] #PF / Data-Abort diagnostics to init.
+
+**PLAYBOOK for M4b (user-mandated, non-negotiable):** per sub-milestone — design (if non-trivial) → implement in dependency order → host-test (execute emitted x86 via tests/at_exec_proof.rs RWX harness) → **adversarial-review workflow (3 lenses → GO/NO-GO)** → fix must-fixes → add on-silicon proof program to boot_amd → **verify before any silicon boot or USB staging** → stage final. No pre-discounting. Ultracode/workflows when toggled on. Engine is silicon-proven through M4a, so M4b is platform+coverage work surfacing as precise on-screen diagnostics, not unknowns.

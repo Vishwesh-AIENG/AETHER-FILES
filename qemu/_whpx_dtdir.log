@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @90s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4257:[  183.259519][    T1] init: Unable to open /lib/modules, skipping module loading.
+4267:[  183.911721][    T1] init: Switching root to '/first_stage_ramdisk'
+4270:[  184.047316][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+4272:[  184.103423][    T1] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+4275:[  184.395433][    T1] init: [libfstab] ReadDefaultFstab(): failed to find device default fstab
+4278:[  184.422441][    T1] init: Failed to create FirstStageMount : failed to read default fstab for first stage mount
+4280:[  184.478761][    T1] init: FirstStageMount not available
+4281:[  184.496425][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+--- last iter ---
+[dbt] #0x00000000047e0000

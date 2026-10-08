@@ -1,0 +1,13 @@
+Cloning into 'gki-src'...
+error: invalid path 'drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git status'
+and retry with 'git restore --source=HEAD :/'
+
+CLONE_RC=128
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0 148.8M   0 87943   0     0 68411     0   0:38:01  0:00:01  0:38:00 68438  1 148.8M   1  2601k   0     0  1177k     0   0:02:09  0:00:02  0:02:07  1177k 10 148.8M  10 16578k   0     0  5161k     0   0:00:29  0:00:03  0:00:26  5161k 19 148.8M  19 30296k   0     0  7197k     0   0:00:21  0:00:04  0:00:17  7198k 30 148.8M  30 45976k   0     0  8826k     0   0:00:17  0:00:05  0:00:12  9284k 39 148.8M  39 60703k   0     0  9745k     0   0:00:15  0:00:06  0:00:09 12260k 50 148.8M  50 77695k   0     0 10677k     0   0:00:14  0:00:07  0:00:07 14823k 61 148.8M  61 94468k   0     0 11377k     0   0:00:13  0:00:08  0:00:05 15299k 71 148.8M  71 107.1M   0     0 11857k     0   0:00:12  0:00:09  0:00:03 15747k 82 148.8M  82 122.9M   0     0 12318k     0   0:00:12  0:00:10  0:00:02 15951k 91 148.8M  91 136.6M   0     0 12421k     0   0:00:12  0:00:11  0:00:01 15730k100 148.8M 100 148.8M   0     0 12600k     0   0:00:12  0:00:12 --:--:-- 15505k
+TC_RC=0
+-rw-r--r-- 1 VAJRA 197609 156060191 Jun 17 12:22 _aarch64_tc.tar.bz2

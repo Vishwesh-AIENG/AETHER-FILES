@@ -1,0 +1,9 @@
+magic=1f8b0800
+=== fstab ===
+fstab.aether
+=== etc / first_stage / snapuserd ===
+init
+system/etc/ramdisk
+system/etc/ramdisk/build.prop
+=== total entries ===
+17

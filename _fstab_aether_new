@@ -1,0 +1,10 @@
+# fstab.aether — AETHER bring-up mount table (x86 DBT / pmem0 single-image).
+#
+# The shipping AOSP fstab used slotselect+logical+avb (real-device A/B + dynamic
+# super + AVB). AETHER's bring-up image is a single ext4 /system staged into a
+# PMEM region (/dev/block/pmem0) — no super partition, no A/B, AVB done
+# structurally by the hypervisor. So first-stage init mounts /system DIRECTLY off
+# pmem0. (Matches the DT /firmware/android/fstab override in kernel.rs.)
+#
+# Format: <source>   <mount_point>   <fs_type>   <mount_options>   <fs_mgr_flags>
+/dev/block/pmem0    /system    ext4    ro,barrier=1    wait,first_stage_mount

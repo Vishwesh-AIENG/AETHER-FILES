@@ -1,0 +1,2868 @@
+
+/mnt/art/lib64/libopenjdkjvm.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000010000 <JVM_Open@@Base-0x30>:
+   10000:	d503201f 	nop
+   10004:	1007ffe0 	adr	x0, 20000 <memset@plt+0xcf30>
+   10008:	14000afa 	b	12bf0 <__cxa_finalize@plt>
+   1000c:	00000000 	udf	#0
+   10010:	d65f03c0 	ret
+	...
+   10020:	17fffffc 	b	10010 <JVM_Open@@Base-0x20>
+	...
+
+0000000000010030 <JVM_Open@@Base>:
+   10030:	d10183ff 	sub	sp, sp, #0x60
+   10034:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10038:	f90013f9 	str	x25, [sp, #32]
+   1003c:	a9035ff8 	stp	x24, x23, [sp, #48]
+   10040:	a90457f6 	stp	x22, x21, [sp, #64]
+   10044:	a9054ff4 	stp	x20, x19, [sp, #80]
+   10048:	910043fd 	add	x29, sp, #0x10
+   1004c:	d53bd058 	mrs	x24, tpidr_el0
+   10050:	2a0203f3 	mov	w19, w2
+   10054:	2a0103f5 	mov	w21, w1
+   10058:	f9401708 	ldr	x8, [x24, #40]
+   1005c:	aa0003f4 	mov	x20, x0
+   10060:	f90007e8 	str	x8, [sp, #8]
+   10064:	368000a1 	tbz	w1, #16, 10078 <JVM_Open@@Base+0x48>
+   10068:	528000c0 	mov	w0, #0x6                   	// #6
+   1006c:	aa1f03e1 	mov	x1, xzr
+   10070:	94000ae4 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   10074:	370003e0 	tbnz	w0, #0, 100f0 <JVM_Open@@Base+0xc0>
+   10078:	120f7aa8 	and	w8, w21, #0xfffeffff
+   1007c:	320d0115 	orr	w21, w8, #0x80000
+   10080:	aa1403e0 	mov	x0, x20
+   10084:	2a1503e1 	mov	w1, w21
+   10088:	2a1303e2 	mov	w2, w19
+   1008c:	94000b8d 	bl	12ec0 <open@plt>
+   10090:	3100041f 	cmn	w0, #0x1
+   10094:	540000c1 	b.ne	100ac <JVM_Open@@Base+0x7c>  // b.any
+   10098:	94000aea 	bl	12c40 <__errno@plt>
+   1009c:	b9400008 	ldr	w8, [x0]
+   100a0:	7100111f 	cmp	w8, #0x4
+   100a4:	54fffee0 	b.eq	10080 <JVM_Open@@Base+0x50>  // b.none
+   100a8:	14000003 	b	100b4 <JVM_Open@@Base+0x84>
+   100ac:	36f800c0 	tbz	w0, #31, 100c4 <JVM_Open@@Base+0x94>
+   100b0:	94000ae4 	bl	12c40 <__errno@plt>
+   100b4:	b9400008 	ldr	w8, [x0]
+   100b8:	7100451f 	cmp	w8, #0x11
+   100bc:	12800c68 	mov	w8, #0xffffff9c            	// #-100
+   100c0:	5a9f0100 	csinv	w0, w8, wzr, eq	// eq = none
+   100c4:	f9401708 	ldr	x8, [x24, #40]
+   100c8:	f94007e9 	ldr	x9, [sp, #8]
+   100cc:	eb09011f 	cmp	x8, x9
+   100d0:	54000501 	b.ne	10170 <JVM_Open@@Base+0x140>  // b.any
+   100d4:	a9454ff4 	ldp	x20, x19, [sp, #80]
+   100d8:	a94457f6 	ldp	x22, x21, [sp, #64]
+   100dc:	a9435ff8 	ldp	x24, x23, [sp, #48]
+   100e0:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   100e4:	f94013f9 	ldr	x25, [sp, #32]
+   100e8:	910183ff 	add	sp, sp, #0x60
+   100ec:	d65f03c0 	ret
+   100f0:	94000ad4 	bl	12c40 <__errno@plt>
+   100f4:	aa0003f6 	mov	x22, x0
+   100f8:	b9400019 	ldr	w25, [x0]
+   100fc:	d503201f 	nop
+   10100:	70f96421 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   10104:	910003e0 	mov	x0, sp
+   10108:	528009e2 	mov	w2, #0x4f                  	// #79
+   1010c:	528000c3 	mov	w3, #0x6                   	// #6
+   10110:	aa1f03e4 	mov	x4, xzr
+   10114:	12800005 	mov	w5, #0xffffffff            	// #-1
+   10118:	94000abe 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   1011c:	910003e0 	mov	x0, sp
+   10120:	94000ac0 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   10124:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   10128:	91354021 	add	x1, x1, #0xd50
+   1012c:	528006c2 	mov	w2, #0x36                  	// #54
+   10130:	940009b8 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   10134:	aa0003f7 	mov	x23, x0
+   10138:	aa1403e0 	mov	x0, x20
+   1013c:	94000bc9 	bl	13060 <strlen@plt>
+   10140:	aa0003e2 	mov	x2, x0
+   10144:	aa1703e0 	mov	x0, x23
+   10148:	aa1403e1 	mov	x1, x20
+   1014c:	940009b1 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   10150:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   10154:	912ea021 	add	x1, x1, #0xba8
+   10158:	52800042 	mov	w2, #0x2                   	// #2
+   1015c:	940009ad 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   10160:	910003e0 	mov	x0, sp
+   10164:	94000ab3 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   10168:	b90002d9 	str	w25, [x22]
+   1016c:	17ffffc3 	b	10078 <JVM_Open@@Base+0x48>
+   10170:	94000bd4 	bl	130c0 <__stack_chk_fail@plt>
+	...
+   10180:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   10184:	f9000bf3 	str	x19, [sp, #16]
+   10188:	910003fd 	mov	x29, sp
+   1018c:	b9400013 	ldr	w19, [x0]
+   10190:	94000aac 	bl	12c40 <__errno@plt>
+   10194:	b9000013 	str	w19, [x0]
+   10198:	f9400bf3 	ldr	x19, [sp, #16]
+   1019c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   101a0:	d65f03c0 	ret
+	...
+
+00000000000101b0 <JVM_Close@@Base>:
+   101b0:	14000aa8 	b	12c50 <close@plt>
+	...
+
+00000000000101c0 <JVM_Read@@Base>:
+   101c0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   101c4:	a90157f6 	stp	x22, x21, [sp, #16]
+   101c8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   101cc:	910003fd 	mov	x29, sp
+   101d0:	aa0103f3 	mov	x19, x1
+   101d4:	2a0003f4 	mov	w20, w0
+   101d8:	93407c55 	sxtw	x21, w2
+   101dc:	d503201f 	nop
+   101e0:	2a1403e0 	mov	w0, w20
+   101e4:	aa1303e1 	mov	x1, x19
+   101e8:	aa1503e2 	mov	x2, x21
+   101ec:	92800003 	mov	x3, #0xffffffffffffffff    	// #-1
+   101f0:	94000b38 	bl	12ed0 <__read_chk@plt>
+   101f4:	aa0003f6 	mov	x22, x0
+   101f8:	b100041f 	cmn	x0, #0x1
+   101fc:	540000a1 	b.ne	10210 <JVM_Read@@Base+0x50>  // b.any
+   10200:	94000a90 	bl	12c40 <__errno@plt>
+   10204:	b9400008 	ldr	w8, [x0]
+   10208:	7100111f 	cmp	w8, #0x4
+   1020c:	54fffea0 	b.eq	101e0 <JVM_Read@@Base+0x20>  // b.none
+   10210:	2a1603e0 	mov	w0, w22
+   10214:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10218:	a94157f6 	ldp	x22, x21, [sp, #16]
+   1021c:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10220:	d65f03c0 	ret
+	...
+
+0000000000010230 <JVM_Write@@Base>:
+   10230:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10234:	a90157f6 	stp	x22, x21, [sp, #16]
+   10238:	a9024ff4 	stp	x20, x19, [sp, #32]
+   1023c:	910003fd 	mov	x29, sp
+   10240:	aa0103f3 	mov	x19, x1
+   10244:	2a0003f4 	mov	w20, w0
+   10248:	93407c55 	sxtw	x21, w2
+   1024c:	d503201f 	nop
+   10250:	2a1403e0 	mov	w0, w20
+   10254:	aa1303e1 	mov	x1, x19
+   10258:	aa1503e2 	mov	x2, x21
+   1025c:	92800003 	mov	x3, #0xffffffffffffffff    	// #-1
+   10260:	94000b20 	bl	12ee0 <__write_chk@plt>
+   10264:	aa0003f6 	mov	x22, x0
+   10268:	b100041f 	cmn	x0, #0x1
+   1026c:	540000a1 	b.ne	10280 <JVM_Write@@Base+0x50>  // b.any
+   10270:	94000a74 	bl	12c40 <__errno@plt>
+   10274:	b9400008 	ldr	w8, [x0]
+   10278:	7100111f 	cmp	w8, #0x4
+   1027c:	54fffea0 	b.eq	10250 <JVM_Write@@Base+0x20>  // b.none
+   10280:	2a1603e0 	mov	w0, w22
+   10284:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10288:	a94157f6 	ldp	x22, x21, [sp, #16]
+   1028c:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10290:	d65f03c0 	ret
+	...
+
+00000000000102a0 <JVM_Lseek@@Base>:
+   102a0:	14000a70 	b	12c60 <lseek64@plt>
+	...
+
+00000000000102b0 <JVM_RawMonitorCreate@@Base>:
+   102b0:	d10103ff 	sub	sp, sp, #0x40
+   102b4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   102b8:	a90257f6 	stp	x22, x21, [sp, #32]
+   102bc:	a9034ff4 	stp	x20, x19, [sp, #48]
+   102c0:	910043fd 	add	x29, sp, #0x10
+   102c4:	d53bd056 	mrs	x22, tpidr_el0
+   102c8:	52800500 	mov	w0, #0x28                  	// #40
+   102cc:	f94016c8 	ldr	x8, [x22, #40]
+   102d0:	f90007e8 	str	x8, [sp, #8]
+   102d4:	94000a67 	bl	12c70 <malloc@plt>
+   102d8:	aa0003f3 	mov	x19, x0
+   102dc:	b40002e0 	cbz	x0, 10338 <JVM_RawMonitorCreate@@Base+0x88>
+   102e0:	aa1303e0 	mov	x0, x19
+   102e4:	aa1f03e1 	mov	x1, xzr
+   102e8:	94000a66 	bl	12c80 <pthread_mutex_init@plt>
+   102ec:	34000120 	cbz	w0, 10310 <JVM_RawMonitorCreate@@Base+0x60>
+   102f0:	2a0003f5 	mov	w21, w0
+   102f4:	94000a53 	bl	12c40 <__errno@plt>
+   102f8:	aa0003f4 	mov	x20, x0
+   102fc:	b9000015 	str	w21, [x0]
+   10300:	528000c0 	mov	w0, #0x6                   	// #6
+   10304:	aa1f03e1 	mov	x1, xzr
+   10308:	94000a3e 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   1030c:	37000400 	tbnz	w0, #0, 1038c <JVM_RawMonitorCreate@@Base+0xdc>
+   10310:	f94016c8 	ldr	x8, [x22, #40]
+   10314:	f94007e9 	ldr	x9, [sp, #8]
+   10318:	eb09011f 	cmp	x8, x9
+   1031c:	540006e1 	b.ne	103f8 <JVM_RawMonitorCreate@@Base+0x148>  // b.any
+   10320:	aa1303e0 	mov	x0, x19
+   10324:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   10328:	a94257f6 	ldp	x22, x21, [sp, #32]
+   1032c:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   10330:	910103ff 	add	sp, sp, #0x40
+   10334:	d65f03c0 	ret
+   10338:	d503201f 	nop
+   1033c:	70f95241 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   10340:	910003e0 	mov	x0, sp
+   10344:	52801102 	mov	w2, #0x88                  	// #136
+   10348:	528000c3 	mov	w3, #0x6                   	// #6
+   1034c:	aa1f03e4 	mov	x4, xzr
+   10350:	12800005 	mov	w5, #0xffffffff            	// #-1
+   10354:	94000a2f 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   10358:	910003e0 	mov	x0, sp
+   1035c:	94000a31 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   10360:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   10364:	91397821 	add	x1, x1, #0xe5e
+   10368:	528003c2 	mov	w2, #0x1e                  	// #30
+   1036c:	94000929 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   10370:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   10374:	912ca021 	add	x1, x1, #0xb28
+   10378:	52800022 	mov	w2, #0x1                   	// #1
+   1037c:	94000925 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   10380:	910003e0 	mov	x0, sp
+   10384:	94000a2b 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   10388:	17ffffd6 	b	102e0 <JVM_RawMonitorCreate@@Base+0x30>
+   1038c:	b9400295 	ldr	w21, [x20]
+   10390:	d503201f 	nop
+   10394:	70f94f81 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   10398:	910003e0 	mov	x0, sp
+   1039c:	52801122 	mov	w2, #0x89                  	// #137
+   103a0:	528000c3 	mov	w3, #0x6                   	// #6
+   103a4:	aa1f03e4 	mov	x4, xzr
+   103a8:	2a1503e5 	mov	w5, w21
+   103ac:	94000a19 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   103b0:	910003e0 	mov	x0, sp
+   103b4:	94000a1b 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   103b8:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   103bc:	913be821 	add	x1, x1, #0xefa
+   103c0:	52800242 	mov	w2, #0x12                  	// #18
+   103c4:	94000913 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   103c8:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   103cc:	91369c21 	add	x1, x1, #0xda7
+   103d0:	52800182 	mov	w2, #0xc                   	// #12
+   103d4:	9400090f 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   103d8:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   103dc:	91308821 	add	x1, x1, #0xc22
+   103e0:	52800282 	mov	w2, #0x14                  	// #20
+   103e4:	9400090b 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   103e8:	910003e0 	mov	x0, sp
+   103ec:	94000a11 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   103f0:	b9000295 	str	w21, [x20]
+   103f4:	17ffffc7 	b	10310 <JVM_RawMonitorCreate@@Base+0x60>
+   103f8:	94000b32 	bl	130c0 <__stack_chk_fail@plt>
+   103fc:	00000000 	udf	#0
+
+0000000000010400 <JVM_RawMonitorDestroy@@Base>:
+   10400:	d10103ff 	sub	sp, sp, #0x40
+   10404:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10408:	a90257f6 	stp	x22, x21, [sp, #32]
+   1040c:	a9034ff4 	stp	x20, x19, [sp, #48]
+   10410:	910043fd 	add	x29, sp, #0x10
+   10414:	d53bd056 	mrs	x22, tpidr_el0
+   10418:	aa0003f3 	mov	x19, x0
+   1041c:	f94016c8 	ldr	x8, [x22, #40]
+   10420:	f90007e8 	str	x8, [sp, #8]
+   10424:	94000a1b 	bl	12c90 <pthread_mutex_destroy@plt>
+   10428:	34000120 	cbz	w0, 1044c <JVM_RawMonitorDestroy@@Base+0x4c>
+   1042c:	2a0003f5 	mov	w21, w0
+   10430:	94000a04 	bl	12c40 <__errno@plt>
+   10434:	aa0003f4 	mov	x20, x0
+   10438:	b9000015 	str	w21, [x0]
+   1043c:	528000c0 	mov	w0, #0x6                   	// #6
+   10440:	aa1f03e1 	mov	x1, xzr
+   10444:	940009ef 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   10448:	37000180 	tbnz	w0, #0, 10478 <JVM_RawMonitorDestroy@@Base+0x78>
+   1044c:	aa1303e0 	mov	x0, x19
+   10450:	94000a14 	bl	12ca0 <free@plt>
+   10454:	f94016c8 	ldr	x8, [x22, #40]
+   10458:	f94007e9 	ldr	x9, [sp, #8]
+   1045c:	eb09011f 	cmp	x8, x9
+   10460:	54000421 	b.ne	104e4 <JVM_RawMonitorDestroy@@Base+0xe4>  // b.any
+   10464:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   10468:	a94257f6 	ldp	x22, x21, [sp, #32]
+   1046c:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   10470:	910103ff 	add	sp, sp, #0x40
+   10474:	d65f03c0 	ret
+   10478:	b9400295 	ldr	w21, [x20]
+   1047c:	d503201f 	nop
+   10480:	70f94821 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   10484:	910003e0 	mov	x0, sp
+   10488:	52801202 	mov	w2, #0x90                  	// #144
+   1048c:	528000c3 	mov	w3, #0x6                   	// #6
+   10490:	aa1f03e4 	mov	x4, xzr
+   10494:	2a1503e5 	mov	w5, w21
+   10498:	940009de 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   1049c:	910003e0 	mov	x0, sp
+   104a0:	940009e0 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   104a4:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   104a8:	91278021 	add	x1, x1, #0x9e0
+   104ac:	528002a2 	mov	w2, #0x15                  	// #21
+   104b0:	940008d8 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   104b4:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   104b8:	91369c21 	add	x1, x1, #0xda7
+   104bc:	52800182 	mov	w2, #0xc                   	// #12
+   104c0:	940008d4 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   104c4:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   104c8:	9127d821 	add	x1, x1, #0x9f6
+   104cc:	528002a2 	mov	w2, #0x15                  	// #21
+   104d0:	940008d0 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   104d4:	910003e0 	mov	x0, sp
+   104d8:	940009d6 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   104dc:	b9000295 	str	w21, [x20]
+   104e0:	17ffffdb 	b	1044c <JVM_RawMonitorDestroy@@Base+0x4c>
+   104e4:	94000af7 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+00000000000104f0 <JVM_RawMonitorEnter@@Base>:
+   104f0:	140009f0 	b	12cb0 <pthread_mutex_lock@plt>
+	...
+
+0000000000010500 <JVM_RawMonitorExit@@Base>:
+   10500:	d10103ff 	sub	sp, sp, #0x40
+   10504:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10508:	f90013f5 	str	x21, [sp, #32]
+   1050c:	a9034ff4 	stp	x20, x19, [sp, #48]
+   10510:	910043fd 	add	x29, sp, #0x10
+   10514:	d53bd055 	mrs	x21, tpidr_el0
+   10518:	f94016a8 	ldr	x8, [x21, #40]
+   1051c:	f90007e8 	str	x8, [sp, #8]
+   10520:	940009e8 	bl	12cc0 <pthread_mutex_unlock@plt>
+   10524:	34000120 	cbz	w0, 10548 <JVM_RawMonitorExit@@Base+0x48>
+   10528:	2a0003f4 	mov	w20, w0
+   1052c:	940009c5 	bl	12c40 <__errno@plt>
+   10530:	aa0003f3 	mov	x19, x0
+   10534:	b9000014 	str	w20, [x0]
+   10538:	528000c0 	mov	w0, #0x6                   	// #6
+   1053c:	aa1f03e1 	mov	x1, xzr
+   10540:	940009b0 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   10544:	37000140 	tbnz	w0, #0, 1056c <JVM_RawMonitorExit@@Base+0x6c>
+   10548:	f94016a8 	ldr	x8, [x21, #40]
+   1054c:	f94007e9 	ldr	x9, [sp, #8]
+   10550:	eb09011f 	cmp	x8, x9
+   10554:	54000421 	b.ne	105d8 <JVM_RawMonitorExit@@Base+0xd8>  // b.any
+   10558:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   1055c:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   10560:	f94013f5 	ldr	x21, [sp, #32]
+   10564:	910103ff 	add	sp, sp, #0x40
+   10568:	d65f03c0 	ret
+   1056c:	b9400274 	ldr	w20, [x19]
+   10570:	d503201f 	nop
+   10574:	70f94081 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   10578:	910003e0 	mov	x0, sp
+   1057c:	52801362 	mov	w2, #0x9b                  	// #155
+   10580:	528000c3 	mov	w3, #0x6                   	// #6
+   10584:	aa1f03e4 	mov	x4, xzr
+   10588:	2a1403e5 	mov	w5, w20
+   1058c:	940009a1 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   10590:	910003e0 	mov	x0, sp
+   10594:	940009a3 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   10598:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   1059c:	9133c421 	add	x1, x1, #0xcf1
+   105a0:	52800282 	mov	w2, #0x14                  	// #20
+   105a4:	9400089b 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   105a8:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   105ac:	91369c21 	add	x1, x1, #0xda7
+   105b0:	52800182 	mov	w2, #0xc                   	// #12
+   105b4:	94000897 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   105b8:	d0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   105bc:	91383021 	add	x1, x1, #0xe0c
+   105c0:	52800242 	mov	w2, #0x12                  	// #18
+   105c4:	94000893 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   105c8:	910003e0 	mov	x0, sp
+   105cc:	94000999 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   105d0:	b9000274 	str	w20, [x19]
+   105d4:	17ffffdd 	b	10548 <JVM_RawMonitorExit@@Base+0x48>
+   105d8:	94000aba 	bl	130c0 <__stack_chk_fail@plt>
+   105dc:	00000000 	udf	#0
+
+00000000000105e0 <JVM_NativePath@@Base>:
+   105e0:	d65f03c0 	ret
+	...
+
+00000000000105f0 <JVM_GetLastErrorString@@Base>:
+   105f0:	34000361 	cbz	w1, 1065c <JVM_GetLastErrorString@@Base+0x6c>
+   105f4:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   105f8:	f9000bf5 	str	x21, [sp, #16]
+   105fc:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10600:	910003fd 	mov	x29, sp
+   10604:	2a0103f4 	mov	w20, w1
+   10608:	aa0003f3 	mov	x19, x0
+   1060c:	9400098d 	bl	12c40 <__errno@plt>
+   10610:	93407e95 	sxtw	x21, w20
+   10614:	b9400000 	ldr	w0, [x0]
+   10618:	aa1303e1 	mov	x1, x19
+   1061c:	aa1503e2 	mov	x2, x21
+   10620:	940009ac 	bl	12cd0 <__gnu_strerror_r@plt>
+   10624:	eb13001f 	cmp	x0, x19
+   10628:	540000e0 	b.eq	10644 <JVM_GetLastErrorString@@Base+0x54>  // b.none
+   1062c:	aa0003e1 	mov	x1, x0
+   10630:	aa1303e0 	mov	x0, x19
+   10634:	aa1503e2 	mov	x2, x21
+   10638:	94000a9e 	bl	130b0 <strncpy@plt>
+   1063c:	8b34c268 	add	x8, x19, w20, sxtw
+   10640:	381ff11f 	sturb	wzr, [x8, #-1]
+   10644:	aa1303e0 	mov	x0, x19
+   10648:	94000a86 	bl	13060 <strlen@plt>
+   1064c:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10650:	f9400bf5 	ldr	x21, [sp, #16]
+   10654:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10658:	d65f03c0 	ret
+   1065c:	2a1f03e0 	mov	w0, wzr
+   10660:	d65f03c0 	ret
+	...
+
+0000000000010670 <jio_fprintf@@Base>:
+   10670:	d10483ff 	sub	sp, sp, #0x120
+   10674:	a9107bfd 	stp	x29, x30, [sp, #256]
+   10678:	a9114ffc 	stp	x28, x19, [sp, #272]
+   1067c:	910403fd 	add	x29, sp, #0x100
+   10680:	a90893e3 	stp	x3, x4, [sp, #136]
+   10684:	910003ea 	mov	x10, sp
+   10688:	f90043e2 	str	x2, [sp, #128]
+   1068c:	928005eb 	mov	x11, #0xffffffffffffffd0    	// #-48
+   10690:	a9099be5 	stp	x5, x6, [sp, #152]
+   10694:	910083a9 	add	x9, x29, #0x20
+   10698:	f90057e7 	str	x7, [sp, #168]
+   1069c:	9102014a 	add	x10, x10, #0x80
+   106a0:	ad0007e0 	stp	q0, q1, [sp]
+   106a4:	f2dff00b 	movk	x11, #0xff80, lsl #32
+   106a8:	ad010fe2 	stp	q2, q3, [sp, #32]
+   106ac:	d100c3a2 	sub	x2, x29, #0x30
+   106b0:	ad0217e4 	stp	q4, q5, [sp, #64]
+   106b4:	ad031fe6 	stp	q6, q7, [sp, #96]
+   106b8:	d53bd053 	mrs	x19, tpidr_el0
+   106bc:	f9401668 	ldr	x8, [x19, #40]
+   106c0:	6f00e400 	movi	v0.2d, #0x0
+   106c4:	f81f83a8 	stur	x8, [x29, #-8]
+   106c8:	910203e8 	add	x8, sp, #0x80
+   106cc:	9100c108 	add	x8, x8, #0x30
+   106d0:	ad3d83a0 	stp	q0, q0, [x29, #-80]
+   106d4:	a93c2faa 	stp	x10, x11, [x29, #-64]
+   106d8:	a93b23a9 	stp	x9, x8, [x29, #-80]
+   106dc:	ad7d87a0 	ldp	q0, q1, [x29, #-80]
+   106e0:	ad3e87a0 	stp	q0, q1, [x29, #-48]
+   106e4:	9400097f 	bl	12ce0 <vfprintf@plt>
+   106e8:	f9401668 	ldr	x8, [x19, #40]
+   106ec:	f85f83a9 	ldur	x9, [x29, #-8]
+   106f0:	eb09011f 	cmp	x8, x9
+   106f4:	540000a1 	b.ne	10708 <jio_fprintf@@Base+0x98>  // b.any
+   106f8:	a9514ffc 	ldp	x28, x19, [sp, #272]
+   106fc:	a9507bfd 	ldp	x29, x30, [sp, #256]
+   10700:	910483ff 	add	sp, sp, #0x120
+   10704:	d65f03c0 	ret
+   10708:	94000a6e 	bl	130c0 <__stack_chk_fail@plt>
+   1070c:	00000000 	udf	#0
+
+0000000000010710 <jio_vfprintf@@Base>:
+   10710:	d10143ff 	sub	sp, sp, #0x50
+   10714:	a9037bfd 	stp	x29, x30, [sp, #48]
+   10718:	f90023f3 	str	x19, [sp, #64]
+   1071c:	9100c3fd 	add	x29, sp, #0x30
+   10720:	d53bd053 	mrs	x19, tpidr_el0
+   10724:	f9401668 	ldr	x8, [x19, #40]
+   10728:	f81f83a8 	stur	x8, [x29, #-8]
+   1072c:	ad400440 	ldp	q0, q1, [x2]
+   10730:	910003e2 	mov	x2, sp
+   10734:	ad0007e0 	stp	q0, q1, [sp]
+   10738:	9400096a 	bl	12ce0 <vfprintf@plt>
+   1073c:	f9401668 	ldr	x8, [x19, #40]
+   10740:	f85f83a9 	ldur	x9, [x29, #-8]
+   10744:	eb09011f 	cmp	x8, x9
+   10748:	540000a1 	b.ne	1075c <jio_vfprintf@@Base+0x4c>  // b.any
+   1074c:	a9437bfd 	ldp	x29, x30, [sp, #48]
+   10750:	f94023f3 	ldr	x19, [sp, #64]
+   10754:	910143ff 	add	sp, sp, #0x50
+   10758:	d65f03c0 	ret
+   1075c:	94000a59 	bl	130c0 <__stack_chk_fail@plt>
+
+0000000000010760 <JVM_Sync@@Base>:
+   10760:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   10764:	a9014ff4 	stp	x20, x19, [sp, #16]
+   10768:	910003fd 	mov	x29, sp
+   1076c:	2a0003f3 	mov	w19, w0
+   10770:	2a1303e0 	mov	w0, w19
+   10774:	9400095f 	bl	12cf0 <fsync@plt>
+   10778:	2a0003f4 	mov	w20, w0
+   1077c:	3100041f 	cmn	w0, #0x1
+   10780:	540000a1 	b.ne	10794 <JVM_Sync@@Base+0x34>  // b.any
+   10784:	9400092f 	bl	12c40 <__errno@plt>
+   10788:	b9400008 	ldr	w8, [x0]
+   1078c:	7100111f 	cmp	w8, #0x4
+   10790:	54ffff00 	b.eq	10770 <JVM_Sync@@Base+0x10>  // b.none
+   10794:	2a1403e0 	mov	w0, w20
+   10798:	a9414ff4 	ldp	x20, x19, [sp, #16]
+   1079c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   107a0:	d65f03c0 	ret
+	...
+
+00000000000107b0 <JVM_FindLibraryEntry@@Base>:
+   107b0:	14000954 	b	12d00 <dlsym@plt>
+	...
+
+00000000000107c0 <JVM_CurrentTimeMillis@@Base>:
+   107c0:	d10103ff 	sub	sp, sp, #0x40
+   107c4:	a9027bfd 	stp	x29, x30, [sp, #32]
+   107c8:	f9001bf3 	str	x19, [sp, #48]
+   107cc:	910083fd 	add	x29, sp, #0x20
+   107d0:	d53bd053 	mrs	x19, tpidr_el0
+   107d4:	910023e0 	add	x0, sp, #0x8
+   107d8:	f9401668 	ldr	x8, [x19, #40]
+   107dc:	aa1f03e1 	mov	x1, xzr
+   107e0:	f81f83a8 	stur	x8, [x29, #-8]
+   107e4:	a900ffff 	stp	xzr, xzr, [sp, #8]
+   107e8:	9400094a 	bl	12d10 <gettimeofday@plt>
+   107ec:	a940a7e8 	ldp	x8, x9, [sp, #8]
+   107f0:	f940166a 	ldr	x10, [x19, #40]
+   107f4:	f85f83ab 	ldur	x11, [x29, #-8]
+   107f8:	eb0b015f 	cmp	x10, x11
+   107fc:	540001c1 	b.ne	10834 <JVM_CurrentTimeMillis@@Base+0x74>  // b.any
+   10800:	d29ef9ea 	mov	x10, #0xf7cf                	// #63439
+   10804:	f2bc6a6a 	movk	x10, #0xe353, lsl #16
+   10808:	f2d374aa 	movk	x10, #0x9ba5, lsl #32
+   1080c:	f2e4188a 	movk	x10, #0x20c4, lsl #48
+   10810:	9b4a7d29 	smulh	x9, x9, x10
+   10814:	52807d0a 	mov	w10, #0x3e8                 	// #1000
+   10818:	9347fd2b 	asr	x11, x9, #7
+   1081c:	8b49fd69 	add	x9, x11, x9, lsr #63
+   10820:	9b0a2500 	madd	x0, x8, x10, x9
+   10824:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   10828:	f9401bf3 	ldr	x19, [sp, #48]
+   1082c:	910103ff 	add	sp, sp, #0x40
+   10830:	d65f03c0 	ret
+   10834:	94000a23 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000010840 <JVM_GetNanoTimeAdjustment@@Base>:
+   10840:	d10103ff 	sub	sp, sp, #0x40
+   10844:	a9027bfd 	stp	x29, x30, [sp, #32]
+   10848:	a9034ff4 	stp	x20, x19, [sp, #48]
+   1084c:	910083fd 	add	x29, sp, #0x20
+   10850:	d53bd054 	mrs	x20, tpidr_el0
+   10854:	910023e0 	add	x0, sp, #0x8
+   10858:	f9401688 	ldr	x8, [x20, #40]
+   1085c:	aa1f03e1 	mov	x1, xzr
+   10860:	aa0203f3 	mov	x19, x2
+   10864:	f81f83a8 	stur	x8, [x29, #-8]
+   10868:	a900ffff 	stp	xzr, xzr, [sp, #8]
+   1086c:	94000929 	bl	12d10 <gettimeofday@plt>
+   10870:	a940a7e8 	ldp	x8, x9, [sp, #8]
+   10874:	5288480a 	mov	w10, #0x4240                	// #16960
+   10878:	b2607feb 	mov	x11, #0xffffffff00000000    	// #-4294967296
+   1087c:	72a001ea 	movk	w10, #0xf, lsl #16
+   10880:	f940168c 	ldr	x12, [x20, #40]
+   10884:	cb130108 	sub	x8, x8, x19
+   10888:	9b0a2509 	madd	x9, x8, x10, x9
+   1088c:	52807d0a 	mov	w10, #0x3e8                 	// #1000
+   10890:	8b0b0108 	add	x8, x8, x11
+   10894:	f85f83ab 	ldur	x11, [x29, #-8]
+   10898:	9b0a7d29 	mul	x9, x9, x10
+   1089c:	b25f7fea 	mov	x10, #0xfffffffe00000001    	// #-8589934591
+   108a0:	eb0a011f 	cmp	x8, x10
+   108a4:	da9f2120 	csinv	x0, x9, xzr, cs	// cs = hs, nlast
+   108a8:	eb0b019f 	cmp	x12, x11
+   108ac:	540000a1 	b.ne	108c0 <JVM_GetNanoTimeAdjustment@@Base+0x80>  // b.any
+   108b0:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   108b4:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   108b8:	910103ff 	add	sp, sp, #0x40
+   108bc:	d65f03c0 	ret
+   108c0:	94000a00 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+00000000000108d0 <JVM_Socket@@Base>:
+   108d0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   108d4:	a90157f6 	stp	x22, x21, [sp, #16]
+   108d8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   108dc:	910003fd 	mov	x29, sp
+   108e0:	2a0203f3 	mov	w19, w2
+   108e4:	2a0103f4 	mov	w20, w1
+   108e8:	2a0003f5 	mov	w21, w0
+   108ec:	d503201f 	nop
+   108f0:	2a1503e0 	mov	w0, w21
+   108f4:	2a1403e1 	mov	w1, w20
+   108f8:	2a1303e2 	mov	w2, w19
+   108fc:	94000909 	bl	12d20 <socket@plt>
+   10900:	2a0003f6 	mov	w22, w0
+   10904:	3100041f 	cmn	w0, #0x1
+   10908:	540000a1 	b.ne	1091c <JVM_Socket@@Base+0x4c>  // b.any
+   1090c:	940008cd 	bl	12c40 <__errno@plt>
+   10910:	b9400008 	ldr	w8, [x0]
+   10914:	7100111f 	cmp	w8, #0x4
+   10918:	54fffec0 	b.eq	108f0 <JVM_Socket@@Base+0x20>  // b.none
+   1091c:	2a1603e0 	mov	w0, w22
+   10920:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10924:	a94157f6 	ldp	x22, x21, [sp, #16]
+   10928:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1092c:	d65f03c0 	ret
+
+0000000000010930 <JVM_InitializeSocketLibrary@@Base>:
+   10930:	2a1f03e0 	mov	w0, wzr
+   10934:	d65f03c0 	ret
+	...
+
+0000000000010940 <jio_vsnprintf@@Base>:
+   10940:	d10143ff 	sub	sp, sp, #0x50
+   10944:	a9037bfd 	stp	x29, x30, [sp, #48]
+   10948:	f90023f3 	str	x19, [sp, #64]
+   1094c:	9100c3fd 	add	x29, sp, #0x30
+   10950:	d53bd053 	mrs	x19, tpidr_el0
+   10954:	f9401668 	ldr	x8, [x19, #40]
+   10958:	f100043f 	cmp	x1, #0x1
+   1095c:	f81f83a8 	stur	x8, [x29, #-8]
+   10960:	540000cb 	b.lt	10978 <jio_vsnprintf@@Base+0x38>  // b.tstop
+   10964:	ad400460 	ldp	q0, q1, [x3]
+   10968:	910003e3 	mov	x3, sp
+   1096c:	ad0007e0 	stp	q0, q1, [sp]
+   10970:	940009c8 	bl	13090 <vsnprintf@plt>
+   10974:	14000002 	b	1097c <jio_vsnprintf@@Base+0x3c>
+   10978:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1097c:	f9401668 	ldr	x8, [x19, #40]
+   10980:	f85f83a9 	ldur	x9, [x29, #-8]
+   10984:	eb09011f 	cmp	x8, x9
+   10988:	540000a1 	b.ne	1099c <jio_vsnprintf@@Base+0x5c>  // b.any
+   1098c:	a9437bfd 	ldp	x29, x30, [sp, #48]
+   10990:	f94023f3 	ldr	x19, [sp, #64]
+   10994:	910143ff 	add	sp, sp, #0x50
+   10998:	d65f03c0 	ret
+   1099c:	940009c9 	bl	130c0 <__stack_chk_fail@plt>
+
+00000000000109a0 <jio_snprintf@@Base>:
+   109a0:	d10483ff 	sub	sp, sp, #0x120
+   109a4:	a9107bfd 	stp	x29, x30, [sp, #256]
+   109a8:	a9114ffc 	stp	x28, x19, [sp, #272]
+   109ac:	910403fd 	add	x29, sp, #0x100
+   109b0:	a93893a3 	stp	x3, x4, [x29, #-120]
+   109b4:	910003ea 	mov	x10, sp
+   109b8:	a9399ba5 	stp	x5, x6, [x29, #-104]
+   109bc:	928004eb 	mov	x11, #0xffffffffffffffd8    	// #-40
+   109c0:	f81a83a7 	stur	x7, [x29, #-88]
+   109c4:	910083a9 	add	x9, x29, #0x20
+   109c8:	ad0007e0 	stp	q0, q1, [sp]
+   109cc:	9102014a 	add	x10, x10, #0x80
+   109d0:	ad010fe2 	stp	q2, q3, [sp, #32]
+   109d4:	f2dff00b 	movk	x11, #0xff80, lsl #32
+   109d8:	ad0217e4 	stp	q4, q5, [sp, #64]
+   109dc:	ad031fe6 	stp	q6, q7, [sp, #96]
+   109e0:	d53bd053 	mrs	x19, tpidr_el0
+   109e4:	f9401668 	ldr	x8, [x19, #40]
+   109e8:	f100043f 	cmp	x1, #0x1
+   109ec:	6f00e400 	movi	v0.2d, #0x0
+   109f0:	f81f83a8 	stur	x8, [x29, #-8]
+   109f4:	d101e3a8 	sub	x8, x29, #0x78
+   109f8:	9100a108 	add	x8, x8, #0x28
+   109fc:	ad3d83a0 	stp	q0, q0, [x29, #-80]
+   10a00:	a93c2faa 	stp	x10, x11, [x29, #-64]
+   10a04:	a93b23a9 	stp	x9, x8, [x29, #-80]
+   10a08:	540000cb 	b.lt	10a20 <jio_snprintf@@Base+0x80>  // b.tstop
+   10a0c:	ad7d87a0 	ldp	q0, q1, [x29, #-80]
+   10a10:	d100c3a3 	sub	x3, x29, #0x30
+   10a14:	ad3e87a0 	stp	q0, q1, [x29, #-48]
+   10a18:	9400099e 	bl	13090 <vsnprintf@plt>
+   10a1c:	14000002 	b	10a24 <jio_snprintf@@Base+0x84>
+   10a20:	12800000 	mov	w0, #0xffffffff            	// #-1
+   10a24:	f9401668 	ldr	x8, [x19, #40]
+   10a28:	f85f83a9 	ldur	x9, [x29, #-8]
+   10a2c:	eb09011f 	cmp	x8, x9
+   10a30:	540000a1 	b.ne	10a44 <jio_snprintf@@Base+0xa4>  // b.any
+   10a34:	a9514ffc 	ldp	x28, x19, [sp, #272]
+   10a38:	a9507bfd 	ldp	x29, x30, [sp, #256]
+   10a3c:	910483ff 	add	sp, sp, #0x120
+   10a40:	d65f03c0 	ret
+   10a44:	9400099f 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000010a50 <JVM_SetSockOpt@@Base>:
+   10a50:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   10a54:	a9015ff8 	stp	x24, x23, [sp, #16]
+   10a58:	a90257f6 	stp	x22, x21, [sp, #32]
+   10a5c:	a9034ff4 	stp	x20, x19, [sp, #48]
+   10a60:	910003fd 	mov	x29, sp
+   10a64:	2a0403f3 	mov	w19, w4
+   10a68:	aa0303f4 	mov	x20, x3
+   10a6c:	2a0203f5 	mov	w21, w2
+   10a70:	2a0103f6 	mov	w22, w1
+   10a74:	2a0003f7 	mov	w23, w0
+   10a78:	d503201f 	nop
+   10a7c:	d503201f 	nop
+   10a80:	2a1703e0 	mov	w0, w23
+   10a84:	2a1603e1 	mov	w1, w22
+   10a88:	2a1503e2 	mov	w2, w21
+   10a8c:	aa1403e3 	mov	x3, x20
+   10a90:	2a1303e4 	mov	w4, w19
+   10a94:	940008a7 	bl	12d30 <setsockopt@plt>
+   10a98:	2a0003f8 	mov	w24, w0
+   10a9c:	3100041f 	cmn	w0, #0x1
+   10aa0:	540000a1 	b.ne	10ab4 <JVM_SetSockOpt@@Base+0x64>  // b.any
+   10aa4:	94000867 	bl	12c40 <__errno@plt>
+   10aa8:	b9400008 	ldr	w8, [x0]
+   10aac:	7100111f 	cmp	w8, #0x4
+   10ab0:	54fffe80 	b.eq	10a80 <JVM_SetSockOpt@@Base+0x30>  // b.none
+   10ab4:	2a1803e0 	mov	w0, w24
+   10ab8:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   10abc:	a94257f6 	ldp	x22, x21, [sp, #32]
+   10ac0:	a9415ff8 	ldp	x24, x23, [sp, #16]
+   10ac4:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   10ac8:	d65f03c0 	ret
+   10acc:	00000000 	udf	#0
+
+0000000000010ad0 <JVM_SocketShutdown@@Base>:
+   10ad0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10ad4:	f9000bf5 	str	x21, [sp, #16]
+   10ad8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10adc:	910003fd 	mov	x29, sp
+   10ae0:	2a0103f3 	mov	w19, w1
+   10ae4:	2a0003f4 	mov	w20, w0
+   10ae8:	d503201f 	nop
+   10aec:	d503201f 	nop
+   10af0:	2a1403e0 	mov	w0, w20
+   10af4:	2a1303e1 	mov	w1, w19
+   10af8:	94000892 	bl	12d40 <shutdown@plt>
+   10afc:	2a0003f5 	mov	w21, w0
+   10b00:	3100041f 	cmn	w0, #0x1
+   10b04:	540000a1 	b.ne	10b18 <JVM_SocketShutdown@@Base+0x48>  // b.any
+   10b08:	9400084e 	bl	12c40 <__errno@plt>
+   10b0c:	b9400008 	ldr	w8, [x0]
+   10b10:	7100111f 	cmp	w8, #0x4
+   10b14:	54fffee0 	b.eq	10af0 <JVM_SocketShutdown@@Base+0x20>  // b.none
+   10b18:	2a1503e0 	mov	w0, w21
+   10b1c:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10b20:	f9400bf5 	ldr	x21, [sp, #16]
+   10b24:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10b28:	d65f03c0 	ret
+   10b2c:	00000000 	udf	#0
+
+0000000000010b30 <JVM_GetSockOpt@@Base>:
+   10b30:	d10183ff 	sub	sp, sp, #0x60
+   10b34:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10b38:	f90013f9 	str	x25, [sp, #32]
+   10b3c:	a9035ff8 	stp	x24, x23, [sp, #48]
+   10b40:	a90457f6 	stp	x22, x21, [sp, #64]
+   10b44:	a9054ff4 	stp	x20, x19, [sp, #80]
+   10b48:	910043fd 	add	x29, sp, #0x10
+   10b4c:	d53bd059 	mrs	x25, tpidr_el0
+   10b50:	aa0403f3 	mov	x19, x4
+   10b54:	f9401728 	ldr	x8, [x25, #40]
+   10b58:	aa0303f4 	mov	x20, x3
+   10b5c:	2a0203f5 	mov	w21, w2
+   10b60:	2a0103f6 	mov	w22, w1
+   10b64:	2a0003f7 	mov	w23, w0
+   10b68:	f90007e8 	str	x8, [sp, #8]
+   10b6c:	b9400088 	ldr	w8, [x4]
+   10b70:	b90007e8 	str	w8, [sp, #4]
+   10b74:	910013e4 	add	x4, sp, #0x4
+   10b78:	2a1703e0 	mov	w0, w23
+   10b7c:	2a1603e1 	mov	w1, w22
+   10b80:	2a1503e2 	mov	w2, w21
+   10b84:	aa1403e3 	mov	x3, x20
+   10b88:	94000872 	bl	12d50 <getsockopt@plt>
+   10b8c:	2a0003f8 	mov	w24, w0
+   10b90:	3100041f 	cmn	w0, #0x1
+   10b94:	540000a1 	b.ne	10ba8 <JVM_GetSockOpt@@Base+0x78>  // b.any
+   10b98:	9400082a 	bl	12c40 <__errno@plt>
+   10b9c:	b9400008 	ldr	w8, [x0]
+   10ba0:	7100111f 	cmp	w8, #0x4
+   10ba4:	54fffe80 	b.eq	10b74 <JVM_GetSockOpt@@Base+0x44>  // b.none
+   10ba8:	b94007e8 	ldr	w8, [sp, #4]
+   10bac:	b9000268 	str	w8, [x19]
+   10bb0:	f9401728 	ldr	x8, [x25, #40]
+   10bb4:	f94007e9 	ldr	x9, [sp, #8]
+   10bb8:	eb09011f 	cmp	x8, x9
+   10bbc:	54000121 	b.ne	10be0 <JVM_GetSockOpt@@Base+0xb0>  // b.any
+   10bc0:	2a1803e0 	mov	w0, w24
+   10bc4:	a9454ff4 	ldp	x20, x19, [sp, #80]
+   10bc8:	a94457f6 	ldp	x22, x21, [sp, #64]
+   10bcc:	a9435ff8 	ldp	x24, x23, [sp, #48]
+   10bd0:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   10bd4:	f94013f9 	ldr	x25, [sp, #32]
+   10bd8:	910183ff 	add	sp, sp, #0x60
+   10bdc:	d65f03c0 	ret
+   10be0:	94000938 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000010bf0 <JVM_GetSockName@@Base>:
+   10bf0:	d10143ff 	sub	sp, sp, #0x50
+   10bf4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10bf8:	f90013f7 	str	x23, [sp, #32]
+   10bfc:	a90357f6 	stp	x22, x21, [sp, #48]
+   10c00:	a9044ff4 	stp	x20, x19, [sp, #64]
+   10c04:	910043fd 	add	x29, sp, #0x10
+   10c08:	d53bd057 	mrs	x23, tpidr_el0
+   10c0c:	aa0203f3 	mov	x19, x2
+   10c10:	f94016e8 	ldr	x8, [x23, #40]
+   10c14:	aa0103f4 	mov	x20, x1
+   10c18:	2a0003f6 	mov	w22, w0
+   10c1c:	f90007e8 	str	x8, [sp, #8]
+   10c20:	b9400048 	ldr	w8, [x2]
+   10c24:	b90007e8 	str	w8, [sp, #4]
+   10c28:	d503201f 	nop
+   10c2c:	d503201f 	nop
+   10c30:	910013e2 	add	x2, sp, #0x4
+   10c34:	2a1603e0 	mov	w0, w22
+   10c38:	aa1403e1 	mov	x1, x20
+   10c3c:	94000849 	bl	12d60 <getsockname@plt>
+   10c40:	2a0003f5 	mov	w21, w0
+   10c44:	3100041f 	cmn	w0, #0x1
+   10c48:	540000a1 	b.ne	10c5c <JVM_GetSockName@@Base+0x6c>  // b.any
+   10c4c:	940007fd 	bl	12c40 <__errno@plt>
+   10c50:	b9400008 	ldr	w8, [x0]
+   10c54:	7100111f 	cmp	w8, #0x4
+   10c58:	54fffec0 	b.eq	10c30 <JVM_GetSockName@@Base+0x40>  // b.none
+   10c5c:	b94007e8 	ldr	w8, [sp, #4]
+   10c60:	b9000268 	str	w8, [x19]
+   10c64:	f94016e8 	ldr	x8, [x23, #40]
+   10c68:	f94007e9 	ldr	x9, [sp, #8]
+   10c6c:	eb09011f 	cmp	x8, x9
+   10c70:	54000101 	b.ne	10c90 <JVM_GetSockName@@Base+0xa0>  // b.any
+   10c74:	2a1503e0 	mov	w0, w21
+   10c78:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   10c7c:	a94357f6 	ldp	x22, x21, [sp, #48]
+   10c80:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   10c84:	f94013f7 	ldr	x23, [sp, #32]
+   10c88:	910143ff 	add	sp, sp, #0x50
+   10c8c:	d65f03c0 	ret
+   10c90:	9400090c 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000010ca0 <JVM_SocketAvailable@@Base>:
+   10ca0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10ca4:	f9000bf5 	str	x21, [sp, #16]
+   10ca8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10cac:	910003fd 	mov	x29, sp
+   10cb0:	aa0103f3 	mov	x19, x1
+   10cb4:	2a0003f4 	mov	w20, w0
+   10cb8:	d503201f 	nop
+   10cbc:	d503201f 	nop
+   10cc0:	2a1403e0 	mov	w0, w20
+   10cc4:	528a8361 	mov	w1, #0x541b                	// #21531
+   10cc8:	aa1303e2 	mov	x2, x19
+   10ccc:	94000829 	bl	12d70 <ioctl@plt>
+   10cd0:	2a0003f5 	mov	w21, w0
+   10cd4:	3100041f 	cmn	w0, #0x1
+   10cd8:	540000a1 	b.ne	10cec <JVM_SocketAvailable@@Base+0x4c>  // b.any
+   10cdc:	940007d9 	bl	12c40 <__errno@plt>
+   10ce0:	b9400008 	ldr	w8, [x0]
+   10ce4:	7100111f 	cmp	w8, #0x4
+   10ce8:	54fffec0 	b.eq	10cc0 <JVM_SocketAvailable@@Base+0x20>  // b.none
+   10cec:	2a3503e8 	mvn	w8, w21
+   10cf0:	531f7d00 	lsr	w0, w8, #31
+   10cf4:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10cf8:	f9400bf5 	ldr	x21, [sp, #16]
+   10cfc:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10d00:	d65f03c0 	ret
+	...
+
+0000000000010d10 <JVM_Send@@Base>:
+   10d10:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   10d14:	f9000bf7 	str	x23, [sp, #16]
+   10d18:	a90257f6 	stp	x22, x21, [sp, #32]
+   10d1c:	a9034ff4 	stp	x20, x19, [sp, #48]
+   10d20:	910003fd 	mov	x29, sp
+   10d24:	2a0303f3 	mov	w19, w3
+   10d28:	aa0103f4 	mov	x20, x1
+   10d2c:	2a0003f5 	mov	w21, w0
+   10d30:	93407c56 	sxtw	x22, w2
+   10d34:	2a1503e0 	mov	w0, w21
+   10d38:	aa1403e1 	mov	x1, x20
+   10d3c:	aa1603e2 	mov	x2, x22
+   10d40:	2a1303e3 	mov	w3, w19
+   10d44:	aa1f03e4 	mov	x4, xzr
+   10d48:	2a1f03e5 	mov	w5, wzr
+   10d4c:	94000869 	bl	12ef0 <sendto@plt>
+   10d50:	aa0003f7 	mov	x23, x0
+   10d54:	b100041f 	cmn	x0, #0x1
+   10d58:	540000a1 	b.ne	10d6c <JVM_Send@@Base+0x5c>  // b.any
+   10d5c:	940007b9 	bl	12c40 <__errno@plt>
+   10d60:	b9400008 	ldr	w8, [x0]
+   10d64:	7100111f 	cmp	w8, #0x4
+   10d68:	54fffe60 	b.eq	10d34 <JVM_Send@@Base+0x24>  // b.none
+   10d6c:	2a1703e0 	mov	w0, w23
+   10d70:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   10d74:	a94257f6 	ldp	x22, x21, [sp, #32]
+   10d78:	f9400bf7 	ldr	x23, [sp, #16]
+   10d7c:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   10d80:	d65f03c0 	ret
+	...
+
+0000000000010d90 <JVM_SocketClose@@Base>:
+   10d90:	140007b0 	b	12c50 <close@plt>
+	...
+
+0000000000010da0 <JVM_Listen@@Base>:
+   10da0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10da4:	f9000bf5 	str	x21, [sp, #16]
+   10da8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10dac:	910003fd 	mov	x29, sp
+   10db0:	2a0103f3 	mov	w19, w1
+   10db4:	2a0003f4 	mov	w20, w0
+   10db8:	d503201f 	nop
+   10dbc:	d503201f 	nop
+   10dc0:	2a1403e0 	mov	w0, w20
+   10dc4:	2a1303e1 	mov	w1, w19
+   10dc8:	940007ee 	bl	12d80 <listen@plt>
+   10dcc:	2a0003f5 	mov	w21, w0
+   10dd0:	3100041f 	cmn	w0, #0x1
+   10dd4:	540000a1 	b.ne	10de8 <JVM_Listen@@Base+0x48>  // b.any
+   10dd8:	9400079a 	bl	12c40 <__errno@plt>
+   10ddc:	b9400008 	ldr	w8, [x0]
+   10de0:	7100111f 	cmp	w8, #0x4
+   10de4:	54fffee0 	b.eq	10dc0 <JVM_Listen@@Base+0x20>  // b.none
+   10de8:	2a1503e0 	mov	w0, w21
+   10dec:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10df0:	f9400bf5 	ldr	x21, [sp, #16]
+   10df4:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10df8:	d65f03c0 	ret
+   10dfc:	00000000 	udf	#0
+
+0000000000010e00 <JVM_Connect@@Base>:
+   10e00:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10e04:	a90157f6 	stp	x22, x21, [sp, #16]
+   10e08:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10e0c:	910003fd 	mov	x29, sp
+   10e10:	2a0203f3 	mov	w19, w2
+   10e14:	aa0103f4 	mov	x20, x1
+   10e18:	2a0003f5 	mov	w21, w0
+   10e1c:	d503201f 	nop
+   10e20:	2a1503e0 	mov	w0, w21
+   10e24:	aa1403e1 	mov	x1, x20
+   10e28:	2a1303e2 	mov	w2, w19
+   10e2c:	940007d9 	bl	12d90 <connect@plt>
+   10e30:	2a0003f6 	mov	w22, w0
+   10e34:	3100041f 	cmn	w0, #0x1
+   10e38:	540000a1 	b.ne	10e4c <JVM_Connect@@Base+0x4c>  // b.any
+   10e3c:	94000781 	bl	12c40 <__errno@plt>
+   10e40:	b9400008 	ldr	w8, [x0]
+   10e44:	7100111f 	cmp	w8, #0x4
+   10e48:	54fffec0 	b.eq	10e20 <JVM_Connect@@Base+0x20>  // b.none
+   10e4c:	2a1603e0 	mov	w0, w22
+   10e50:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10e54:	a94157f6 	ldp	x22, x21, [sp, #16]
+   10e58:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10e5c:	d65f03c0 	ret
+
+0000000000010e60 <JVM_GetHostName@@Base>:
+   10e60:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   10e64:	f9000bf5 	str	x21, [sp, #16]
+   10e68:	a9024ff4 	stp	x20, x19, [sp, #32]
+   10e6c:	910003fd 	mov	x29, sp
+   10e70:	aa0003f3 	mov	x19, x0
+   10e74:	93407c34 	sxtw	x20, w1
+   10e78:	d503201f 	nop
+   10e7c:	d503201f 	nop
+   10e80:	aa1303e0 	mov	x0, x19
+   10e84:	aa1403e1 	mov	x1, x20
+   10e88:	940007c6 	bl	12da0 <gethostname@plt>
+   10e8c:	2a0003f5 	mov	w21, w0
+   10e90:	3100041f 	cmn	w0, #0x1
+   10e94:	540000a1 	b.ne	10ea8 <JVM_GetHostName@@Base+0x48>  // b.any
+   10e98:	9400076a 	bl	12c40 <__errno@plt>
+   10e9c:	b9400008 	ldr	w8, [x0]
+   10ea0:	7100111f 	cmp	w8, #0x4
+   10ea4:	54fffee0 	b.eq	10e80 <JVM_GetHostName@@Base+0x20>  // b.none
+   10ea8:	2a1503e0 	mov	w0, w21
+   10eac:	a9424ff4 	ldp	x20, x19, [sp, #32]
+   10eb0:	f9400bf5 	ldr	x21, [sp, #16]
+   10eb4:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   10eb8:	d65f03c0 	ret
+   10ebc:	00000000 	udf	#0
+
+0000000000010ec0 <JVM_InternString@@Base>:
+   10ec0:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   10ec4:	f9000bf3 	str	x19, [sp, #16]
+   10ec8:	910003fd 	mov	x29, sp
+   10ecc:	aa0003f3 	mov	x19, x0
+   10ed0:	b40000e1 	cbz	x1, 10eec <JVM_InternString@@Base+0x2c>
+   10ed4:	370801c1 	tbnz	w1, #1, 10f0c <JVM_InternString@@Base+0x4c>
+   10ed8:	927ef428 	and	x8, x1, #0xfffffffffffffffc
+   10edc:	b9400100 	ldr	w0, [x8]
+   10ee0:	940007b4 	bl	12db0 <_ZN3art6mirror6String6InternEv@plt>
+   10ee4:	b50000a0 	cbnz	x0, 10ef8 <JVM_InternString@@Base+0x38>
+   10ee8:	1400000d 	b	10f1c <JVM_InternString@@Base+0x5c>
+   10eec:	aa1f03e0 	mov	x0, xzr
+   10ef0:	940007b0 	bl	12db0 <_ZN3art6mirror6String6InternEv@plt>
+   10ef4:	b4000140 	cbz	x0, 10f1c <JVM_InternString@@Base+0x5c>
+   10ef8:	aa0003e1 	mov	x1, x0
+   10efc:	aa1303e0 	mov	x0, x19
+   10f00:	f9400bf3 	ldr	x19, [sp, #16]
+   10f04:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   10f08:	140006f6 	b	12ae0 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x2d0>
+   10f0c:	f9400660 	ldr	x0, [x19, #8]
+   10f10:	94000858 	bl	13070 <_ZNK3art6Thread19DecodeGlobalJObjectEP8_jobject@plt>
+   10f14:	940007a7 	bl	12db0 <_ZN3art6mirror6String6InternEv@plt>
+   10f18:	b5ffff00 	cbnz	x0, 10ef8 <JVM_InternString@@Base+0x38>
+   10f1c:	f9400bf3 	ldr	x19, [sp, #16]
+   10f20:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   10f24:	d65f03c0 	ret
+	...
+
+0000000000010f30 <JVM_FreeMemory@@Base>:
+   10f30:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   10f34:	f9000bf3 	str	x19, [sp, #16]
+   10f38:	910003fd 	mov	x29, sp
+   10f3c:	90000088 	adrp	x8, 20000 <memset@plt+0xcf30>
+   10f40:	f9410908 	ldr	x8, [x8, #528]
+   10f44:	f9400108 	ldr	x8, [x8]
+   10f48:	f9410113 	ldr	x19, [x8, #512]
+   10f4c:	aa1303e0 	mov	x0, x19
+   10f50:	9400079c 	bl	12dc0 <_ZNK3art2gc4Heap14GetTotalMemoryEv@plt>
+   10f54:	f9411268 	ldr	x8, [x19, #544]
+   10f58:	eb080008 	subs	x8, x0, x8
+   10f5c:	9a8833e0 	csel	x0, xzr, x8, cc	// cc = lo, ul, last
+   10f60:	f9400bf3 	ldr	x19, [sp, #16]
+   10f64:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   10f68:	d65f03c0 	ret
+   10f6c:	00000000 	udf	#0
+
+0000000000010f70 <JVM_TotalMemory@@Base>:
+   10f70:	90000088 	adrp	x8, 20000 <memset@plt+0xcf30>
+   10f74:	f9410908 	ldr	x8, [x8, #528]
+   10f78:	f9400108 	ldr	x8, [x8]
+   10f7c:	f9410100 	ldr	x0, [x8, #512]
+   10f80:	14000790 	b	12dc0 <_ZNK3art2gc4Heap14GetTotalMemoryEv@plt>
+	...
+
+0000000000010f90 <JVM_MaxMemory@@Base>:
+   10f90:	90000088 	adrp	x8, 20000 <memset@plt+0xcf30>
+   10f94:	f9410908 	ldr	x8, [x8, #528]
+   10f98:	f9400108 	ldr	x8, [x8]
+   10f9c:	f9410108 	ldr	x8, [x8, #512]
+   10fa0:	f9411109 	ldr	x9, [x8, #544]
+   10fa4:	f940dd08 	ldr	x8, [x8, #440]
+   10fa8:	eb08013f 	cmp	x9, x8
+   10fac:	9a888120 	csel	x0, x9, x8, hi	// hi = pmore
+   10fb0:	d65f03c0 	ret
+	...
+
+0000000000010fc0 <JVM_GC@@Base>:
+   10fc0:	d10103ff 	sub	sp, sp, #0x40
+   10fc4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   10fc8:	f90013f5 	str	x21, [sp, #32]
+   10fcc:	a9034ff4 	stp	x20, x19, [sp, #48]
+   10fd0:	910043fd 	add	x29, sp, #0x10
+   10fd4:	d53bd054 	mrs	x20, tpidr_el0
+   10fd8:	f9401688 	ldr	x8, [x20, #40]
+   10fdc:	90000089 	adrp	x9, 20000 <memset@plt+0xcf30>
+   10fe0:	f9410929 	ldr	x9, [x9, #528]
+   10fe4:	f90007e8 	str	x8, [sp, #8]
+   10fe8:	f9400128 	ldr	x8, [x9]
+   10fec:	3941b509 	ldrb	w9, [x8, #109]
+   10ff0:	340001c9 	cbz	w9, 11028 <JVM_GC@@Base+0x68>
+   10ff4:	52800040 	mov	w0, #0x2                   	// #2
+   10ff8:	aa1f03e1 	mov	x1, xzr
+   10ffc:	94000701 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   11000:	370002c0 	tbnz	w0, #0, 11058 <JVM_GC@@Base+0x98>
+   11004:	f9401688 	ldr	x8, [x20, #40]
+   11008:	f94007e9 	ldr	x9, [sp, #8]
+   1100c:	eb09011f 	cmp	x8, x9
+   11010:	540004e1 	b.ne	110ac <JVM_GC@@Base+0xec>  // b.any
+   11014:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   11018:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   1101c:	f94013f5 	ldr	x21, [sp, #32]
+   11020:	910103ff 	add	sp, sp, #0x40
+   11024:	d65f03c0 	ret
+   11028:	f9410100 	ldr	x0, [x8, #512]
+   1102c:	f9401688 	ldr	x8, [x20, #40]
+   11030:	f94007e9 	ldr	x9, [sp, #8]
+   11034:	eb09011f 	cmp	x8, x9
+   11038:	540003a1 	b.ne	110ac <JVM_GC@@Base+0xec>  // b.any
+   1103c:	2a1f03e1 	mov	w1, wzr
+   11040:	52800062 	mov	w2, #0x3                   	// #3
+   11044:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   11048:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   1104c:	f94013f5 	ldr	x21, [sp, #32]
+   11050:	910103ff 	add	sp, sp, #0x40
+   11054:	1400075f 	b	12dd0 <_ZN3art2gc4Heap14CollectGarbageEbNS0_7GcCauseE@plt>
+   11058:	940006fa 	bl	12c40 <__errno@plt>
+   1105c:	aa0003f3 	mov	x19, x0
+   11060:	b9400015 	ldr	w21, [x0]
+   11064:	d503201f 	nop
+   11068:	70f8e8e1 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   1106c:	910003e0 	mov	x0, sp
+   11070:	52802a02 	mov	w2, #0x150                 	// #336
+   11074:	52800043 	mov	w3, #0x2                   	// #2
+   11078:	aa1f03e4 	mov	x4, xzr
+   1107c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11080:	940006e4 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   11084:	910003e0 	mov	x0, sp
+   11088:	940006e6 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   1108c:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11090:	91317821 	add	x1, x1, #0xc5e
+   11094:	52800282 	mov	w2, #0x14                  	// #20
+   11098:	940005de 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   1109c:	910003e0 	mov	x0, sp
+   110a0:	940006e4 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   110a4:	b9000275 	str	w21, [x19]
+   110a8:	17ffffd7 	b	11004 <JVM_GC@@Base+0x44>
+   110ac:	94000805 	bl	130c0 <__stack_chk_fail@plt>
+
+00000000000110b0 <JVM_Exit@@Base>:
+   110b0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   110b4:	f9000bf5 	str	x21, [sp, #16]
+   110b8:	a9024ff4 	stp	x20, x19, [sp, #32]
+   110bc:	910003fd 	mov	x29, sp
+   110c0:	2a0003f3 	mov	w19, w0
+   110c4:	52800040 	mov	w0, #0x2                   	// #2
+   110c8:	aa1f03e1 	mov	x1, xzr
+   110cc:	940006cd 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   110d0:	37000100 	tbnz	w0, #0, 110f0 <JVM_Exit@@Base+0x40>
+   110d4:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   110d8:	f9410908 	ldr	x8, [x8, #528]
+   110dc:	2a1303e1 	mov	w1, w19
+   110e0:	f9400100 	ldr	x0, [x8]
+   110e4:	94000743 	bl	12df0 <_ZN3art7Runtime12CallExitHookEi@plt>
+   110e8:	2a1303e0 	mov	w0, w19
+   110ec:	94000019 	bl	11150 <JVM_Exit@@Base+0xa0>
+   110f0:	940006d4 	bl	12c40 <__errno@plt>
+   110f4:	aa0003f4 	mov	x20, x0
+   110f8:	b9400015 	ldr	w21, [x0]
+   110fc:	d503201f 	nop
+   11100:	70f8e421 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   11104:	910063a0 	add	x0, x29, #0x18
+   11108:	52802ae2 	mov	w2, #0x157                 	// #343
+   1110c:	52800043 	mov	w3, #0x2                   	// #2
+   11110:	aa1f03e4 	mov	x4, xzr
+   11114:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11118:	940006be 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   1111c:	910063a0 	add	x0, x29, #0x18
+   11120:	940006c0 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   11124:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11128:	912ca821 	add	x1, x1, #0xb2a
+   1112c:	52800382 	mov	w2, #0x1c                  	// #28
+   11130:	940005b8 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11134:	2a1303e1 	mov	w1, w19
+   11138:	9400072a 	bl	12de0 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi@plt>
+   1113c:	910063a0 	add	x0, x29, #0x18
+   11140:	940006bc 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   11144:	b9000295 	str	w21, [x20]
+   11148:	17ffffe3 	b	110d4 <JVM_Exit@@Base+0x24>
+   1114c:	00000000 	udf	#0
+   11150:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   11154:	910003fd 	mov	x29, sp
+   11158:	94000756 	bl	12eb0 <_exit@plt>
+   1115c:	00000000 	udf	#0
+
+0000000000011160 <JVM_NativeLoad@@Base>:
+   11160:	d10283ff 	sub	sp, sp, #0xa0
+   11164:	a9047bfd 	stp	x29, x30, [sp, #64]
+   11168:	a9056ffc 	stp	x28, x27, [sp, #80]
+   1116c:	a90667fa 	stp	x26, x25, [sp, #96]
+   11170:	a9075ff8 	stp	x24, x23, [sp, #112]
+   11174:	a90857f6 	stp	x22, x21, [sp, #128]
+   11178:	a9094ff4 	stp	x20, x19, [sp, #144]
+   1117c:	910103fd 	add	x29, sp, #0x40
+   11180:	d53bd05b 	mrs	x27, tpidr_el0
+   11184:	aa0003f3 	mov	x19, x0
+   11188:	f9401768 	ldr	x8, [x27, #40]
+   1118c:	f81f83a8 	stur	x8, [x29, #-8]
+   11190:	f9400008 	ldr	x8, [x0]
+   11194:	b40003c1 	cbz	x1, 1120c <JVM_NativeLoad@@Base+0xac>
+   11198:	aa0203f7 	mov	x23, x2
+   1119c:	f942a508 	ldr	x8, [x8, #1352]
+   111a0:	aa1303e0 	mov	x0, x19
+   111a4:	aa1f03e2 	mov	x2, xzr
+   111a8:	aa0303f6 	mov	x22, x3
+   111ac:	aa0103f4 	mov	x20, x1
+   111b0:	d63f0100 	blr	x8
+   111b4:	b4000640 	cbz	x0, 1127c <JVM_NativeLoad@@Base+0x11c>
+   111b8:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   111bc:	f9410908 	ldr	x8, [x8, #528]
+   111c0:	aa0003f5 	mov	x21, x0
+   111c4:	a9027fff 	stp	xzr, xzr, [sp, #32]
+   111c8:	f9001bff 	str	xzr, [sp, #48]
+   111cc:	f9400108 	ldr	x8, [x8]
+   111d0:	a900ffff 	stp	xzr, xzr, [sp, #8]
+   111d4:	f9000fff 	str	xzr, [sp, #24]
+   111d8:	f9413d18 	ldr	x24, [x8, #632]
+   111dc:	940007a1 	bl	13060 <strlen@plt>
+   111e0:	b100401f 	cmn	x0, #0x10
+   111e4:	54000d82 	b.cs	11394 <JVM_NativeLoad@@Base+0x234>  // b.hs, b.nlast
+   111e8:	aa0003f9 	mov	x25, x0
+   111ec:	f1005c1f 	cmp	x0, #0x17
+   111f0:	540004a2 	b.cs	11284 <JVM_NativeLoad@@Base+0x124>  // b.hs, b.nlast
+   111f4:	910023e9 	add	x9, sp, #0x8
+   111f8:	531f7b28 	lsl	w8, w25, #1
+   111fc:	b240013a 	orr	x26, x9, #0x1
+   11200:	390023e8 	strb	w8, [sp, #8]
+   11204:	b50004f9 	cbnz	x25, 112a0 <JVM_NativeLoad@@Base+0x140>
+   11208:	1400002a 	b	112b0 <JVM_NativeLoad@@Base+0x150>
+   1120c:	f9439108 	ldr	x8, [x8, #1824]
+   11210:	aa1303e0 	mov	x0, x19
+   11214:	d63f0100 	blr	x8
+   11218:	72001c1f 	tst	w0, #0xff
+   1121c:	540000a0 	b.eq	11230 <JVM_NativeLoad@@Base+0xd0>  // b.none
+   11220:	f9400268 	ldr	x8, [x19]
+   11224:	aa1303e0 	mov	x0, x19
+   11228:	f9404508 	ldr	x8, [x8, #136]
+   1122c:	d63f0100 	blr	x8
+   11230:	f9400268 	ldr	x8, [x19]
+   11234:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11238:	9136d021 	add	x1, x1, #0xdb4
+   1123c:	aa1303e0 	mov	x0, x19
+   11240:	f9401908 	ldr	x8, [x8, #48]
+   11244:	d63f0100 	blr	x8
+   11248:	b40001a0 	cbz	x0, 1127c <JVM_NativeLoad@@Base+0x11c>
+   1124c:	f9400268 	ldr	x8, [x19]
+   11250:	aa0003f4 	mov	x20, x0
+   11254:	aa1303e0 	mov	x0, x19
+   11258:	aa1403e1 	mov	x1, x20
+   1125c:	aa1f03e2 	mov	x2, xzr
+   11260:	f9403908 	ldr	x8, [x8, #112]
+   11264:	d63f0100 	blr	x8
+   11268:	f9400268 	ldr	x8, [x19]
+   1126c:	aa1303e0 	mov	x0, x19
+   11270:	aa1403e1 	mov	x1, x20
+   11274:	f9405d08 	ldr	x8, [x8, #184]
+   11278:	d63f0100 	blr	x8
+   1127c:	aa1f03f6 	mov	x22, xzr
+   11280:	14000037 	b	1135c <JVM_NativeLoad@@Base+0x1fc>
+   11284:	b2400f3c 	orr	x28, x25, #0xf
+   11288:	91000780 	add	x0, x28, #0x1
+   1128c:	94000761 	bl	13010 <_Znwm@plt>
+   11290:	91000b88 	add	x8, x28, #0x2
+   11294:	aa0003fa 	mov	x26, x0
+   11298:	a90103f9 	stp	x25, x0, [sp, #16]
+   1129c:	f90007e8 	str	x8, [sp, #8]
+   112a0:	aa1a03e0 	mov	x0, x26
+   112a4:	aa1503e1 	mov	x1, x21
+   112a8:	aa1903e2 	mov	x2, x25
+   112ac:	9400077d 	bl	130a0 <memcpy@plt>
+   112b0:	910023e2 	add	x2, sp, #0x8
+   112b4:	910083e5 	add	x5, sp, #0x20
+   112b8:	aa1803e0 	mov	x0, x24
+   112bc:	aa1303e1 	mov	x1, x19
+   112c0:	aa1703e3 	mov	x3, x23
+   112c4:	aa1603e4 	mov	x4, x22
+   112c8:	38396b5f 	strb	wzr, [x26, x25]
+   112cc:	940006cd 	bl	12e00 <_ZN3art9JavaVMExt17LoadNativeLibraryEP7_JNIEnvRKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEP8_jobjectP7_jclassPS9_@plt>
+   112d0:	394023e8 	ldrb	w8, [sp, #8]
+   112d4:	2a0003f6 	mov	w22, w0
+   112d8:	36000068 	tbz	w8, #0, 112e4 <JVM_NativeLoad@@Base+0x184>
+   112dc:	f9400fe0 	ldr	x0, [sp, #24]
+   112e0:	9400073c 	bl	12fd0 <_ZdlPv@plt>
+   112e4:	360000b6 	tbz	w22, #0, 112f8 <JVM_NativeLoad@@Base+0x198>
+   112e8:	aa1f03f6 	mov	x22, xzr
+   112ec:	394083e8 	ldrb	w8, [sp, #32]
+   112f0:	37000268 	tbnz	w8, #0, 1133c <JVM_NativeLoad@@Base+0x1dc>
+   112f4:	14000014 	b	11344 <JVM_NativeLoad@@Base+0x1e4>
+   112f8:	f9400268 	ldr	x8, [x19]
+   112fc:	aa1303e0 	mov	x0, x19
+   11300:	f9404508 	ldr	x8, [x8, #136]
+   11304:	d63f0100 	blr	x8
+   11308:	394083e8 	ldrb	w8, [sp, #32]
+   1130c:	910083eb 	add	x11, sp, #0x20
+   11310:	f9401be9 	ldr	x9, [sp, #48]
+   11314:	b240016b 	orr	x11, x11, #0x1
+   11318:	f940026a 	ldr	x10, [x19]
+   1131c:	aa1303e0 	mov	x0, x19
+   11320:	7200011f 	tst	w8, #0x1
+   11324:	9a890161 	csel	x1, x11, x9, eq	// eq = none
+   11328:	f9429d48 	ldr	x8, [x10, #1336]
+   1132c:	d63f0100 	blr	x8
+   11330:	aa0003f6 	mov	x22, x0
+   11334:	394083e8 	ldrb	w8, [sp, #32]
+   11338:	36000068 	tbz	w8, #0, 11344 <JVM_NativeLoad@@Base+0x1e4>
+   1133c:	f9401be0 	ldr	x0, [sp, #48]
+   11340:	94000724 	bl	12fd0 <_ZdlPv@plt>
+   11344:	f9400268 	ldr	x8, [x19]
+   11348:	aa1303e0 	mov	x0, x19
+   1134c:	aa1403e1 	mov	x1, x20
+   11350:	aa1503e2 	mov	x2, x21
+   11354:	f942a908 	ldr	x8, [x8, #1360]
+   11358:	d63f0100 	blr	x8
+   1135c:	f9401768 	ldr	x8, [x27, #40]
+   11360:	f85f83a9 	ldur	x9, [x29, #-8]
+   11364:	eb09011f 	cmp	x8, x9
+   11368:	54000141 	b.ne	11390 <JVM_NativeLoad@@Base+0x230>  // b.any
+   1136c:	aa1603e0 	mov	x0, x22
+   11370:	a9494ff4 	ldp	x20, x19, [sp, #144]
+   11374:	a94857f6 	ldp	x22, x21, [sp, #128]
+   11378:	a9475ff8 	ldp	x24, x23, [sp, #112]
+   1137c:	a94667fa 	ldp	x26, x25, [sp, #96]
+   11380:	a9456ffc 	ldp	x28, x27, [sp, #80]
+   11384:	a9447bfd 	ldp	x29, x30, [sp, #64]
+   11388:	910283ff 	add	sp, sp, #0xa0
+   1138c:	d65f03c0 	ret
+   11390:	9400074c 	bl	130c0 <__stack_chk_fail@plt>
+   11394:	910023e0 	add	x0, sp, #0x8
+   11398:	9400071a 	bl	13000 <_ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv@plt>
+   1139c:	00000000 	udf	#0
+
+00000000000113a0 <JVM_StartThread@@Base>:
+   113a0:	12001c68 	and	w8, w3, #0xff
+   113a4:	7100051f 	cmp	w8, #0x1
+   113a8:	1a9f17e3 	cset	w3, eq	// eq = none
+   113ac:	14000699 	b	12e10 <_ZN3art6Thread18CreateNativeThreadEP7_JNIEnvP8_jobjectmb@plt>
+
+00000000000113b0 <JVM_SetThreadPriority@@Base>:
+   113b0:	d10283ff 	sub	sp, sp, #0xa0
+   113b4:	a9047bfd 	stp	x29, x30, [sp, #64]
+   113b8:	a9056ffc 	stp	x28, x27, [sp, #80]
+   113bc:	a90667fa 	stp	x26, x25, [sp, #96]
+   113c0:	a9075ff8 	stp	x24, x23, [sp, #112]
+   113c4:	a90857f6 	stp	x22, x21, [sp, #128]
+   113c8:	a9094ff4 	stp	x20, x19, [sp, #144]
+   113cc:	910103fd 	add	x29, sp, #0x40
+   113d0:	d53bd05b 	mrs	x27, tpidr_el0
+   113d4:	2a0203f3 	mov	w19, w2
+   113d8:	f9401768 	ldr	x8, [x27, #40]
+   113dc:	aa0103f4 	mov	x20, x1
+   113e0:	52800849 	mov	w9, #0x42                  	// #66
+   113e4:	f81f83a8 	stur	x8, [x29, #-8]
+   113e8:	a940a015 	ldp	x21, x8, [x0, #8]
+   113ec:	a90103f5 	stp	x21, x0, [sp, #16]
+   113f0:	a902fff5 	stp	x21, xzr, [sp, #40]
+   113f4:	f90013e8 	str	x8, [sp, #32]
+   113f8:	3900c7e9 	strb	w9, [sp, #49]
+   113fc:	b4002a55 	cbz	x21, 11944 <JVM_SetThreadPriority@@Base+0x594>
+   11400:	b94002a8 	ldr	w8, [x21]
+   11404:	53187d08 	lsr	w8, w8, #24
+   11408:	3900c7e8 	strb	w8, [sp, #49]
+   1140c:	34000e08 	cbz	w8, 115cc <JVM_SetThreadPriority@@Base+0x21c>
+   11410:	f0000077 	adrp	x23, 20000 <memset@plt+0xcf30>
+   11414:	f9410ef7 	ldr	x23, [x23, #536]
+   11418:	f0000076 	adrp	x22, 20000 <memset@plt+0xcf30>
+   1141c:	f94112d6 	ldr	x22, [x22, #544]
+   11420:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   11424:	913c354a 	add	x10, x10, #0xf0d
+   11428:	b0ffff9c 	adrp	x28, 2000 <JVM_Open@@Base-0xe030>
+   1142c:	9138bb9c 	add	x28, x28, #0xe2e
+   11430:	b0ffff98 	adrp	x24, 2000 <JVM_Open@@Base-0xe030>
+   11434:	912f3318 	add	x24, x24, #0xbcc
+   11438:	b0ffff99 	adrp	x25, 2000 <JVM_Open@@Base-0xe030>
+   1143c:	912f5339 	add	x25, x25, #0xbd4
+   11440:	b94002ba 	ldr	w26, [x21]
+   11444:	7200175f 	tst	w26, #0x3f
+   11448:	540000e1 	b.ne	11464 <JVM_SetThreadPriority@@Base+0xb4>  // b.any
+   1144c:	12005f48 	and	w8, w26, #0xffffff
+   11450:	2a1a03e9 	mov	w9, w26
+   11454:	88e97ea8 	casa	w9, w8, [x21]
+   11458:	6b1a013f 	cmp	w9, w26
+   1145c:	54000b40 	b.eq	115c4 <JVM_SetThreadPriority@@Base+0x214>  // b.none
+   11460:	17fffff8 	b	11440 <JVM_SetThreadPriority@@Base+0x90>
+   11464:	371805ba 	tbnz	w26, #3, 11518 <JVM_SetThreadPriority@@Base+0x168>
+   11468:	721f075f 	tst	w26, #0x6
+   1146c:	54000600 	b.eq	1152c <JVM_SetThreadPriority@@Base+0x17c>  // b.none
+   11470:	528000c0 	mov	w0, #0x6                   	// #6
+   11474:	aa1f03e1 	mov	x1, xzr
+   11478:	940005e2 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   1147c:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   11480:	913c354a 	add	x10, x10, #0xf0d
+   11484:	3607fde0 	tbz	w0, #0, 11440 <JVM_SetThreadPriority@@Base+0x90>
+   11488:	940005ee 	bl	12c40 <__errno@plt>
+   1148c:	f90003fb 	str	x27, [sp]
+   11490:	aa0003fb 	mov	x27, x0
+   11494:	b9400017 	ldr	w23, [x0]
+   11498:	910023e0 	add	x0, sp, #0x8
+   1149c:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   114a0:	913c3421 	add	x1, x1, #0xf0d
+   114a4:	52802e82 	mov	w2, #0x174                 	// #372
+   114a8:	528000c3 	mov	w3, #0x6                   	// #6
+   114ac:	aa1f03e4 	mov	x4, xzr
+   114b0:	12800005 	mov	w5, #0xffffffff            	// #-1
+   114b4:	940005d7 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   114b8:	910023e0 	add	x0, sp, #0x8
+   114bc:	940005d9 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   114c0:	aa1c03e1 	mov	x1, x28
+   114c4:	528005e2 	mov	w2, #0x2f                  	// #47
+   114c8:	940004d2 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   114cc:	aa1803e1 	mov	x1, x24
+   114d0:	528000e2 	mov	w2, #0x7                   	// #7
+   114d4:	940004cf 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   114d8:	12005f41 	and	w1, w26, #0xffffff
+   114dc:	94000695 	bl	12f30 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEj@plt>
+   114e0:	aa1903e1 	mov	x1, x25
+   114e4:	528000e2 	mov	w2, #0x7                   	// #7
+   114e8:	940004ca 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   114ec:	d3587f41 	ubfx	x1, x26, #24, #8
+   114f0:	9400068c 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   114f4:	910023e0 	add	x0, sp, #0x8
+   114f8:	940005ce 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   114fc:	b9000377 	str	w23, [x27]
+   11500:	f0000077 	adrp	x23, 20000 <memset@plt+0xcf30>
+   11504:	f9410ef7 	ldr	x23, [x23, #536]
+   11508:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   1150c:	913c354a 	add	x10, x10, #0xf0d
+   11510:	f94003fb 	ldr	x27, [sp]
+   11514:	17ffffcb 	b	11440 <JVM_SetThreadPriority@@Base+0x90>
+   11518:	aa1503e0 	mov	x0, x21
+   1151c:	aa0a03fa 	mov	x26, x10
+   11520:	9400067c 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   11524:	aa1a03ea 	mov	x10, x26
+   11528:	17ffffc6 	b	11440 <JVM_SetThreadPriority@@Base+0x90>
+   1152c:	370001fa 	tbnz	w26, #0, 11568 <JVM_SetThreadPriority@@Base+0x1b8>
+   11530:	372803fa 	tbnz	w26, #5, 115ac <JVM_SetThreadPriority@@Base+0x1fc>
+   11534:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   11538:	913c354a 	add	x10, x10, #0xf0d
+   1153c:	3627f83a 	tbz	w26, #4, 11440 <JVM_SetThreadPriority@@Base+0x90>
+   11540:	aa1503e0 	mov	x0, x21
+   11544:	aa1503e1 	mov	x1, x21
+   11548:	aa1a03e2 	mov	x2, x26
+   1154c:	aa1f03e3 	mov	x3, xzr
+   11550:	aa1f03e4 	mov	x4, xzr
+   11554:	94000683 	bl	12f60 <_ZN3art6Thread25EnsureFlipFunctionStartedEPS0_S1_NS0_13StateAndFlagsEPNS_14ThreadExitFlagEPb@plt>
+   11558:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   1155c:	913c354a 	add	x10, x10, #0xf0d
+   11560:	3607f700 	tbz	w0, #0, 11440 <JVM_SetThreadPriority@@Base+0x90>
+   11564:	1400001a 	b	115cc <JVM_SetThreadPriority@@Base+0x21c>
+   11568:	f94002fa 	ldr	x26, [x23]
+   1156c:	aa1f03e1 	mov	x1, xzr
+   11570:	aa1a03e0 	mov	x0, x26
+   11574:	9400068b 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   11578:	b94002a8 	ldr	w8, [x21]
+   1157c:	360000c8 	tbz	w8, #0, 11594 <JVM_SetThreadPriority@@Base+0x1e4>
+   11580:	f94002c0 	ldr	x0, [x22]
+   11584:	aa1f03e1 	mov	x1, xzr
+   11588:	9400066e 	bl	12f40 <_ZN3art17ConditionVariable4WaitEPNS_6ThreadE@plt>
+   1158c:	b94002a8 	ldr	w8, [x21]
+   11590:	3707ff88 	tbnz	w8, #0, 11580 <JVM_SetThreadPriority@@Base+0x1d0>
+   11594:	aa1a03e0 	mov	x0, x26
+   11598:	aa1f03e1 	mov	x1, xzr
+   1159c:	94000685 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   115a0:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   115a4:	913c354a 	add	x10, x10, #0xf0d
+   115a8:	17ffffa6 	b	11440 <JVM_SetThreadPriority@@Base+0x90>
+   115ac:	aa1503e0 	mov	x0, x21
+   115b0:	aa1503e1 	mov	x1, x21
+   115b4:	94000667 	bl	12f50 <_ZNK3art6Thread19WaitForFlipFunctionEPS0_@plt>
+   115b8:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   115bc:	913c354a 	add	x10, x10, #0xf0d
+   115c0:	17ffffa0 	b	11440 <JVM_SetThreadPriority@@Base+0x90>
+   115c4:	f943caa8 	ldr	x8, [x21, #1936]
+   115c8:	f904eea8 	str	x8, [x21, #2520]
+   115cc:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   115d0:	f9410508 	ldr	x8, [x8, #520]
+   115d4:	f9400bf5 	ldr	x21, [sp, #16]
+   115d8:	f9400116 	ldr	x22, [x8]
+   115dc:	aa1503e1 	mov	x1, x21
+   115e0:	aa1603e0 	mov	x0, x22
+   115e4:	9400066f 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   115e8:	910043e0 	add	x0, sp, #0x10
+   115ec:	aa1403e1 	mov	x1, x20
+   115f0:	9400060c 	bl	12e20 <_ZN3art6Thread17FromManagedThreadERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobject@plt>
+   115f4:	b4000060 	cbz	x0, 11600 <JVM_SetThreadPriority@@Base+0x250>
+   115f8:	2a1303e1 	mov	w1, w19
+   115fc:	9400060d 	bl	12e30 <_ZN3art6Thread17SetNativePriorityEi@plt>
+   11600:	aa1603e0 	mov	x0, x22
+   11604:	aa1503e1 	mov	x1, x21
+   11608:	9400066a 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   1160c:	f94017f3 	ldr	x19, [sp, #40]
+   11610:	b4001d73 	cbz	x19, 119bc <JVM_SetThreadPriority@@Base+0x60c>
+   11614:	3940c7e1 	ldrb	w1, [sp, #49]
+   11618:	3940c3e8 	ldrb	w8, [sp, #48]
+   1161c:	6b08003f 	cmp	w1, w8
+   11620:	540017a0 	b.eq	11914 <JVM_SetThreadPriority@@Base+0x564>  // b.none
+   11624:	340000a1 	cbz	w1, 11638 <JVM_SetThreadPriority@@Base+0x288>
+   11628:	34000fa8 	cbz	w8, 1181c <JVM_SetThreadPriority@@Base+0x46c>
+   1162c:	aa1303e0 	mov	x0, x19
+   11630:	94000408 	bl	12650 <JVM_IsNaN@@Base+0x10>
+   11634:	140000b8 	b	11914 <JVM_SetThreadPriority@@Base+0x564>
+   11638:	f000006c 	adrp	x12, 20000 <memset@plt+0xcf30>
+   1163c:	f9410d8c 	ldr	x12, [x12, #536]
+   11640:	f000006d 	adrp	x13, 20000 <memset@plt+0xcf30>
+   11644:	f94111ad 	ldr	x13, [x13, #544]
+   11648:	b0ffff99 	adrp	x25, 2000 <JVM_Open@@Base-0xe030>
+   1164c:	9138bb39 	add	x25, x25, #0xe2e
+   11650:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   11654:	912f314a 	add	x10, x10, #0xbcc
+   11658:	b0ffff8b 	adrp	x11, 2000 <JVM_Open@@Base-0xe030>
+   1165c:	912f516b 	add	x11, x11, #0xbd4
+   11660:	b9400278 	ldr	w24, [x19]
+   11664:	7200171f 	tst	w24, #0x3f
+   11668:	540000e1 	b.ne	11684 <JVM_SetThreadPriority@@Base+0x2d4>  // b.any
+   1166c:	12005f08 	and	w8, w24, #0xffffff
+   11670:	2a1803e9 	mov	w9, w24
+   11674:	88e97e68 	casa	w9, w8, [x19]
+   11678:	6b18013f 	cmp	w9, w24
+   1167c:	54000ca0 	b.eq	11810 <JVM_SetThreadPriority@@Base+0x460>  // b.none
+   11680:	17fffff8 	b	11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   11684:	aa0d03f5 	mov	x21, x13
+   11688:	aa0c03fc 	mov	x28, x12
+   1168c:	aa0b03fa 	mov	x26, x11
+   11690:	aa0a03f7 	mov	x23, x10
+   11694:	37180618 	tbnz	w24, #3, 11754 <JVM_SetThreadPriority@@Base+0x3a4>
+   11698:	aa1903f6 	mov	x22, x25
+   1169c:	721f071f 	tst	w24, #0x6
+   116a0:	54000600 	b.eq	11760 <JVM_SetThreadPriority@@Base+0x3b0>  // b.none
+   116a4:	528000c0 	mov	w0, #0x6                   	// #6
+   116a8:	aa1f03e1 	mov	x1, xzr
+   116ac:	94000555 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   116b0:	aa1603f9 	mov	x25, x22
+   116b4:	aa1703ea 	mov	x10, x23
+   116b8:	aa1a03eb 	mov	x11, x26
+   116bc:	aa1c03ec 	mov	x12, x28
+   116c0:	aa1503ed 	mov	x13, x21
+   116c4:	3607fce0 	tbz	w0, #0, 11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   116c8:	9400055e 	bl	12c40 <__errno@plt>
+   116cc:	aa0003f9 	mov	x25, x0
+   116d0:	b9400014 	ldr	w20, [x0]
+   116d4:	910023e0 	add	x0, sp, #0x8
+   116d8:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   116dc:	913c3421 	add	x1, x1, #0xf0d
+   116e0:	52802e82 	mov	w2, #0x174                 	// #372
+   116e4:	528000c3 	mov	w3, #0x6                   	// #6
+   116e8:	aa1f03e4 	mov	x4, xzr
+   116ec:	12800005 	mov	w5, #0xffffffff            	// #-1
+   116f0:	94000548 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   116f4:	910023e0 	add	x0, sp, #0x8
+   116f8:	9400054a 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   116fc:	aa1603e1 	mov	x1, x22
+   11700:	528005e2 	mov	w2, #0x2f                  	// #47
+   11704:	94000443 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11708:	aa1703e1 	mov	x1, x23
+   1170c:	528000e2 	mov	w2, #0x7                   	// #7
+   11710:	94000440 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11714:	12005f01 	and	w1, w24, #0xffffff
+   11718:	94000606 	bl	12f30 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEj@plt>
+   1171c:	aa1a03e1 	mov	x1, x26
+   11720:	528000e2 	mov	w2, #0x7                   	// #7
+   11724:	9400043b 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11728:	d3587f01 	ubfx	x1, x24, #24, #8
+   1172c:	940005fd 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   11730:	910023e0 	add	x0, sp, #0x8
+   11734:	9400053f 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   11738:	aa1503ed 	mov	x13, x21
+   1173c:	aa1c03ec 	mov	x12, x28
+   11740:	aa1a03eb 	mov	x11, x26
+   11744:	aa1703ea 	mov	x10, x23
+   11748:	b9000334 	str	w20, [x25]
+   1174c:	aa1603f9 	mov	x25, x22
+   11750:	17ffffc4 	b	11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   11754:	aa1303e0 	mov	x0, x19
+   11758:	940005ee 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   1175c:	14000024 	b	117ec <JVM_SetThreadPriority@@Base+0x43c>
+   11760:	37000298 	tbnz	w24, #0, 117b0 <JVM_SetThreadPriority@@Base+0x400>
+   11764:	372804f8 	tbnz	w24, #5, 11800 <JVM_SetThreadPriority@@Base+0x450>
+   11768:	aa1603f9 	mov	x25, x22
+   1176c:	aa1703ea 	mov	x10, x23
+   11770:	aa1a03eb 	mov	x11, x26
+   11774:	aa1c03ec 	mov	x12, x28
+   11778:	aa1503ed 	mov	x13, x21
+   1177c:	3627f738 	tbz	w24, #4, 11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   11780:	aa1303e0 	mov	x0, x19
+   11784:	aa1303e1 	mov	x1, x19
+   11788:	aa1803e2 	mov	x2, x24
+   1178c:	aa1f03e3 	mov	x3, xzr
+   11790:	aa1f03e4 	mov	x4, xzr
+   11794:	940005f3 	bl	12f60 <_ZN3art6Thread25EnsureFlipFunctionStartedEPS0_S1_NS0_13StateAndFlagsEPNS_14ThreadExitFlagEPb@plt>
+   11798:	aa1503ed 	mov	x13, x21
+   1179c:	aa1c03ec 	mov	x12, x28
+   117a0:	aa1a03eb 	mov	x11, x26
+   117a4:	aa1703ea 	mov	x10, x23
+   117a8:	3607f5c0 	tbz	w0, #0, 11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   117ac:	1400005a 	b	11914 <JVM_SetThreadPriority@@Base+0x564>
+   117b0:	f9400398 	ldr	x24, [x28]
+   117b4:	aa1f03e1 	mov	x1, xzr
+   117b8:	aa1803e0 	mov	x0, x24
+   117bc:	940005f9 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   117c0:	b9400268 	ldr	w8, [x19]
+   117c4:	360000c8 	tbz	w8, #0, 117dc <JVM_SetThreadPriority@@Base+0x42c>
+   117c8:	f94002a0 	ldr	x0, [x21]
+   117cc:	aa1f03e1 	mov	x1, xzr
+   117d0:	940005dc 	bl	12f40 <_ZN3art17ConditionVariable4WaitEPNS_6ThreadE@plt>
+   117d4:	b9400268 	ldr	w8, [x19]
+   117d8:	3707ff88 	tbnz	w8, #0, 117c8 <JVM_SetThreadPriority@@Base+0x418>
+   117dc:	aa1803e0 	mov	x0, x24
+   117e0:	aa1f03e1 	mov	x1, xzr
+   117e4:	940005f3 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   117e8:	aa1603f9 	mov	x25, x22
+   117ec:	aa1703ea 	mov	x10, x23
+   117f0:	aa1a03eb 	mov	x11, x26
+   117f4:	aa1c03ec 	mov	x12, x28
+   117f8:	aa1503ed 	mov	x13, x21
+   117fc:	17ffff99 	b	11660 <JVM_SetThreadPriority@@Base+0x2b0>
+   11800:	aa1303e0 	mov	x0, x19
+   11804:	aa1303e1 	mov	x1, x19
+   11808:	940005d2 	bl	12f50 <_ZNK3art6Thread19WaitForFlipFunctionEPS0_@plt>
+   1180c:	17fffff7 	b	117e8 <JVM_SetThreadPriority@@Base+0x438>
+   11810:	f943ca68 	ldr	x8, [x19, #1936]
+   11814:	f904ee68 	str	x8, [x19, #2520]
+   11818:	1400003f 	b	11914 <JVM_SetThreadPriority@@Base+0x564>
+   1181c:	52834b28 	mov	w8, #0x1a59                	// #6745
+   11820:	53081c35 	lsl	w21, w1, #24
+   11824:	8b080274 	add	x20, x19, x8
+   11828:	b9400268 	ldr	w8, [x19]
+   1182c:	37080128 	tbnz	w8, #1, 11850 <JVM_SetThreadPriority@@Base+0x4a0>
+   11830:	371001c8 	tbnz	w8, #2, 11868 <JVM_SetThreadPriority@@Base+0x4b8>
+   11834:	12005d09 	and	w9, w8, #0xffffff
+   11838:	2a0803ea 	mov	w10, w8
+   1183c:	2a150129 	orr	w9, w9, w21
+   11840:	88aafe69 	casl	w10, w9, [x19]
+   11844:	6b08015f 	cmp	w10, w8
+   11848:	54000160 	b.eq	11874 <JVM_SetThreadPriority@@Base+0x4c4>  // b.none
+   1184c:	17fffff7 	b	11828 <JVM_SetThreadPriority@@Base+0x478>
+   11850:	39400688 	ldrb	w8, [x20, #1]
+   11854:	aa1303e0 	mov	x0, x19
+   11858:	11000508 	add	w8, w8, #0x1
+   1185c:	39000688 	strb	w8, [x20, #1]
+   11860:	940005c4 	bl	12f70 <_ZN3art6Thread21RunCheckpointFunctionEv@plt>
+   11864:	17fffff1 	b	11828 <JVM_SetThreadPriority@@Base+0x478>
+   11868:	aa1303e0 	mov	x0, x19
+   1186c:	940005c5 	bl	12f80 <_ZN3art6Thread18RunEmptyCheckpointEv@plt>
+   11870:	17ffffee 	b	11828 <JVM_SetThreadPriority@@Base+0x478>
+   11874:	39400288 	ldrb	w8, [x20]
+   11878:	11000508 	add	w8, w8, #0x1
+   1187c:	39000288 	strb	w8, [x20]
+   11880:	f904ee7f 	str	xzr, [x19, #2520]
+   11884:	b9400268 	ldr	w8, [x19]
+   11888:	721f091f 	tst	w8, #0xe
+   1188c:	54000440 	b.eq	11914 <JVM_SetThreadPriority@@Base+0x564>  // b.none
+   11890:	b0ffff94 	adrp	x20, 2000 <JVM_Open@@Base-0xe030>
+   11894:	913c3694 	add	x20, x20, #0xf0d
+   11898:	b0ffff95 	adrp	x21, 2000 <JVM_Open@@Base-0xe030>
+   1189c:	9132a2b5 	add	x21, x21, #0xca8
+   118a0:	37180308 	tbnz	w8, #3, 11900 <JVM_SetThreadPriority@@Base+0x550>
+   118a4:	528000c0 	mov	w0, #0x6                   	// #6
+   118a8:	aa1f03e1 	mov	x1, xzr
+   118ac:	940004d5 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   118b0:	360002c0 	tbz	w0, #0, 11908 <JVM_SetThreadPriority@@Base+0x558>
+   118b4:	940004e3 	bl	12c40 <__errno@plt>
+   118b8:	aa0003f6 	mov	x22, x0
+   118bc:	b9400017 	ldr	w23, [x0]
+   118c0:	910023e0 	add	x0, sp, #0x8
+   118c4:	aa1403e1 	mov	x1, x20
+   118c8:	528022a2 	mov	w2, #0x115                 	// #277
+   118cc:	528000c3 	mov	w3, #0x6                   	// #6
+   118d0:	aa1f03e4 	mov	x4, xzr
+   118d4:	12800005 	mov	w5, #0xffffffff            	// #-1
+   118d8:	940004ce 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   118dc:	910023e0 	add	x0, sp, #0x8
+   118e0:	940004d0 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   118e4:	aa1503e1 	mov	x1, x21
+   118e8:	52800902 	mov	w2, #0x48                  	// #72
+   118ec:	940003c9 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   118f0:	910023e0 	add	x0, sp, #0x8
+   118f4:	940004cf 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   118f8:	b90002d7 	str	w23, [x22]
+   118fc:	14000003 	b	11908 <JVM_SetThreadPriority@@Base+0x558>
+   11900:	aa1303e0 	mov	x0, x19
+   11904:	94000583 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   11908:	b9400268 	ldr	w8, [x19]
+   1190c:	721f091f 	tst	w8, #0xe
+   11910:	54fffc81 	b.ne	118a0 <JVM_SetThreadPriority@@Base+0x4f0>  // b.any
+   11914:	f9401768 	ldr	x8, [x27, #40]
+   11918:	f85f83a9 	ldur	x9, [x29, #-8]
+   1191c:	eb09011f 	cmp	x8, x9
+   11920:	54000561 	b.ne	119cc <JVM_SetThreadPriority@@Base+0x61c>  // b.any
+   11924:	a9494ff4 	ldp	x20, x19, [sp, #144]
+   11928:	a94857f6 	ldp	x22, x21, [sp, #128]
+   1192c:	a9475ff8 	ldp	x24, x23, [sp, #112]
+   11930:	a94667fa 	ldp	x26, x25, [sp, #96]
+   11934:	a9456ffc 	ldp	x28, x27, [sp, #80]
+   11938:	a9447bfd 	ldp	x29, x30, [sp, #64]
+   1193c:	910283ff 	add	sp, sp, #0xa0
+   11940:	d65f03c0 	ret
+   11944:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   11948:	f9410908 	ldr	x8, [x8, #528]
+   1194c:	f9400100 	ldr	x0, [x8]
+   11950:	b4ffe3e0 	cbz	x0, 115cc <JVM_SetThreadPriority@@Base+0x21c>
+   11954:	394b0808 	ldrb	w8, [x0, #706]
+   11958:	34ffe3a8 	cbz	w8, 115cc <JVM_SetThreadPriority@@Base+0x21c>
+   1195c:	aa1f03e1 	mov	x1, xzr
+   11960:	94000568 	bl	12f00 <_ZN3art7Runtime14IsShuttingDownEPNS_6ThreadE@plt>
+   11964:	3707e340 	tbnz	w0, #0, 115cc <JVM_SetThreadPriority@@Base+0x21c>
+   11968:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   1196c:	912adc21 	add	x1, x1, #0xab7
+   11970:	910023e0 	add	x0, sp, #0x8
+   11974:	528004e2 	mov	w2, #0x27                  	// #39
+   11978:	528000c3 	mov	w3, #0x6                   	// #6
+   1197c:	aa1f03e4 	mov	x4, xzr
+   11980:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11984:	940004a3 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   11988:	910023e0 	add	x0, sp, #0x8
+   1198c:	940004a5 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   11990:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11994:	913a7821 	add	x1, x1, #0xe9e
+   11998:	52800b62 	mov	w2, #0x5b                  	// #91
+   1199c:	9400039d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   119a0:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   119a4:	912ca021 	add	x1, x1, #0xb28
+   119a8:	52800022 	mov	w2, #0x1                   	// #1
+   119ac:	94000399 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   119b0:	910023e0 	add	x0, sp, #0x8
+   119b4:	9400049f 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   119b8:	17ffff05 	b	115cc <JVM_SetThreadPriority@@Base+0x21c>
+   119bc:	910043e8 	add	x8, sp, #0x10
+   119c0:	91006100 	add	x0, x8, #0x18
+   119c4:	9400057f 	bl	12fc0 <_ZN3art23ScopedThreadStateChange33ScopedThreadChangeDestructorCheckEv@plt>
+   119c8:	17ffffd3 	b	11914 <JVM_SetThreadPriority@@Base+0x564>
+   119cc:	940005bd 	bl	130c0 <__stack_chk_fail@plt>
+
+00000000000119d0 <JVM_Yield@@Base>:
+   119d0:	1400051c 	b	12e40 <sched_yield@plt>
+	...
+
+00000000000119e0 <JVM_Sleep@@Base>:
+   119e0:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   119e4:	f9000bf3 	str	x19, [sp, #16]
+   119e8:	910003fd 	mov	x29, sp
+   119ec:	aa0303f3 	mov	x19, x3
+   119f0:	b40000a2 	cbz	x2, 11a04 <JVM_Sleep@@Base+0x24>
+   119f4:	37080282 	tbnz	w2, #1, 11a44 <JVM_Sleep@@Base+0x64>
+   119f8:	927ef448 	and	x8, x2, #0xfffffffffffffffc
+   119fc:	b9400101 	ldr	w1, [x8]
+   11a00:	14000002 	b	11a08 <JVM_Sleep@@Base+0x28>
+   11a04:	aa1f03e1 	mov	x1, xzr
+   11a08:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   11a0c:	f9411508 	ldr	x8, [x8, #552]
+   11a10:	39400108 	ldrb	w8, [x8]
+   11a14:	34000088 	cbz	w8, 11a24 <JVM_Sleep@@Base+0x44>
+   11a18:	d53bd048 	mrs	x8, tpidr_el0
+   11a1c:	f9401d00 	ldr	x0, [x8, #56]
+   11a20:	14000002 	b	11a28 <JVM_Sleep@@Base+0x48>
+   11a24:	aa1f03e0 	mov	x0, xzr
+   11a28:	aa1303e2 	mov	x2, x19
+   11a2c:	2a1f03e3 	mov	w3, wzr
+   11a30:	52800024 	mov	w4, #0x1                   	// #1
+   11a34:	528008a5 	mov	w5, #0x45                  	// #69
+   11a38:	f9400bf3 	ldr	x19, [sp, #16]
+   11a3c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   11a40:	14000504 	b	12e50 <_ZN3art7Monitor4WaitEPNS_6ThreadENS_6ObjPtrINS_6mirror6ObjectEEElibNS_11ThreadStateE@plt>
+   11a44:	f9400400 	ldr	x0, [x0, #8]
+   11a48:	aa0203e1 	mov	x1, x2
+   11a4c:	94000589 	bl	13070 <_ZNK3art6Thread19DecodeGlobalJObjectEP8_jobject@plt>
+   11a50:	aa0003e1 	mov	x1, x0
+   11a54:	17ffffed 	b	11a08 <JVM_Sleep@@Base+0x28>
+	...
+
+0000000000011a60 <JVM_CurrentThread@@Base>:
+   11a60:	d10103ff 	sub	sp, sp, #0x40
+   11a64:	a9017bfd 	stp	x29, x30, [sp, #16]
+   11a68:	f90013f5 	str	x21, [sp, #32]
+   11a6c:	a9034ff4 	stp	x20, x19, [sp, #48]
+   11a70:	910043fd 	add	x29, sp, #0x10
+   11a74:	d53bd054 	mrs	x20, tpidr_el0
+   11a78:	aa0003f3 	mov	x19, x0
+   11a7c:	f9401688 	ldr	x8, [x20, #40]
+   11a80:	f90007e8 	str	x8, [sp, #8]
+   11a84:	f9400415 	ldr	x21, [x0, #8]
+   11a88:	f94076a8 	ldr	x8, [x21, #232]
+   11a8c:	b50000c8 	cbnz	x8, 11aa4 <JVM_CurrentThread@@Base+0x44>
+   11a90:	f94072a1 	ldr	x1, [x21, #224]
+   11a94:	b4000341 	cbz	x1, 11afc <JVM_CurrentThread@@Base+0x9c>
+   11a98:	aa1303e0 	mov	x0, x19
+   11a9c:	94000411 	bl	12ae0 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x2d0>
+   11aa0:	14000018 	b	11b00 <JVM_CurrentThread@@Base+0xa0>
+   11aa4:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11aa8:	912e4c21 	add	x1, x1, #0xb93
+   11aac:	910003e0 	mov	x0, sp
+   11ab0:	528049c2 	mov	w2, #0x24e                 	// #590
+   11ab4:	528000c3 	mov	w3, #0x6                   	// #6
+   11ab8:	aa1f03e4 	mov	x4, xzr
+   11abc:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11ac0:	94000454 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   11ac4:	910003e0 	mov	x0, sp
+   11ac8:	94000456 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   11acc:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11ad0:	9130dc21 	add	x1, x1, #0xc37
+   11ad4:	528004c2 	mov	w2, #0x26                  	// #38
+   11ad8:	9400034e 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11adc:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11ae0:	912ca021 	add	x1, x1, #0xb28
+   11ae4:	52800022 	mov	w2, #0x1                   	// #1
+   11ae8:	9400034a 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11aec:	910003e0 	mov	x0, sp
+   11af0:	94000450 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   11af4:	f94072a1 	ldr	x1, [x21, #224]
+   11af8:	b5fffd01 	cbnz	x1, 11a98 <JVM_CurrentThread@@Base+0x38>
+   11afc:	aa1f03e0 	mov	x0, xzr
+   11b00:	f9401688 	ldr	x8, [x20, #40]
+   11b04:	f94007e9 	ldr	x9, [sp, #8]
+   11b08:	eb09011f 	cmp	x8, x9
+   11b0c:	540000c1 	b.ne	11b24 <JVM_CurrentThread@@Base+0xc4>  // b.any
+   11b10:	a9434ff4 	ldp	x20, x19, [sp, #48]
+   11b14:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   11b18:	f94013f5 	ldr	x21, [sp, #32]
+   11b1c:	910103ff 	add	sp, sp, #0x40
+   11b20:	d65f03c0 	ret
+   11b24:	94000567 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000011b30 <JVM_Interrupt@@Base>:
+   11b30:	d10143ff 	sub	sp, sp, #0x50
+   11b34:	a9027bfd 	stp	x29, x30, [sp, #32]
+   11b38:	a90357f6 	stp	x22, x21, [sp, #48]
+   11b3c:	a9044ff4 	stp	x20, x19, [sp, #64]
+   11b40:	910083fd 	add	x29, sp, #0x20
+   11b44:	d53bd056 	mrs	x22, tpidr_el0
+   11b48:	aa0103f5 	mov	x21, x1
+   11b4c:	f94016c8 	ldr	x8, [x22, #40]
+   11b50:	f0000069 	adrp	x9, 20000 <memset@plt+0xcf30>
+   11b54:	f9410529 	ldr	x9, [x9, #520]
+   11b58:	f81f83a8 	stur	x8, [x29, #-8]
+   11b5c:	a940a013 	ldp	x19, x8, [x0, #8]
+   11b60:	f9400134 	ldr	x20, [x9]
+   11b64:	a90003f3 	stp	x19, x0, [sp]
+   11b68:	aa1303e1 	mov	x1, x19
+   11b6c:	aa1403e0 	mov	x0, x20
+   11b70:	f9000be8 	str	x8, [sp, #16]
+   11b74:	9400050b 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   11b78:	910003e0 	mov	x0, sp
+   11b7c:	aa1503e1 	mov	x1, x21
+   11b80:	940004a8 	bl	12e20 <_ZN3art6Thread17FromManagedThreadERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobject@plt>
+   11b84:	b4000060 	cbz	x0, 11b90 <JVM_Interrupt@@Base+0x60>
+   11b88:	f94003e1 	ldr	x1, [sp]
+   11b8c:	940004b5 	bl	12e60 <_ZN3art6Thread9InterruptEPS0_@plt>
+   11b90:	aa1403e0 	mov	x0, x20
+   11b94:	aa1303e1 	mov	x1, x19
+   11b98:	94000506 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   11b9c:	f94016c8 	ldr	x8, [x22, #40]
+   11ba0:	f85f83a9 	ldur	x9, [x29, #-8]
+   11ba4:	eb09011f 	cmp	x8, x9
+   11ba8:	540000c1 	b.ne	11bc0 <JVM_Interrupt@@Base+0x90>  // b.any
+   11bac:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   11bb0:	a94357f6 	ldp	x22, x21, [sp, #48]
+   11bb4:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   11bb8:	910143ff 	add	sp, sp, #0x50
+   11bbc:	d65f03c0 	ret
+   11bc0:	94000540 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000011bd0 <JVM_IsInterrupted@@Base>:
+   11bd0:	d10143ff 	sub	sp, sp, #0x50
+   11bd4:	a9027bfd 	stp	x29, x30, [sp, #32]
+   11bd8:	a90357f6 	stp	x22, x21, [sp, #48]
+   11bdc:	a9044ff4 	stp	x20, x19, [sp, #64]
+   11be0:	910083fd 	add	x29, sp, #0x20
+   11be4:	d53bd056 	mrs	x22, tpidr_el0
+   11be8:	f94016c8 	ldr	x8, [x22, #40]
+   11bec:	72001c5f 	tst	w2, #0xff
+   11bf0:	f81f83a8 	stur	x8, [x29, #-8]
+   11bf4:	540000a0 	b.eq	11c08 <JVM_IsInterrupted@@Base+0x38>  // b.none
+   11bf8:	f9400400 	ldr	x0, [x0, #8]
+   11bfc:	9400049d 	bl	12e70 <_ZN3art6Thread11InterruptedEv@plt>
+   11c00:	12000015 	and	w21, w0, #0x1
+   11c04:	14000016 	b	11c5c <JVM_IsInterrupted@@Base+0x8c>
+   11c08:	f0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   11c0c:	f9410508 	ldr	x8, [x8, #520]
+   11c10:	a940a413 	ldp	x19, x9, [x0, #8]
+   11c14:	aa0103f5 	mov	x21, x1
+   11c18:	f9400114 	ldr	x20, [x8]
+   11c1c:	a90003f3 	stp	x19, x0, [sp]
+   11c20:	aa1303e1 	mov	x1, x19
+   11c24:	aa1403e0 	mov	x0, x20
+   11c28:	f9000be9 	str	x9, [sp, #16]
+   11c2c:	940004dd 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   11c30:	910003e0 	mov	x0, sp
+   11c34:	aa1503e1 	mov	x1, x21
+   11c38:	9400047a 	bl	12e20 <_ZN3art6Thread17FromManagedThreadERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobject@plt>
+   11c3c:	b4000080 	cbz	x0, 11c4c <JVM_IsInterrupted@@Base+0x7c>
+   11c40:	94000490 	bl	12e80 <_ZN3art6Thread13IsInterruptedEv@plt>
+   11c44:	12000015 	and	w21, w0, #0x1
+   11c48:	14000002 	b	11c50 <JVM_IsInterrupted@@Base+0x80>
+   11c4c:	2a1f03f5 	mov	w21, wzr
+   11c50:	aa1403e0 	mov	x0, x20
+   11c54:	aa1303e1 	mov	x1, x19
+   11c58:	940004d6 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   11c5c:	f94016c8 	ldr	x8, [x22, #40]
+   11c60:	f85f83a9 	ldur	x9, [x29, #-8]
+   11c64:	eb09011f 	cmp	x8, x9
+   11c68:	540000e1 	b.ne	11c84 <JVM_IsInterrupted@@Base+0xb4>  // b.any
+   11c6c:	2a1503e0 	mov	w0, w21
+   11c70:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   11c74:	a94357f6 	ldp	x22, x21, [sp, #48]
+   11c78:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   11c7c:	910143ff 	add	sp, sp, #0x50
+   11c80:	d65f03c0 	ret
+   11c84:	9400050f 	bl	130c0 <__stack_chk_fail@plt>
+	...
+
+0000000000011c90 <JVM_HoldsLock@@Base>:
+   11c90:	d10283ff 	sub	sp, sp, #0xa0
+   11c94:	a9047bfd 	stp	x29, x30, [sp, #64]
+   11c98:	a9056ffc 	stp	x28, x27, [sp, #80]
+   11c9c:	a90667fa 	stp	x26, x25, [sp, #96]
+   11ca0:	a9075ff8 	stp	x24, x23, [sp, #112]
+   11ca4:	a90857f6 	stp	x22, x21, [sp, #128]
+   11ca8:	a9094ff4 	stp	x20, x19, [sp, #144]
+   11cac:	910103fd 	add	x29, sp, #0x40
+   11cb0:	d53bd05a 	mrs	x26, tpidr_el0
+   11cb4:	aa0203f3 	mov	x19, x2
+   11cb8:	f9401748 	ldr	x8, [x26, #40]
+   11cbc:	52800849 	mov	w9, #0x42                  	// #66
+   11cc0:	f81f83a8 	stur	x8, [x29, #-8]
+   11cc4:	a940a014 	ldp	x20, x8, [x0, #8]
+   11cc8:	a902fff4 	stp	x20, xzr, [sp, #40]
+   11ccc:	a90103f4 	stp	x20, x0, [sp, #16]
+   11cd0:	f90013e8 	str	x8, [sp, #32]
+   11cd4:	3900c7e9 	strb	w9, [sp, #49]
+   11cd8:	b4002894 	cbz	x20, 121e8 <JVM_HoldsLock@@Base+0x558>
+   11cdc:	b9400288 	ldr	w8, [x20]
+   11ce0:	53187d08 	lsr	w8, w8, #24
+   11ce4:	3900c7e8 	strb	w8, [sp, #49]
+   11ce8:	34000c48 	cbz	w8, 11e70 <JVM_HoldsLock@@Base+0x1e0>
+   11cec:	f000007b 	adrp	x27, 20000 <memset@plt+0xcf30>
+   11cf0:	f9410f7b 	ldr	x27, [x27, #536]
+   11cf4:	f000007c 	adrp	x28, 20000 <memset@plt+0xcf30>
+   11cf8:	f941139c 	ldr	x28, [x28, #544]
+   11cfc:	b0ffff95 	adrp	x21, 2000 <JVM_Open@@Base-0xe030>
+   11d00:	913c36b5 	add	x21, x21, #0xf0d
+   11d04:	b0ffff96 	adrp	x22, 2000 <JVM_Open@@Base-0xe030>
+   11d08:	9138bad6 	add	x22, x22, #0xe2e
+   11d0c:	b0ffff97 	adrp	x23, 2000 <JVM_Open@@Base-0xe030>
+   11d10:	912f32f7 	add	x23, x23, #0xbcc
+   11d14:	b0ffff98 	adrp	x24, 2000 <JVM_Open@@Base-0xe030>
+   11d18:	912f5318 	add	x24, x24, #0xbd4
+   11d1c:	b9400299 	ldr	w25, [x20]
+   11d20:	7200173f 	tst	w25, #0x3f
+   11d24:	540000e1 	b.ne	11d40 <JVM_HoldsLock@@Base+0xb0>  // b.any
+   11d28:	12005f28 	and	w8, w25, #0xffffff
+   11d2c:	2a1903e9 	mov	w9, w25
+   11d30:	88e97e88 	casa	w9, w8, [x20]
+   11d34:	6b19013f 	cmp	w9, w25
+   11d38:	54000980 	b.eq	11e68 <JVM_HoldsLock@@Base+0x1d8>  // b.none
+   11d3c:	17fffff8 	b	11d1c <JVM_HoldsLock@@Base+0x8c>
+   11d40:	37180539 	tbnz	w25, #3, 11de4 <JVM_HoldsLock@@Base+0x154>
+   11d44:	721f073f 	tst	w25, #0x6
+   11d48:	54000540 	b.eq	11df0 <JVM_HoldsLock@@Base+0x160>  // b.none
+   11d4c:	528000c0 	mov	w0, #0x6                   	// #6
+   11d50:	aa1f03e1 	mov	x1, xzr
+   11d54:	940003ab 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   11d58:	3607fe20 	tbz	w0, #0, 11d1c <JVM_HoldsLock@@Base+0x8c>
+   11d5c:	940003b9 	bl	12c40 <__errno@plt>
+   11d60:	f90003fa 	str	x26, [sp]
+   11d64:	aa0003fa 	mov	x26, x0
+   11d68:	b9400015 	ldr	w21, [x0]
+   11d6c:	910023e0 	add	x0, sp, #0x8
+   11d70:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11d74:	913c3421 	add	x1, x1, #0xf0d
+   11d78:	52802e82 	mov	w2, #0x174                 	// #372
+   11d7c:	528000c3 	mov	w3, #0x6                   	// #6
+   11d80:	aa1f03e4 	mov	x4, xzr
+   11d84:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11d88:	940003a2 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   11d8c:	910023e0 	add	x0, sp, #0x8
+   11d90:	940003a4 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   11d94:	aa1603e1 	mov	x1, x22
+   11d98:	528005e2 	mov	w2, #0x2f                  	// #47
+   11d9c:	9400029d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11da0:	aa1703e1 	mov	x1, x23
+   11da4:	528000e2 	mov	w2, #0x7                   	// #7
+   11da8:	9400029a 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11dac:	12005f21 	and	w1, w25, #0xffffff
+   11db0:	94000460 	bl	12f30 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEj@plt>
+   11db4:	aa1803e1 	mov	x1, x24
+   11db8:	528000e2 	mov	w2, #0x7                   	// #7
+   11dbc:	94000295 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11dc0:	d3587f21 	ubfx	x1, x25, #24, #8
+   11dc4:	94000457 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   11dc8:	910023e0 	add	x0, sp, #0x8
+   11dcc:	94000399 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   11dd0:	b9000355 	str	w21, [x26]
+   11dd4:	f94003fa 	ldr	x26, [sp]
+   11dd8:	b0ffff95 	adrp	x21, 2000 <JVM_Open@@Base-0xe030>
+   11ddc:	913c36b5 	add	x21, x21, #0xf0d
+   11de0:	17ffffcf 	b	11d1c <JVM_HoldsLock@@Base+0x8c>
+   11de4:	aa1403e0 	mov	x0, x20
+   11de8:	9400044a 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   11dec:	17ffffcc 	b	11d1c <JVM_HoldsLock@@Base+0x8c>
+   11df0:	37000179 	tbnz	w25, #0, 11e1c <JVM_HoldsLock@@Base+0x18c>
+   11df4:	37280339 	tbnz	w25, #5, 11e58 <JVM_HoldsLock@@Base+0x1c8>
+   11df8:	3627f939 	tbz	w25, #4, 11d1c <JVM_HoldsLock@@Base+0x8c>
+   11dfc:	aa1403e0 	mov	x0, x20
+   11e00:	aa1403e1 	mov	x1, x20
+   11e04:	aa1903e2 	mov	x2, x25
+   11e08:	aa1f03e3 	mov	x3, xzr
+   11e0c:	aa1f03e4 	mov	x4, xzr
+   11e10:	94000454 	bl	12f60 <_ZN3art6Thread25EnsureFlipFunctionStartedEPS0_S1_NS0_13StateAndFlagsEPNS_14ThreadExitFlagEPb@plt>
+   11e14:	3607f840 	tbz	w0, #0, 11d1c <JVM_HoldsLock@@Base+0x8c>
+   11e18:	14000016 	b	11e70 <JVM_HoldsLock@@Base+0x1e0>
+   11e1c:	f9400379 	ldr	x25, [x27]
+   11e20:	aa1f03e1 	mov	x1, xzr
+   11e24:	aa1903e0 	mov	x0, x25
+   11e28:	9400045e 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   11e2c:	b9400288 	ldr	w8, [x20]
+   11e30:	360000c8 	tbz	w8, #0, 11e48 <JVM_HoldsLock@@Base+0x1b8>
+   11e34:	f9400380 	ldr	x0, [x28]
+   11e38:	aa1f03e1 	mov	x1, xzr
+   11e3c:	94000441 	bl	12f40 <_ZN3art17ConditionVariable4WaitEPNS_6ThreadE@plt>
+   11e40:	b9400288 	ldr	w8, [x20]
+   11e44:	3707ff88 	tbnz	w8, #0, 11e34 <JVM_HoldsLock@@Base+0x1a4>
+   11e48:	aa1903e0 	mov	x0, x25
+   11e4c:	aa1f03e1 	mov	x1, xzr
+   11e50:	94000458 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   11e54:	17ffffb2 	b	11d1c <JVM_HoldsLock@@Base+0x8c>
+   11e58:	aa1403e0 	mov	x0, x20
+   11e5c:	aa1403e1 	mov	x1, x20
+   11e60:	9400043c 	bl	12f50 <_ZNK3art6Thread19WaitForFlipFunctionEPS0_@plt>
+   11e64:	17ffffae 	b	11d1c <JVM_HoldsLock@@Base+0x8c>
+   11e68:	f943ca88 	ldr	x8, [x20, #1936]
+   11e6c:	f904ee88 	str	x8, [x20, #2520]
+   11e70:	b4002033 	cbz	x19, 12274 <JVM_HoldsLock@@Base+0x5e4>
+   11e74:	f9400bf4 	ldr	x20, [sp, #16]
+   11e78:	37081f53 	tbnz	w19, #1, 12260 <JVM_HoldsLock@@Base+0x5d0>
+   11e7c:	927ef668 	and	x8, x19, #0xfffffffffffffffc
+   11e80:	b9400101 	ldr	w1, [x8]
+   11e84:	b4001f81 	cbz	x1, 12274 <JVM_HoldsLock@@Base+0x5e4>
+   11e88:	aa1403e0 	mov	x0, x20
+   11e8c:	94000405 	bl	12ea0 <_ZNK3art6Thread9HoldsLockENS_6ObjPtrINS_6mirror6ObjectEEE@plt>
+   11e90:	12000013 	and	w19, w0, #0x1
+   11e94:	f94017f4 	ldr	x20, [sp, #40]
+   11e98:	b4001fb4 	cbz	x20, 1228c <JVM_HoldsLock@@Base+0x5fc>
+   11e9c:	3940c7e1 	ldrb	w1, [sp, #49]
+   11ea0:	3940c3e8 	ldrb	w8, [sp, #48]
+   11ea4:	6b08003f 	cmp	w1, w8
+   11ea8:	54001860 	b.eq	121b4 <JVM_HoldsLock@@Base+0x524>  // b.none
+   11eac:	340000a1 	cbz	w1, 11ec0 <JVM_HoldsLock@@Base+0x230>
+   11eb0:	34001068 	cbz	w8, 120bc <JVM_HoldsLock@@Base+0x42c>
+   11eb4:	aa1403e0 	mov	x0, x20
+   11eb8:	940001e6 	bl	12650 <JVM_IsNaN@@Base+0x10>
+   11ebc:	140000be 	b	121b4 <JVM_HoldsLock@@Base+0x524>
+   11ec0:	f000006c 	adrp	x12, 20000 <memset@plt+0xcf30>
+   11ec4:	f9410d8c 	ldr	x12, [x12, #536]
+   11ec8:	f000006d 	adrp	x13, 20000 <memset@plt+0xcf30>
+   11ecc:	f94111ad 	ldr	x13, [x13, #544]
+   11ed0:	b0ffff8a 	adrp	x10, 2000 <JVM_Open@@Base-0xe030>
+   11ed4:	9138b94a 	add	x10, x10, #0xe2e
+   11ed8:	b0ffff8b 	adrp	x11, 2000 <JVM_Open@@Base-0xe030>
+   11edc:	912f316b 	add	x11, x11, #0xbcc
+   11ee0:	b0ffff8e 	adrp	x14, 2000 <JVM_Open@@Base-0xe030>
+   11ee4:	912f51ce 	add	x14, x14, #0xbd4
+   11ee8:	b9400299 	ldr	w25, [x20]
+   11eec:	7200173f 	tst	w25, #0x3f
+   11ef0:	540000e1 	b.ne	11f0c <JVM_HoldsLock@@Base+0x27c>  // b.any
+   11ef4:	12005f28 	and	w8, w25, #0xffffff
+   11ef8:	2a1903e9 	mov	w9, w25
+   11efc:	88e97e88 	casa	w9, w8, [x20]
+   11f00:	6b19013f 	cmp	w9, w25
+   11f04:	54000d60 	b.eq	120b0 <JVM_HoldsLock@@Base+0x420>  // b.none
+   11f08:	17fffff8 	b	11ee8 <JVM_HoldsLock@@Base+0x258>
+   11f0c:	aa0e03f7 	mov	x23, x14
+   11f10:	aa0d03f5 	mov	x21, x13
+   11f14:	aa0c03fc 	mov	x28, x12
+   11f18:	aa0b03fb 	mov	x27, x11
+   11f1c:	aa0a03f8 	mov	x24, x10
+   11f20:	37180659 	tbnz	w25, #3, 11fe8 <JVM_HoldsLock@@Base+0x358>
+   11f24:	721f073f 	tst	w25, #0x6
+   11f28:	f90003fa 	str	x26, [sp]
+   11f2c:	54000640 	b.eq	11ff4 <JVM_HoldsLock@@Base+0x364>  // b.none
+   11f30:	528000c0 	mov	w0, #0x6                   	// #6
+   11f34:	aa1f03e1 	mov	x1, xzr
+   11f38:	94000332 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   11f3c:	f94003fa 	ldr	x26, [sp]
+   11f40:	aa1803ea 	mov	x10, x24
+   11f44:	aa1b03eb 	mov	x11, x27
+   11f48:	aa1c03ec 	mov	x12, x28
+   11f4c:	aa1503ed 	mov	x13, x21
+   11f50:	aa1703ee 	mov	x14, x23
+   11f54:	3607fca0 	tbz	w0, #0, 11ee8 <JVM_HoldsLock@@Base+0x258>
+   11f58:	9400033a 	bl	12c40 <__errno@plt>
+   11f5c:	aa0003fa 	mov	x26, x0
+   11f60:	b9400016 	ldr	w22, [x0]
+   11f64:	910023e0 	add	x0, sp, #0x8
+   11f68:	b0ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   11f6c:	913c3421 	add	x1, x1, #0xf0d
+   11f70:	52802e82 	mov	w2, #0x174                 	// #372
+   11f74:	528000c3 	mov	w3, #0x6                   	// #6
+   11f78:	aa1f03e4 	mov	x4, xzr
+   11f7c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   11f80:	94000324 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   11f84:	910023e0 	add	x0, sp, #0x8
+   11f88:	94000326 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   11f8c:	aa1803e1 	mov	x1, x24
+   11f90:	528005e2 	mov	w2, #0x2f                  	// #47
+   11f94:	9400021f 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11f98:	aa1b03e1 	mov	x1, x27
+   11f9c:	528000e2 	mov	w2, #0x7                   	// #7
+   11fa0:	9400021c 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11fa4:	12005f21 	and	w1, w25, #0xffffff
+   11fa8:	940003e2 	bl	12f30 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEj@plt>
+   11fac:	aa1703e1 	mov	x1, x23
+   11fb0:	528000e2 	mov	w2, #0x7                   	// #7
+   11fb4:	94000217 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   11fb8:	d3587f21 	ubfx	x1, x25, #24, #8
+   11fbc:	940003d9 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   11fc0:	910023e0 	add	x0, sp, #0x8
+   11fc4:	9400031b 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   11fc8:	b9000356 	str	w22, [x26]
+   11fcc:	f94003fa 	ldr	x26, [sp]
+   11fd0:	aa1703ee 	mov	x14, x23
+   11fd4:	aa1503ed 	mov	x13, x21
+   11fd8:	aa1c03ec 	mov	x12, x28
+   11fdc:	aa1b03eb 	mov	x11, x27
+   11fe0:	aa1803ea 	mov	x10, x24
+   11fe4:	17ffffc1 	b	11ee8 <JVM_HoldsLock@@Base+0x258>
+   11fe8:	aa1403e0 	mov	x0, x20
+   11fec:	940003c9 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   11ff0:	14000026 	b	12088 <JVM_HoldsLock@@Base+0x3f8>
+   11ff4:	370002d9 	tbnz	w25, #0, 1204c <JVM_HoldsLock@@Base+0x3bc>
+   11ff8:	37280559 	tbnz	w25, #5, 120a0 <JVM_HoldsLock@@Base+0x410>
+   11ffc:	f94003fa 	ldr	x26, [sp]
+   12000:	aa1803ea 	mov	x10, x24
+   12004:	aa1b03eb 	mov	x11, x27
+   12008:	aa1c03ec 	mov	x12, x28
+   1200c:	aa1503ed 	mov	x13, x21
+   12010:	aa1703ee 	mov	x14, x23
+   12014:	3627f6b9 	tbz	w25, #4, 11ee8 <JVM_HoldsLock@@Base+0x258>
+   12018:	aa1403e0 	mov	x0, x20
+   1201c:	aa1403e1 	mov	x1, x20
+   12020:	aa1903e2 	mov	x2, x25
+   12024:	aa1f03e3 	mov	x3, xzr
+   12028:	aa1f03e4 	mov	x4, xzr
+   1202c:	940003cd 	bl	12f60 <_ZN3art6Thread25EnsureFlipFunctionStartedEPS0_S1_NS0_13StateAndFlagsEPNS_14ThreadExitFlagEPb@plt>
+   12030:	aa1703ee 	mov	x14, x23
+   12034:	aa1503ed 	mov	x13, x21
+   12038:	aa1c03ec 	mov	x12, x28
+   1203c:	aa1b03eb 	mov	x11, x27
+   12040:	aa1803ea 	mov	x10, x24
+   12044:	3607f520 	tbz	w0, #0, 11ee8 <JVM_HoldsLock@@Base+0x258>
+   12048:	1400005b 	b	121b4 <JVM_HoldsLock@@Base+0x524>
+   1204c:	f9400399 	ldr	x25, [x28]
+   12050:	aa1f03e1 	mov	x1, xzr
+   12054:	aa1903e0 	mov	x0, x25
+   12058:	940003d2 	bl	12fa0 <_ZN3art5Mutex13ExclusiveLockEPNS_6ThreadE@plt>
+   1205c:	b9400288 	ldr	w8, [x20]
+   12060:	360000c8 	tbz	w8, #0, 12078 <JVM_HoldsLock@@Base+0x3e8>
+   12064:	f94002a0 	ldr	x0, [x21]
+   12068:	aa1f03e1 	mov	x1, xzr
+   1206c:	940003b5 	bl	12f40 <_ZN3art17ConditionVariable4WaitEPNS_6ThreadE@plt>
+   12070:	b9400288 	ldr	w8, [x20]
+   12074:	3707ff88 	tbnz	w8, #0, 12064 <JVM_HoldsLock@@Base+0x3d4>
+   12078:	aa1903e0 	mov	x0, x25
+   1207c:	aa1f03e1 	mov	x1, xzr
+   12080:	940003cc 	bl	12fb0 <_ZN3art5Mutex15ExclusiveUnlockEPNS_6ThreadE@plt>
+   12084:	f94003fa 	ldr	x26, [sp]
+   12088:	aa1803ea 	mov	x10, x24
+   1208c:	aa1b03eb 	mov	x11, x27
+   12090:	aa1c03ec 	mov	x12, x28
+   12094:	aa1503ed 	mov	x13, x21
+   12098:	aa1703ee 	mov	x14, x23
+   1209c:	17ffff93 	b	11ee8 <JVM_HoldsLock@@Base+0x258>
+   120a0:	aa1403e0 	mov	x0, x20
+   120a4:	aa1403e1 	mov	x1, x20
+   120a8:	940003aa 	bl	12f50 <_ZNK3art6Thread19WaitForFlipFunctionEPS0_@plt>
+   120ac:	17fffff6 	b	12084 <JVM_HoldsLock@@Base+0x3f4>
+   120b0:	f943ca88 	ldr	x8, [x20, #1936]
+   120b4:	f904ee88 	str	x8, [x20, #2520]
+   120b8:	1400003f 	b	121b4 <JVM_HoldsLock@@Base+0x524>
+   120bc:	52834b28 	mov	w8, #0x1a59                	// #6745
+   120c0:	53081c36 	lsl	w22, w1, #24
+   120c4:	8b080295 	add	x21, x20, x8
+   120c8:	b9400288 	ldr	w8, [x20]
+   120cc:	37080128 	tbnz	w8, #1, 120f0 <JVM_HoldsLock@@Base+0x460>
+   120d0:	371001c8 	tbnz	w8, #2, 12108 <JVM_HoldsLock@@Base+0x478>
+   120d4:	12005d09 	and	w9, w8, #0xffffff
+   120d8:	2a0803ea 	mov	w10, w8
+   120dc:	2a160129 	orr	w9, w9, w22
+   120e0:	88aafe89 	casl	w10, w9, [x20]
+   120e4:	6b08015f 	cmp	w10, w8
+   120e8:	54000160 	b.eq	12114 <JVM_HoldsLock@@Base+0x484>  // b.none
+   120ec:	17fffff7 	b	120c8 <JVM_HoldsLock@@Base+0x438>
+   120f0:	394006a8 	ldrb	w8, [x21, #1]
+   120f4:	aa1403e0 	mov	x0, x20
+   120f8:	11000508 	add	w8, w8, #0x1
+   120fc:	390006a8 	strb	w8, [x21, #1]
+   12100:	9400039c 	bl	12f70 <_ZN3art6Thread21RunCheckpointFunctionEv@plt>
+   12104:	17fffff1 	b	120c8 <JVM_HoldsLock@@Base+0x438>
+   12108:	aa1403e0 	mov	x0, x20
+   1210c:	9400039d 	bl	12f80 <_ZN3art6Thread18RunEmptyCheckpointEv@plt>
+   12110:	17ffffee 	b	120c8 <JVM_HoldsLock@@Base+0x438>
+   12114:	394002a8 	ldrb	w8, [x21]
+   12118:	11000508 	add	w8, w8, #0x1
+   1211c:	390002a8 	strb	w8, [x21]
+   12120:	f904ee9f 	str	xzr, [x20, #2520]
+   12124:	b9400288 	ldr	w8, [x20]
+   12128:	721f091f 	tst	w8, #0xe
+   1212c:	54000440 	b.eq	121b4 <JVM_HoldsLock@@Base+0x524>  // b.none
+   12130:	90ffff95 	adrp	x21, 2000 <JVM_Open@@Base-0xe030>
+   12134:	913c36b5 	add	x21, x21, #0xf0d
+   12138:	90ffff96 	adrp	x22, 2000 <JVM_Open@@Base-0xe030>
+   1213c:	9132a2d6 	add	x22, x22, #0xca8
+   12140:	37180308 	tbnz	w8, #3, 121a0 <JVM_HoldsLock@@Base+0x510>
+   12144:	528000c0 	mov	w0, #0x6                   	// #6
+   12148:	aa1f03e1 	mov	x1, xzr
+   1214c:	940002ad 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   12150:	360002c0 	tbz	w0, #0, 121a8 <JVM_HoldsLock@@Base+0x518>
+   12154:	940002bb 	bl	12c40 <__errno@plt>
+   12158:	aa0003f7 	mov	x23, x0
+   1215c:	b9400018 	ldr	w24, [x0]
+   12160:	910023e0 	add	x0, sp, #0x8
+   12164:	aa1503e1 	mov	x1, x21
+   12168:	528022a2 	mov	w2, #0x115                 	// #277
+   1216c:	528000c3 	mov	w3, #0x6                   	// #6
+   12170:	aa1f03e4 	mov	x4, xzr
+   12174:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12178:	940002a6 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   1217c:	910023e0 	add	x0, sp, #0x8
+   12180:	940002a8 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12184:	aa1603e1 	mov	x1, x22
+   12188:	52800902 	mov	w2, #0x48                  	// #72
+   1218c:	940001a1 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12190:	910023e0 	add	x0, sp, #0x8
+   12194:	940002a7 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12198:	b90002f8 	str	w24, [x23]
+   1219c:	14000003 	b	121a8 <JVM_HoldsLock@@Base+0x518>
+   121a0:	aa1403e0 	mov	x0, x20
+   121a4:	9400035b 	bl	12f10 <_ZN3art6Thread25PassActiveSuspendBarriersEv@plt>
+   121a8:	b9400288 	ldr	w8, [x20]
+   121ac:	721f091f 	tst	w8, #0xe
+   121b0:	54fffc81 	b.ne	12140 <JVM_HoldsLock@@Base+0x4b0>  // b.any
+   121b4:	f9401748 	ldr	x8, [x26, #40]
+   121b8:	f85f83a9 	ldur	x9, [x29, #-8]
+   121bc:	eb09011f 	cmp	x8, x9
+   121c0:	540006e1 	b.ne	1229c <JVM_HoldsLock@@Base+0x60c>  // b.any
+   121c4:	2a1303e0 	mov	w0, w19
+   121c8:	a9494ff4 	ldp	x20, x19, [sp, #144]
+   121cc:	a94857f6 	ldp	x22, x21, [sp, #128]
+   121d0:	a9475ff8 	ldp	x24, x23, [sp, #112]
+   121d4:	a94667fa 	ldp	x26, x25, [sp, #96]
+   121d8:	a9456ffc 	ldp	x28, x27, [sp, #80]
+   121dc:	a9447bfd 	ldp	x29, x30, [sp, #64]
+   121e0:	910283ff 	add	sp, sp, #0xa0
+   121e4:	d65f03c0 	ret
+   121e8:	d0000068 	adrp	x8, 20000 <memset@plt+0xcf30>
+   121ec:	f9410908 	ldr	x8, [x8, #528]
+   121f0:	f9400100 	ldr	x0, [x8]
+   121f4:	b4ffe3e0 	cbz	x0, 11e70 <JVM_HoldsLock@@Base+0x1e0>
+   121f8:	394b0808 	ldrb	w8, [x0, #706]
+   121fc:	34ffe3a8 	cbz	w8, 11e70 <JVM_HoldsLock@@Base+0x1e0>
+   12200:	aa1f03e1 	mov	x1, xzr
+   12204:	9400033f 	bl	12f00 <_ZN3art7Runtime14IsShuttingDownEPNS_6ThreadE@plt>
+   12208:	3707e340 	tbnz	w0, #0, 11e70 <JVM_HoldsLock@@Base+0x1e0>
+   1220c:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12210:	912adc21 	add	x1, x1, #0xab7
+   12214:	910023e0 	add	x0, sp, #0x8
+   12218:	528004e2 	mov	w2, #0x27                  	// #39
+   1221c:	528000c3 	mov	w3, #0x6                   	// #6
+   12220:	aa1f03e4 	mov	x4, xzr
+   12224:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12228:	9400027a 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   1222c:	910023e0 	add	x0, sp, #0x8
+   12230:	9400027c 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12234:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12238:	913a7821 	add	x1, x1, #0xe9e
+   1223c:	52800b62 	mov	w2, #0x5b                  	// #91
+   12240:	94000174 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12244:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12248:	912ca021 	add	x1, x1, #0xb28
+   1224c:	52800022 	mov	w2, #0x1                   	// #1
+   12250:	94000170 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12254:	910023e0 	add	x0, sp, #0x8
+   12258:	94000276 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   1225c:	17ffff05 	b	11e70 <JVM_HoldsLock@@Base+0x1e0>
+   12260:	aa1403e0 	mov	x0, x20
+   12264:	aa1303e1 	mov	x1, x19
+   12268:	94000382 	bl	13070 <_ZNK3art6Thread19DecodeGlobalJObjectEP8_jobject@plt>
+   1226c:	aa0003e1 	mov	x1, x0
+   12270:	b5ffe0c1 	cbnz	x1, 11e88 <JVM_HoldsLock@@Base+0x1f8>
+   12274:	90ffff80 	adrp	x0, 2000 <JVM_Open@@Base-0xe030>
+   12278:	91387c00 	add	x0, x0, #0xe1f
+   1227c:	94000305 	bl	12e90 <_ZN3art25ThrowNullPointerExceptionEPKc@plt>
+   12280:	2a1f03f3 	mov	w19, wzr
+   12284:	f94017f4 	ldr	x20, [sp, #40]
+   12288:	b5ffe0b4 	cbnz	x20, 11e9c <JVM_HoldsLock@@Base+0x20c>
+   1228c:	910043e8 	add	x8, sp, #0x10
+   12290:	91006100 	add	x0, x8, #0x18
+   12294:	9400034b 	bl	12fc0 <_ZN3art23ScopedThreadStateChange33ScopedThreadChangeDestructorCheckEv@plt>
+   12298:	17ffffc7 	b	121b4 <JVM_HoldsLock@@Base+0x524>
+   1229c:	94000389 	bl	130c0 <__stack_chk_fail@plt>
+
+00000000000122a0 <JVM_SetNativeThreadName@@Base>:
+   122a0:	d10083ff 	sub	sp, sp, #0x20
+   122a4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   122a8:	910043fd 	add	x29, sp, #0x10
+   122ac:	528000c0 	mov	w0, #0x6                   	// #6
+   122b0:	aa1f03e1 	mov	x1, xzr
+   122b4:	94000253 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   122b8:	36000380 	tbz	w0, #0, 12328 <JVM_SetNativeThreadName@@Base+0x88>
+   122bc:	94000261 	bl	12c40 <__errno@plt>
+   122c0:	b9400008 	ldr	w8, [x0]
+   122c4:	d503201f 	nop
+   122c8:	70f855e1 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   122cc:	910003e0 	mov	x0, sp
+   122d0:	52803762 	mov	w2, #0x1bb                 	// #443
+   122d4:	528000c3 	mov	w3, #0x6                   	// #6
+   122d8:	aa1f03e4 	mov	x4, xzr
+   122dc:	12800005 	mov	w5, #0xffffffff            	// #-1
+   122e0:	b81fc3a8 	stur	w8, [x29, #-4]
+   122e4:	9400024b 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   122e8:	910003e0 	mov	x0, sp
+   122ec:	9400024d 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   122f0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   122f4:	91374c21 	add	x1, x1, #0xdd3
+   122f8:	52800702 	mov	w2, #0x38                  	// #56
+   122fc:	94000145 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12300:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12304:	9131d821 	add	x1, x1, #0xc76
+   12308:	528001e2 	mov	w2, #0xf                   	// #15
+   1230c:	94000141 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12310:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12314:	91341821 	add	x1, x1, #0xd06
+   12318:	52800542 	mov	w2, #0x2a                  	// #42
+   1231c:	9400013d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12320:	910003e0 	mov	x0, sp
+   12324:	94000243 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12328:	d10013a0 	sub	x0, x29, #0x4
+   1232c:	97fff795 	bl	10180 <JVM_Open@@Base+0x150>
+
+0000000000012330 <JVM_IHashCode@@Base>:
+   12330:	d10083ff 	sub	sp, sp, #0x20
+   12334:	a9017bfd 	stp	x29, x30, [sp, #16]
+   12338:	910043fd 	add	x29, sp, #0x10
+   1233c:	528000c0 	mov	w0, #0x6                   	// #6
+   12340:	aa1f03e1 	mov	x1, xzr
+   12344:	9400022f 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   12348:	36000380 	tbz	w0, #0, 123b8 <JVM_IHashCode@@Base+0x88>
+   1234c:	9400023d 	bl	12c40 <__errno@plt>
+   12350:	b9400008 	ldr	w8, [x0]
+   12354:	d503201f 	nop
+   12358:	70f85161 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   1235c:	910003e0 	mov	x0, sp
+   12360:	52803822 	mov	w2, #0x1c1                 	// #449
+   12364:	528000c3 	mov	w3, #0x6                   	// #6
+   12368:	aa1f03e4 	mov	x4, xzr
+   1236c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12370:	b81fc3a8 	stur	w8, [x29, #-4]
+   12374:	94000227 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12378:	910003e0 	mov	x0, sp
+   1237c:	94000229 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12380:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12384:	912d1c21 	add	x1, x1, #0xb47
+   12388:	528004a2 	mov	w2, #0x25                  	// #37
+   1238c:	94000121 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12390:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12394:	9131d821 	add	x1, x1, #0xc76
+   12398:	528001e2 	mov	w2, #0xf                   	// #15
+   1239c:	9400011d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   123a0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   123a4:	9139f421 	add	x1, x1, #0xe7d
+   123a8:	52800402 	mov	w2, #0x20                  	// #32
+   123ac:	94000119 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   123b0:	910003e0 	mov	x0, sp
+   123b4:	9400021f 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   123b8:	d10013a0 	sub	x0, x29, #0x4
+   123bc:	97fff771 	bl	10180 <JVM_Open@@Base+0x150>
+
+00000000000123c0 <JVM_NanoTime@@Base>:
+   123c0:	d10083ff 	sub	sp, sp, #0x20
+   123c4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   123c8:	910043fd 	add	x29, sp, #0x10
+   123cc:	528000c0 	mov	w0, #0x6                   	// #6
+   123d0:	aa1f03e1 	mov	x1, xzr
+   123d4:	9400020b 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   123d8:	36000380 	tbz	w0, #0, 12448 <JVM_NanoTime@@Base+0x88>
+   123dc:	94000219 	bl	12c40 <__errno@plt>
+   123e0:	b9400008 	ldr	w8, [x0]
+   123e4:	d503201f 	nop
+   123e8:	70f84ce1 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   123ec:	910003e0 	mov	x0, sp
+   123f0:	528038e2 	mov	w2, #0x1c7                 	// #455
+   123f4:	528000c3 	mov	w3, #0x6                   	// #6
+   123f8:	aa1f03e4 	mov	x4, xzr
+   123fc:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12400:	b81fc3a8 	stur	w8, [x29, #-4]
+   12404:	94000203 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12408:	910003e0 	mov	x0, sp
+   1240c:	94000205 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12410:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12414:	91283021 	add	x1, x1, #0xa0c
+   12418:	52800482 	mov	w2, #0x24                  	// #36
+   1241c:	940000fd 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12420:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12424:	9131d821 	add	x1, x1, #0xc76
+   12428:	528001e2 	mov	w2, #0xf                   	// #15
+   1242c:	940000f9 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12430:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12434:	91300821 	add	x1, x1, #0xc02
+   12438:	528003e2 	mov	w2, #0x1f                  	// #31
+   1243c:	940000f5 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12440:	910003e0 	mov	x0, sp
+   12444:	940001fb 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12448:	d10013a0 	sub	x0, x29, #0x4
+   1244c:	97fff74d 	bl	10180 <JVM_Open@@Base+0x150>
+
+0000000000012450 <JVM_ArrayCopy@@Base>:
+   12450:	d10083ff 	sub	sp, sp, #0x20
+   12454:	a9017bfd 	stp	x29, x30, [sp, #16]
+   12458:	910043fd 	add	x29, sp, #0x10
+   1245c:	528000c0 	mov	w0, #0x6                   	// #6
+   12460:	aa1f03e1 	mov	x1, xzr
+   12464:	940001e7 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   12468:	36000380 	tbz	w0, #0, 124d8 <JVM_ArrayCopy@@Base+0x88>
+   1246c:	940001f5 	bl	12c40 <__errno@plt>
+   12470:	b9400008 	ldr	w8, [x0]
+   12474:	d503201f 	nop
+   12478:	70f84861 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   1247c:	910003e0 	mov	x0, sp
+   12480:	528039c2 	mov	w2, #0x1ce                 	// #462
+   12484:	528000c3 	mov	w3, #0x6                   	// #6
+   12488:	aa1f03e4 	mov	x4, xzr
+   1248c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12490:	b81fc3a8 	stur	w8, [x29, #-4]
+   12494:	940001df 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12498:	910003e0 	mov	x0, sp
+   1249c:	940001e1 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   124a0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   124a4:	9128c421 	add	x1, x1, #0xa31
+   124a8:	52800902 	mov	w2, #0x48                  	// #72
+   124ac:	940000d9 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   124b0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   124b4:	9131d821 	add	x1, x1, #0xc76
+   124b8:	528001e2 	mov	w2, #0xf                   	// #15
+   124bc:	940000d5 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   124c0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   124c4:	912eac21 	add	x1, x1, #0xbab
+   124c8:	52800402 	mov	w2, #0x20                  	// #32
+   124cc:	940000d1 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   124d0:	910003e0 	mov	x0, sp
+   124d4:	940001d7 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   124d8:	d10013a0 	sub	x0, x29, #0x4
+   124dc:	97fff729 	bl	10180 <JVM_Open@@Base+0x150>
+
+00000000000124e0 <JVM_FindSignal@@Base>:
+   124e0:	d10083ff 	sub	sp, sp, #0x20
+   124e4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   124e8:	910043fd 	add	x29, sp, #0x10
+   124ec:	528000c0 	mov	w0, #0x6                   	// #6
+   124f0:	aa1f03e1 	mov	x1, xzr
+   124f4:	940001c3 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   124f8:	36000280 	tbz	w0, #0, 12548 <JVM_FindSignal@@Base+0x68>
+   124fc:	940001d1 	bl	12c40 <__errno@plt>
+   12500:	b9400008 	ldr	w8, [x0]
+   12504:	d503201f 	nop
+   12508:	70f843e1 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   1250c:	910003e0 	mov	x0, sp
+   12510:	52803a62 	mov	w2, #0x1d3                 	// #467
+   12514:	528000c3 	mov	w3, #0x6                   	// #6
+   12518:	aa1f03e4 	mov	x4, xzr
+   1251c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12520:	b81fc3a8 	stur	w8, [x29, #-4]
+   12524:	940001bb 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12528:	910003e0 	mov	x0, sp
+   1252c:	940001bd 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12530:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12534:	91321821 	add	x1, x1, #0xc86
+   12538:	52800422 	mov	w2, #0x21                  	// #33
+   1253c:	940000b5 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12540:	910003e0 	mov	x0, sp
+   12544:	940001bb 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12548:	d10013a0 	sub	x0, x29, #0x4
+   1254c:	97fff70d 	bl	10180 <JVM_Open@@Base+0x150>
+
+0000000000012550 <JVM_RegisterSignal@@Base>:
+   12550:	d10083ff 	sub	sp, sp, #0x20
+   12554:	a9017bfd 	stp	x29, x30, [sp, #16]
+   12558:	910043fd 	add	x29, sp, #0x10
+   1255c:	528000c0 	mov	w0, #0x6                   	// #6
+   12560:	aa1f03e1 	mov	x1, xzr
+   12564:	940001a7 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   12568:	36000280 	tbz	w0, #0, 125b8 <JVM_RegisterSignal@@Base+0x68>
+   1256c:	940001b5 	bl	12c40 <__errno@plt>
+   12570:	b9400008 	ldr	w8, [x0]
+   12574:	d503201f 	nop
+   12578:	70f84061 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   1257c:	910003e0 	mov	x0, sp
+   12580:	52803b22 	mov	w2, #0x1d9                 	// #473
+   12584:	528000c3 	mov	w3, #0x6                   	// #6
+   12588:	aa1f03e4 	mov	x4, xzr
+   1258c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12590:	b81fc3a8 	stur	w8, [x29, #-4]
+   12594:	9400019f 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12598:	910003e0 	mov	x0, sp
+   1259c:	940001a1 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   125a0:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   125a4:	912db421 	add	x1, x1, #0xb6d
+   125a8:	528004a2 	mov	w2, #0x25                  	// #37
+   125ac:	94000099 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   125b0:	910003e0 	mov	x0, sp
+   125b4:	9400019f 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   125b8:	d10013a0 	sub	x0, x29, #0x4
+   125bc:	97fff6f1 	bl	10180 <JVM_Open@@Base+0x150>
+
+00000000000125c0 <JVM_RaiseSignal@@Base>:
+   125c0:	d10083ff 	sub	sp, sp, #0x20
+   125c4:	a9017bfd 	stp	x29, x30, [sp, #16]
+   125c8:	910043fd 	add	x29, sp, #0x10
+   125cc:	528000c0 	mov	w0, #0x6                   	// #6
+   125d0:	aa1f03e1 	mov	x1, xzr
+   125d4:	9400018b 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   125d8:	36000280 	tbz	w0, #0, 12628 <JVM_RaiseSignal@@Base+0x68>
+   125dc:	94000199 	bl	12c40 <__errno@plt>
+   125e0:	b9400008 	ldr	w8, [x0]
+   125e4:	d503201f 	nop
+   125e8:	70f83ce1 	adr	x1, 2d87 <JVM_Open@@Base-0xd2a9>
+   125ec:	910003e0 	mov	x0, sp
+   125f0:	52803bc2 	mov	w2, #0x1de                 	// #478
+   125f4:	528000c3 	mov	w3, #0x6                   	// #6
+   125f8:	aa1f03e4 	mov	x4, xzr
+   125fc:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12600:	b81fc3a8 	stur	w8, [x29, #-4]
+   12604:	94000183 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12608:	910003e0 	mov	x0, sp
+   1260c:	94000185 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12610:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12614:	9129e821 	add	x1, x1, #0xa7a
+   12618:	52800442 	mov	w2, #0x22                  	// #34
+   1261c:	9400007d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12620:	910003e0 	mov	x0, sp
+   12624:	94000183 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12628:	d10013a0 	sub	x0, x29, #0x4
+   1262c:	97fff6d5 	bl	10180 <JVM_Open@@Base+0x150>
+
+0000000000012630 <JVM_Halt@@Base>:
+   12630:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   12634:	910003fd 	mov	x29, sp
+   12638:	9400021e 	bl	12eb0 <_exit@plt>
+   1263c:	00000000 	udf	#0
+
+0000000000012640 <JVM_IsNaN@@Base>:
+   12640:	1e602000 	fcmp	d0, d0
+   12644:	1a9f77e0 	cset	w0, vs
+   12648:	d65f03c0 	ret
+   1264c:	00000000 	udf	#0
+   12650:	d101c3ff 	sub	sp, sp, #0x70
+   12654:	a9017bfd 	stp	x29, x30, [sp, #16]
+   12658:	a9026ffc 	stp	x28, x27, [sp, #32]
+   1265c:	a90367fa 	stp	x26, x25, [sp, #48]
+   12660:	a9045ff8 	stp	x24, x23, [sp, #64]
+   12664:	a90557f6 	stp	x22, x21, [sp, #80]
+   12668:	a9064ff4 	stp	x20, x19, [sp, #96]
+   1266c:	910043fd 	add	x29, sp, #0x10
+   12670:	d53bd049 	mrs	x9, tpidr_el0
+   12674:	2a0103f3 	mov	w19, w1
+   12678:	aa0003f4 	mov	x20, x0
+   1267c:	f9401528 	ldr	x8, [x9, #40]
+   12680:	53081c2a 	lsl	w10, w1, #24
+   12684:	f90007e8 	str	x8, [sp, #8]
+   12688:	d503201f 	nop
+   1268c:	d503201f 	nop
+   12690:	b9400288 	ldr	w8, [x20]
+   12694:	72081d1f 	tst	w8, #0xff000000
+   12698:	54000280 	b.eq	126e8 <JVM_IsNaN@@Base+0xa8>  // b.none
+   1269c:	12005d0b 	and	w11, w8, #0xffffff
+   126a0:	2a0803ec 	mov	w12, w8
+   126a4:	2a0a016b 	orr	w11, w11, w10
+   126a8:	88ac7e8b 	cas	w12, w11, [x20]
+   126ac:	6b08019f 	cmp	w12, w8
+   126b0:	54ffff01 	b.ne	12690 <JVM_IsNaN@@Base+0x50>  // b.any
+   126b4:	f9401529 	ldr	x9, [x9, #40]
+   126b8:	f94007ea 	ldr	x10, [sp, #8]
+   126bc:	eb0a013f 	cmp	x9, x10
+   126c0:	54000a41 	b.ne	12808 <JVM_IsNaN@@Base+0x1c8>  // b.any
+   126c4:	53187d00 	lsr	w0, w8, #24
+   126c8:	a9464ff4 	ldp	x20, x19, [sp, #96]
+   126cc:	a94557f6 	ldp	x22, x21, [sp, #80]
+   126d0:	a9445ff8 	ldp	x24, x23, [sp, #64]
+   126d4:	a94367fa 	ldp	x26, x25, [sp, #48]
+   126d8:	a9426ffc 	ldp	x28, x27, [sp, #32]
+   126dc:	a9417bfd 	ldp	x29, x30, [sp, #16]
+   126e0:	9101c3ff 	add	sp, sp, #0x70
+   126e4:	d65f03c0 	ret
+   126e8:	90ffff96 	adrp	x22, 2000 <JVM_Open@@Base-0xe030>
+   126ec:	912fced6 	add	x22, x22, #0xbf3
+   126f0:	90ffff97 	adrp	x23, 2000 <JVM_Open@@Base-0xe030>
+   126f4:	9134c6f7 	add	x23, x23, #0xd31
+   126f8:	90ffff98 	adrp	x24, 2000 <JVM_Open@@Base-0xe030>
+   126fc:	912ca318 	add	x24, x24, #0xb28
+   12700:	90ffff99 	adrp	x25, 2000 <JVM_Open@@Base-0xe030>
+   12704:	9131cf39 	add	x25, x25, #0xc73
+   12708:	90ffff9b 	adrp	x27, 2000 <JVM_Open@@Base-0xe030>
+   1270c:	912b937b 	add	x27, x27, #0xae4
+   12710:	90ffff9c 	adrp	x28, 2000 <JVM_Open@@Base-0xe030>
+   12714:	912a779c 	add	x28, x28, #0xa9d
+   12718:	90ffff9a 	adrp	x26, 2000 <JVM_Open@@Base-0xe030>
+   1271c:	9136935a 	add	x26, x26, #0xda4
+   12720:	d53bd055 	mrs	x21, tpidr_el0
+   12724:	910003e0 	mov	x0, sp
+   12728:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   1272c:	913c3421 	add	x1, x1, #0xf0d
+   12730:	52801422 	mov	w2, #0xa1                  	// #161
+   12734:	528000c3 	mov	w3, #0x6                   	// #6
+   12738:	aa1f03e4 	mov	x4, xzr
+   1273c:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12740:	94000134 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12744:	910003e0 	mov	x0, sp
+   12748:	94000136 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   1274c:	aa1603e1 	mov	x1, x22
+   12750:	528001c2 	mov	w2, #0xe                   	// #14
+   12754:	9400002f 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12758:	aa1703e1 	mov	x1, x23
+   1275c:	528003c2 	mov	w2, #0x1e                  	// #30
+   12760:	9400002c 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12764:	aa1803e1 	mov	x1, x24
+   12768:	52800022 	mov	w2, #0x1                   	// #1
+   1276c:	94000029 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12770:	aa1903e1 	mov	x1, x25
+   12774:	52800042 	mov	w2, #0x2                   	// #2
+   12778:	94000026 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   1277c:	aa1803e1 	mov	x1, x24
+   12780:	52800022 	mov	w2, #0x1                   	// #1
+   12784:	94000023 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12788:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   1278c:	912f7021 	add	x1, x1, #0xbdc
+   12790:	528002c2 	mov	w2, #0x16                  	// #22
+   12794:	9400001f 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   12798:	aa1b03e1 	mov	x1, x27
+   1279c:	52800422 	mov	w2, #0x21                  	// #33
+   127a0:	9400001c 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   127a4:	2a1f03e1 	mov	w1, wzr
+   127a8:	940001de 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   127ac:	aa1c03e1 	mov	x1, x28
+   127b0:	52800322 	mov	w2, #0x19                  	// #25
+   127b4:	94000017 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   127b8:	2a1f03e1 	mov	w1, wzr
+   127bc:	940001d9 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   127c0:	aa1a03e1 	mov	x1, x26
+   127c4:	52800042 	mov	w2, #0x2                   	// #2
+   127c8:	94000012 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   127cc:	2a1303e1 	mov	w1, w19
+   127d0:	940001d4 	bl	12f20 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEENS_11ThreadStateE@plt>
+   127d4:	aa1803e1 	mov	x1, x24
+   127d8:	52800022 	mov	w2, #0x1                   	// #1
+   127dc:	9400000d 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   127e0:	aa1403e1 	mov	x1, x20
+   127e4:	940001eb 	bl	12f90 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEERKNS_6ThreadE@plt>
+   127e8:	aa1803e1 	mov	x1, x24
+   127ec:	52800022 	mov	w2, #0x1                   	// #1
+   127f0:	94000008 	bl	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>
+   127f4:	f9401ea1 	ldr	x1, [x21, #56]
+   127f8:	940001e6 	bl	12f90 <_ZN3artlsERNSt3__113basic_ostreamIcNS0_11char_traitsIcEEEERKNS_6ThreadE@plt>
+   127fc:	910003e0 	mov	x0, sp
+   12800:	9400010c 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12804:	17ffffc8 	b	12724 <JVM_IsNaN@@Base+0xe4>
+   12808:	9400022e 	bl	130c0 <__stack_chk_fail@plt>
+   1280c:	00000000 	udf	#0
+
+0000000000012810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>:
+   12810:	d101c3ff 	sub	sp, sp, #0x70
+   12814:	a9027bfd 	stp	x29, x30, [sp, #32]
+   12818:	a90367fa 	stp	x26, x25, [sp, #48]
+   1281c:	a9045ff8 	stp	x24, x23, [sp, #64]
+   12820:	a90557f6 	stp	x22, x21, [sp, #80]
+   12824:	a9064ff4 	stp	x20, x19, [sp, #96]
+   12828:	910083fd 	add	x29, sp, #0x20
+   1282c:	aa0003f3 	mov	x19, x0
+   12830:	d53bd05a 	mrs	x26, tpidr_el0
+   12834:	aa0103f4 	mov	x20, x1
+   12838:	f9401748 	ldr	x8, [x26, #40]
+   1283c:	910003e0 	mov	x0, sp
+   12840:	aa1303e1 	mov	x1, x19
+   12844:	aa0203f6 	mov	x22, x2
+   12848:	f81f83a8 	stur	x8, [x29, #-8]
+   1284c:	a9007fff 	stp	xzr, xzr, [sp]
+   12850:	940001e4 	bl	12fe0 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3_@plt>
+   12854:	394003e8 	ldrb	w8, [sp]
+   12858:	34000588 	cbz	w8, 12908 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0xf8>
+   1285c:	f9400268 	ldr	x8, [x19]
+   12860:	52801609 	mov	w9, #0xb0                  	// #176
+   12864:	8b160296 	add	x22, x20, x22
+   12868:	f85e8108 	ldur	x8, [x8, #-24]
+   1286c:	8b080275 	add	x21, x19, x8
+   12870:	b9400aa8 	ldr	w8, [x21, #8]
+   12874:	b94092a5 	ldr	w5, [x21, #144]
+   12878:	f94016b8 	ldr	x24, [x21, #40]
+   1287c:	0a090108 	and	w8, w8, w9
+   12880:	7100811f 	cmp	w8, #0x20
+   12884:	9a9402d7 	csel	x23, x22, x20, eq	// eq = none
+   12888:	310004bf 	cmn	w5, #0x1
+   1288c:	54000221 	b.ne	128d0 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0xc0>  // b.any
+   12890:	910043e8 	add	x8, sp, #0x10
+   12894:	aa1503e0 	mov	x0, x21
+   12898:	940001e2 	bl	13020 <_ZNKSt3__18ios_base6getlocEv@plt>
+   1289c:	d0000061 	adrp	x1, 20000 <memset@plt+0xcf30>
+   128a0:	f9411821 	ldr	x1, [x1, #560]
+   128a4:	910043e0 	add	x0, sp, #0x10
+   128a8:	940001e6 	bl	13040 <_ZNKSt3__16locale9use_facetERNS0_2idE@plt>
+   128ac:	f9400008 	ldr	x8, [x0]
+   128b0:	52800401 	mov	w1, #0x20                  	// #32
+   128b4:	f9401d08 	ldr	x8, [x8, #56]
+   128b8:	d63f0100 	blr	x8
+   128bc:	2a0003f9 	mov	w25, w0
+   128c0:	910043e0 	add	x0, sp, #0x10
+   128c4:	940001db 	bl	13030 <_ZNSt3__16localeD1Ev@plt>
+   128c8:	12001f25 	and	w5, w25, #0xff
+   128cc:	b90092a5 	str	w5, [x21, #144]
+   128d0:	aa1803e0 	mov	x0, x24
+   128d4:	aa1403e1 	mov	x1, x20
+   128d8:	aa1703e2 	mov	x2, x23
+   128dc:	aa1603e3 	mov	x3, x22
+   128e0:	aa1503e4 	mov	x4, x21
+   128e4:	9400001b 	bl	12950 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x140>
+   128e8:	b5000100 	cbnz	x0, 12908 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0xf8>
+   128ec:	f9400268 	ldr	x8, [x19]
+   128f0:	528000a9 	mov	w9, #0x5                   	// #5
+   128f4:	f85e8108 	ldur	x8, [x8, #-24]
+   128f8:	8b080260 	add	x0, x19, x8
+   128fc:	b9402008 	ldr	w8, [x0, #32]
+   12900:	2a090101 	orr	w1, w8, w9
+   12904:	940001d3 	bl	13050 <_ZNSt3__18ios_base5clearEj@plt>
+   12908:	910003e0 	mov	x0, sp
+   1290c:	940001b9 	bl	12ff0 <_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev@plt>
+   12910:	f9401748 	ldr	x8, [x26, #40]
+   12914:	f85f83a9 	ldur	x9, [x29, #-8]
+   12918:	eb09011f 	cmp	x8, x9
+   1291c:	54000121 	b.ne	12940 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x130>  // b.any
+   12920:	aa1303e0 	mov	x0, x19
+   12924:	a9464ff4 	ldp	x20, x19, [sp, #96]
+   12928:	a94557f6 	ldp	x22, x21, [sp, #80]
+   1292c:	a9445ff8 	ldp	x24, x23, [sp, #64]
+   12930:	a94367fa 	ldp	x26, x25, [sp, #48]
+   12934:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   12938:	9101c3ff 	add	sp, sp, #0x70
+   1293c:	d65f03c0 	ret
+   12940:	940001e0 	bl	130c0 <__stack_chk_fail@plt>
+	...
+   12950:	d10203ff 	sub	sp, sp, #0x80
+   12954:	a9027bfd 	stp	x29, x30, [sp, #32]
+   12958:	f9001bfb 	str	x27, [sp, #48]
+   1295c:	a90467fa 	stp	x26, x25, [sp, #64]
+   12960:	a9055ff8 	stp	x24, x23, [sp, #80]
+   12964:	a90657f6 	stp	x22, x21, [sp, #96]
+   12968:	a9074ff4 	stp	x20, x19, [sp, #112]
+   1296c:	910083fd 	add	x29, sp, #0x20
+   12970:	d53bd05a 	mrs	x26, tpidr_el0
+   12974:	aa0003f3 	mov	x19, x0
+   12978:	f9401748 	ldr	x8, [x26, #40]
+   1297c:	f81f83a8 	stur	x8, [x29, #-8]
+   12980:	b4000940 	cbz	x0, 12aa8 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x298>
+   12984:	f9400c88 	ldr	x8, [x4, #24]
+   12988:	cb010069 	sub	x9, x3, x1
+   1298c:	2a0503f8 	mov	w24, w5
+   12990:	aa0403f4 	mov	x20, x4
+   12994:	aa0303f6 	mov	x22, x3
+   12998:	aa0203f5 	mov	x21, x2
+   1299c:	eb090108 	subs	x8, x8, x9
+   129a0:	cb010059 	sub	x25, x2, x1
+   129a4:	9a9fc117 	csel	x23, x8, xzr, gt
+   129a8:	f100073f 	cmp	x25, #0x1
+   129ac:	5400010b 	b.lt	129cc <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x1bc>  // b.tstop
+   129b0:	f9400268 	ldr	x8, [x19]
+   129b4:	aa1303e0 	mov	x0, x19
+   129b8:	aa1903e2 	mov	x2, x25
+   129bc:	f9403108 	ldr	x8, [x8, #96]
+   129c0:	d63f0100 	blr	x8
+   129c4:	eb19001f 	cmp	x0, x25
+   129c8:	540006e1 	b.ne	12aa4 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x294>  // b.any
+   129cc:	f10006ff 	cmp	x23, #0x1
+   129d0:	5400050b 	b.lt	12a70 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x260>  // b.tstop
+   129d4:	f1005eff 	cmp	x23, #0x17
+   129d8:	a9007fff 	stp	xzr, xzr, [sp]
+   129dc:	f9000bff 	str	xzr, [sp, #16]
+   129e0:	540000c2 	b.cs	129f8 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x1e8>  // b.hs, b.nlast
+   129e4:	910003e9 	mov	x9, sp
+   129e8:	531f7ae8 	lsl	w8, w23, #1
+   129ec:	b2400139 	orr	x25, x9, #0x1
+   129f0:	390003e8 	strb	w8, [sp]
+   129f4:	14000008 	b	12a14 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x204>
+   129f8:	b2400efb 	orr	x27, x23, #0xf
+   129fc:	91000760 	add	x0, x27, #0x1
+   12a00:	94000184 	bl	13010 <_Znwm@plt>
+   12a04:	91000b68 	add	x8, x27, #0x2
+   12a08:	aa0003f9 	mov	x25, x0
+   12a0c:	a90083f7 	stp	x23, x0, [sp, #8]
+   12a10:	f90003e8 	str	x8, [sp]
+   12a14:	aa1903e0 	mov	x0, x25
+   12a18:	2a1803e1 	mov	w1, w24
+   12a1c:	aa1703e2 	mov	x2, x23
+   12a20:	940001ac 	bl	130d0 <memset@plt>
+   12a24:	38376b3f 	strb	wzr, [x25, x23]
+   12a28:	910003eb 	mov	x11, sp
+   12a2c:	394003e8 	ldrb	w8, [sp]
+   12a30:	b240016b 	orr	x11, x11, #0x1
+   12a34:	f9400be9 	ldr	x9, [sp, #16]
+   12a38:	aa1303e0 	mov	x0, x19
+   12a3c:	f940026a 	ldr	x10, [x19]
+   12a40:	aa1703e2 	mov	x2, x23
+   12a44:	7200011f 	tst	w8, #0x1
+   12a48:	9a890161 	csel	x1, x11, x9, eq	// eq = none
+   12a4c:	f9403148 	ldr	x8, [x10, #96]
+   12a50:	d63f0100 	blr	x8
+   12a54:	394003e8 	ldrb	w8, [sp]
+   12a58:	aa0003f8 	mov	x24, x0
+   12a5c:	36000068 	tbz	w8, #0, 12a68 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x258>
+   12a60:	f9400be0 	ldr	x0, [sp, #16]
+   12a64:	9400015b 	bl	12fd0 <_ZdlPv@plt>
+   12a68:	eb17031f 	cmp	x24, x23
+   12a6c:	540001c1 	b.ne	12aa4 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x294>  // b.any
+   12a70:	cb1502d6 	sub	x22, x22, x21
+   12a74:	f10006df 	cmp	x22, #0x1
+   12a78:	5400012b 	b.lt	12a9c <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x28c>  // b.tstop
+   12a7c:	f9400268 	ldr	x8, [x19]
+   12a80:	aa1303e0 	mov	x0, x19
+   12a84:	aa1503e1 	mov	x1, x21
+   12a88:	aa1603e2 	mov	x2, x22
+   12a8c:	f9403108 	ldr	x8, [x8, #96]
+   12a90:	d63f0100 	blr	x8
+   12a94:	eb16001f 	cmp	x0, x22
+   12a98:	54000061 	b.ne	12aa4 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x294>  // b.any
+   12a9c:	f9000e9f 	str	xzr, [x20, #24]
+   12aa0:	14000002 	b	12aa8 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x298>
+   12aa4:	aa1f03f3 	mov	x19, xzr
+   12aa8:	f9401748 	ldr	x8, [x26, #40]
+   12aac:	f85f83a9 	ldur	x9, [x29, #-8]
+   12ab0:	eb09011f 	cmp	x8, x9
+   12ab4:	54000141 	b.ne	12adc <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x2cc>  // b.any
+   12ab8:	aa1303e0 	mov	x0, x19
+   12abc:	a9474ff4 	ldp	x20, x19, [sp, #112]
+   12ac0:	a94657f6 	ldp	x22, x21, [sp, #96]
+   12ac4:	a9455ff8 	ldp	x24, x23, [sp, #80]
+   12ac8:	a94467fa 	ldp	x26, x25, [sp, #64]
+   12acc:	a9427bfd 	ldp	x29, x30, [sp, #32]
+   12ad0:	f9401bfb 	ldr	x27, [sp, #48]
+   12ad4:	910203ff 	add	sp, sp, #0x80
+   12ad8:	d65f03c0 	ret
+   12adc:	94000179 	bl	130c0 <__stack_chk_fail@plt>
+   12ae0:	d10143ff 	sub	sp, sp, #0x50
+   12ae4:	a9037bfd 	stp	x29, x30, [sp, #48]
+   12ae8:	a9044ff4 	stp	x20, x19, [sp, #64]
+   12aec:	9100c3fd 	add	x29, sp, #0x30
+   12af0:	d53bd054 	mrs	x20, tpidr_el0
+   12af4:	91006000 	add	x0, x0, #0x18
+   12af8:	f9401688 	ldr	x8, [x20, #40]
+   12afc:	910043e2 	add	x2, sp, #0x10
+   12b00:	f81f83a8 	stur	x8, [x29, #-8]
+   12b04:	a9017fff 	stp	xzr, xzr, [sp, #16]
+   12b08:	f90013ff 	str	xzr, [sp, #32]
+   12b0c:	9400015d 	bl	13080 <_ZN3art3jni19LocalReferenceTable3AddENS_6ObjPtrINS_6mirror6ObjectEEEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE@plt>
+   12b10:	b4000200 	cbz	x0, 12b50 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x340>
+   12b14:	aa0003f3 	mov	x19, x0
+   12b18:	394043e8 	ldrb	w8, [sp, #16]
+   12b1c:	36000068 	tbz	w8, #0, 12b28 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x318>
+   12b20:	f94013e0 	ldr	x0, [sp, #32]
+   12b24:	9400012b 	bl	12fd0 <_ZdlPv@plt>
+   12b28:	f9401688 	ldr	x8, [x20, #40]
+   12b2c:	f85f83a9 	ldur	x9, [x29, #-8]
+   12b30:	eb09011f 	cmp	x8, x9
+   12b34:	540000c1 	b.ne	12b4c <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x33c>  // b.any
+   12b38:	aa1303e0 	mov	x0, x19
+   12b3c:	a9444ff4 	ldp	x20, x19, [sp, #64]
+   12b40:	a9437bfd 	ldp	x29, x30, [sp, #48]
+   12b44:	910143ff 	add	sp, sp, #0x50
+   12b48:	d65f03c0 	ret
+   12b4c:	9400015d 	bl	130c0 <__stack_chk_fail@plt>
+   12b50:	528000c0 	mov	w0, #0x6                   	// #6
+   12b54:	aa1f03e1 	mov	x1, xzr
+   12b58:	9400002a 	bl	12c00 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+   12b5c:	36000240 	tbz	w0, #0, 12ba4 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base+0x394>
+   12b60:	94000038 	bl	12c40 <__errno@plt>
+   12b64:	b9400008 	ldr	w8, [x0]
+   12b68:	90ffff81 	adrp	x1, 2000 <JVM_Open@@Base-0xe030>
+   12b6c:	912c1821 	add	x1, x1, #0xb06
+   12b70:	910003e0 	mov	x0, sp
+   12b74:	52800422 	mov	w2, #0x21                  	// #33
+   12b78:	528000c3 	mov	w3, #0x6                   	// #6
+   12b7c:	aa1f03e4 	mov	x4, xzr
+   12b80:	12800005 	mov	w5, #0xffffffff            	// #-1
+   12b84:	b9000fe8 	str	w8, [sp, #12]
+   12b88:	94000022 	bl	12c10 <_ZN7android4base10LogMessageC1EPKcjNS0_11LogSeverityES3_i@plt>
+   12b8c:	910003e0 	mov	x0, sp
+   12b90:	94000024 	bl	12c20 <_ZN7android4base10LogMessage6streamEv@plt>
+   12b94:	910043e1 	add	x1, sp, #0x10
+   12b98:	94000006 	bl	12bb0 <_ZNSt3__1lsIcNS_11char_traitsIcEENS_9allocatorIcEEEERNS_13basic_ostreamIT_T0_EES9_RKNS_12basic_stringIS6_S7_T1_EE@@Base>
+   12b9c:	910003e0 	mov	x0, sp
+   12ba0:	94000024 	bl	12c30 <_ZN7android4base10LogMessageD1Ev@plt>
+   12ba4:	910033e0 	add	x0, sp, #0xc
+   12ba8:	97fff576 	bl	10180 <JVM_Open@@Base+0x150>
+   12bac:	00000000 	udf	#0
+
+0000000000012bb0 <_ZNSt3__1lsIcNS_11char_traitsIcEENS_9allocatorIcEEEERNS_13basic_ostreamIT_T0_EES9_RKNS_12basic_stringIS6_S7_T1_EE@@Base>:
+   12bb0:	a940a42a 	ldp	x10, x9, [x1, #8]
+   12bb4:	39400028 	ldrb	w8, [x1]
+   12bb8:	7200011f 	tst	w8, #0x1
+   12bbc:	d341fd08 	lsr	x8, x8, #1
+   12bc0:	9a811521 	csinc	x1, x9, x1, ne	// ne = any
+   12bc4:	9a8a0102 	csel	x2, x8, x10, eq	// eq = none
+   12bc8:	17ffff12 	b	12810 <_ZNSt3__124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m@@Base>

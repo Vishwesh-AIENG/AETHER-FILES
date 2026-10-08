@@ -1,0 +1,12 @@
+source	distinct_simd_fp_words
+libhwui.txt	26120
+surfaceflinger.txt	2872
+libart.txt	585
+libui.txt	156
+libgui.txt	95
+libartbase.txt	2
+libdexfile.txt	2
+libEGL.txt	0
+libGLESv2.txt	0
+libvulkan.txt	0
+libopenjdkjvm.txt	0

@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @243s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+5094:[  232.232916][    T1] init: Skipping mount of product, system is not dynamic.
+5096:[  232.275497][    T1] init: Opening SELinux policy
+5098:[  232.385279][    T1] init: No precompiled sepolicy at /vendor/etc/selinux/precompiled_sepolicy: No such file or directory
+5099:[  232.412287][    T1] init: Compiling SELinux policy
+5103:[  232.461183][    T1] init: Failed to read /vendor/etc/selinux/plat_sepolicy_vers.txt: No such file or directory
+5104:[  232.524329][    T1] init: Unable to open SELinux policy
+5118:[  233.597097][    T1] init: InitFatalReboot: signal 6
+5175:[  238.880084][   T54] init: Reboot ending, jumping to kernel
+--- last iter ---
+[dbt] #0x0000000005b70000

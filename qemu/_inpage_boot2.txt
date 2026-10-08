@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @1077s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+7578:[  571.821608][    T1] init: Command 'mkdir /linkerconfig/bootstrap 0755' action=early-init (/system/etc/init/hw/init.rc:54) took 1755ms and succeeded
+7588:[  573.455229][    T1] init: Command 'mkdir /linkerconfig/default 0755' action=early-init (/system/etc/init/hw/init.rc:55) took 1440ms and succeeded
+7610:[  576.349693][    T1] init: Command 'write /sys/module/dm_verity/parameters/prefetch_cluster 0' action=early-init (/system/etc/init/hw/init.rc:59) took 2608ms and succeeded
+7623:[  578.457640][    T1] init: Command 'write /linkerconfig/bootstrap/ld.config.txt #' action=early-init (/system/etc/init/hw/init.rc:63) took 1829ms and succeeded
+7641:[  581.078525][    T1] init: Command 'write /linkerconfig/default/ld.config.txt #' action=early-init (/system/etc/init/hw/init.rc:64) took 2253ms and succeeded
+7650:[  581.986045][    T1] init: Command 'chmod 644 /linkerconfig/default/ld.config.txt' action=early-init (/system/etc/init/hw/init.rc:66) took 61ms and succeeded
+7660:[  583.318056][    T1] init: starting service 'ueventd'...
+7720:[  585.104637][    T1] Kernel panic - not syncing: Oops: Fatal exception
+--- last iter ---
+[dbt] #0x000000000d720000

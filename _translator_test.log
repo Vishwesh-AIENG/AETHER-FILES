@@ -1,0 +1,908 @@
+warning: unused import: `MemOrder`
+  --> aether-translator\src\backend\lower_atomic.rs:22:52
+   |
+22 | use crate::ir::memory::{AtomicOp, LoadTy, StoreTy, MemOrder};
+   |                                                    ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IrFlagsId`
+  --> aether-translator\src\backend\lower_int.rs:14:26
+   |
+14 | use crate::ir::{IrBlock, IrFlagsId, IrValueId, IrOp};
+   |                          ^^^^^^^^^
+
+warning: unused import: `crate::decoder::Cond`
+   --> aether-translator\src\backend\lower_int.rs:620:13
+    |
+620 |         use crate::decoder::Cond;
+    |             ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `off1`
+   --> aether-translator\src\backend\code_buf.rs:377:9
+    |
+377 |     let off1 = buf.alloc_block(guest_pc, code_v1).map_err(|_| "alloc v1 failed")?;
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_off1`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aether-translator` (lib) generated 4 warnings (run `cargo fix --lib -p aether-translator` to apply 4 suggestions)
+warning: unused imports: `AccessSize` and `AddrMode`
+    --> aether-translator\src\lift\mod.rs:1009:46
+     |
+1009 |     use crate::decoder::{decode_instruction, AccessSize, AddrMode};
+     |                                              ^^^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `ZygoteLaunchGate` and `ZygoteLaunchState`
+ --> aether-translator\tests\at28_zygote_launch.rs:7:73
+  |
+7 |     gate_from_log, init_zygote_launch, ZygoteError, ZygoteLaunchConfig, ZygoteLaunchGate,
+  |                                                                         ^^^^^^^^^^^^^^^^
+8 |     ZygoteLaunchPhase, ZygoteLaunchState, BOOT_COMPLETED_PROP, BOOT_COMPLETED_TIMEOUT_S,
+  |                        ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `PerfBenchState`
+ --> aether-translator\tests\at30_perf_bench.rs:9:83
+  |
+9 |     init_perf_bench, BenchScore, PerfBenchConfig, PerfBenchError, PerfBenchPhase, PerfBenchState,
+  |                                                                                   ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BionicLibartGate` and `BionicLibartState`
+ --> aether-translator\tests\at27_bionic_libart.rs:7:79
+  |
+7 |     gate_from_log, init_bionic_libart, BionicLibartConfig, BionicLibartError, BionicLibartGate,
+  |                                                                               ^^^^^^^^^^^^^^^^
+8 |     BionicLibartPhase, BionicLibartState, HELLO_DEX_CLASS, HELLO_DEX_CLASSPATH,
+  |                        ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `BlockId`
+   --> aether-translator\tests\at_exec_proof.rs:339:33
+    |
+339 |     use aether_translator::ir::{BlockId, IrBlock, IrFunction, IrOp};
+    |                                 ^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aether-translator` (lib test) generated 5 warnings (4 duplicates) (run `cargo fix --lib -p aether-translator --tests` to apply 1 suggestion)
+warning: `aether-translator` (test "at28_zygote_launch") generated 1 warning (run `cargo fix --test "at28_zygote_launch" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at30_perf_bench") generated 1 warning (run `cargo fix --test "at30_perf_bench" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at27_bionic_libart") generated 1 warning (run `cargo fix --test "at27_bionic_libart" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at_exec_proof") generated 1 warning (run `cargo fix --test "at_exec_proof" -p aether-translator` to apply 1 suggestion)
+warning: unused import: `SmcState`
+ --> aether-translator\tests\at23_smc_handler.rs:4:67
+  |
+4 |     init_smc_handler, RxPageRange, SmcConfig, SmcError, SmcPhase, SmcState, SmcWatcher,
+  |                                                                   ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IrBlock`
+ --> aether-translator\tests\at10_mem_order.rs:7:29
+  |
+7 | use aether_translator::ir::{IrBlock, IrFunction, IrOp, IrValueKind};
+  |                             ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `alloc2xmm` is never used
+  --> aether-translator\tests\at13_simd_lower.rs:20:4
+   |
+20 | fn alloc2xmm(v0: IrValueId, x0: u8, v1: IrValueId, x1: u8) -> AllocResult {
+   |    ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `alloc3xmm` is never used
+  --> aether-translator\tests\at13_simd_lower.rs:27:4
+   |
+27 | fn alloc3xmm(v0: IrValueId, x0: u8, v1: IrValueId, x1: u8, v2: IrValueId, x2: u8) -> AllocResult {
+   |    ^^^^^^^^^
+
+warning: unused import: `IrFunction`
+ --> aether-translator\tests\at12_int_lower.rs:8:38
+  |
+8 | use aether_translator::ir::{IrBlock, IrFunction, IrOp, BlockId};
+  |                                      ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `IrValueId`
+ --> aether-translator\tests\at12_int_lower.rs:9:36
+  |
+9 | use aether_translator::ir::value::{IrValueId, IrValueKind};
+  |                                    ^^^^^^^^^
+
+warning: unused import: `aether_translator::regalloc::x86_regs::ALLOCATABLE_GPRS`
+  --> aether-translator\tests\at12_int_lower.rs:11:5
+   |
+11 | use aether_translator::regalloc::x86_regs::ALLOCATABLE_GPRS;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `aether_translator::ir::IrFlagsId`
+   --> aether-translator\tests\at12_int_lower.rs:335:9
+    |
+335 |     use aether_translator::ir::IrFlagsId;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HelloWorldGate` and `HelloWorldState`
+ --> aether-translator\tests\at26_hello_world.rs:7:73
+  |
+7 |     gate_from_log, init_hello_world, HelloWorldConfig, HelloWorldError, HelloWorldGate,
+  |                                                                         ^^^^^^^^^^^^^^
+8 |     HelloWorldPhase, HelloWorldState, EXPECTED_UART_LINES, HELLO_WORLD_BLOCK_LIMIT,
+  |                      ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `AppCompatX86State`
+ --> aether-translator\tests\at29_app_compat_x86.rs:8:24
+  |
+8 |     AppCompatX86Phase, AppCompatX86State, COMPAT_MIN_PASS, COMPAT_TOTAL_APPS,
+  |                        ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aether-translator` (test "at23_smc_handler") generated 1 warning (run `cargo fix --test "at23_smc_handler" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at10_mem_order") generated 1 warning (run `cargo fix --test "at10_mem_order" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at13_simd_lower") generated 2 warnings
+warning: `aether-translator` (test "at12_int_lower") generated 4 warnings (run `cargo fix --test "at12_int_lower" -p aether-translator` to apply 4 suggestions)
+warning: `aether-translator` (test "at26_hello_world") generated 1 warning (run `cargo fix --test "at26_hello_world" -p aether-translator` to apply 1 suggestion)
+warning: `aether-translator` (test "at29_app_compat_x86") generated 1 warning (run `cargo fix --test "at29_app_compat_x86" -p aether-translator` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src\lib.rs (target\debug\deps\aether_translator-95c75fab8cbaa1a9.exe)
+
+running 31 tests
+test decoder::branch_sys::tests::drps_is_not_eret ... ok
+test decoder::branch_sys::tests::eretaa_is_not_plain_eret ... ok
+test decoder::branch_sys::tests::eret_decodes ... ok
+test decoder::branch_sys::tests::ret_still_decodes ... ok
+test decoder::sysreg::tests::unknown_named_returns_other_known ... ok
+test decoder::sysreg::tests::known_named_regs ... ok
+test decoder::sysreg::tests::packed_id_roundtrip ... ok
+test lift::tests::lift_nop_emits_hint ... ok
+test lift::tests::lift_eret_reads_elr_spsr_and_writes_pc ... ok
+test lift::tests::lift_b_writes_pc ... ok
+test lift::tests::lift_bl_sets_x30 ... ok
+test lift::tests::lift_ldr_x0_x1 ... ok
+test lift::tests::lift_subs_xzr_x1_1_sets_flags ... ok
+test runtime::mmu::tests::clamp_rejects_out_of_window_leaf ... ok
+test lift::tests::lift_add_imm_x1_x1_1 ... ok
+test runtime::mmu::tests::clamp_rejects_out_of_window_table_base ... ok
+test runtime::mmu::tests::esr_with_ec_rewrites_only_ec ... ok
+test runtime::mmu::tests::fault_access_flag ... ok
+test runtime::mmu::tests::fault_invalid_descriptor ... ok
+test runtime::mmu::tests::fault_permission_on_write ... ok
+test runtime::mmu::tests::fault_unsupported_granule ... ok
+test runtime::mmu::tests::fetch_fault_records_instruction_abort_esr ... ok
+test runtime::mmu::tests::fetch_flat_when_mmu_off ... ok
+test runtime::mmu::tests::fetch_walks_va_to_pa_and_reads_mapped_bytes ... ok
+test runtime::mmu::tests::ttbr1_selected_by_va55 ... ok
+test runtime::mmu::tests::walk_1g_block ... ok
+test runtime::mmu::tests::walk_2m_block ... ok
+test runtime::mmu::tests::walk_39bit_3level_start_l1 ... ok
+test runtime::mmu::tests::walk_4k_page ... ok
+test runtime::mmu::tests::xlate_walks_and_caches_then_faults_pending ... ok
+test runtime::mmu::tests::xlate_flat_when_mmu_off ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at10_mem_order.rs (target\debug\deps\at10_mem_order-3289aa5434673e35.exe)
+
+running 9 tests
+test at10_dmb_ish_becomes_mfence ... ok
+test at10_dmb_ld_elided ... ok
+test at10_dmb_st_elided ... ok
+test at10_dmb_sy_becomes_mfence ... ok
+test at10_dsb_sy_becomes_mfence ... ok
+test at10_isb_becomes_cpuid ... ok
+test at10_load_acquire_becomes_plain_load ... ok
+test at10_sb_elided ... ok
+test at10_store_release_gets_mfence ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at11_encoder.rs (target\debug\deps\at11_encoder-c27f559b346f2892.exe)
+
+running 67 tests
+test at11_add_rax_imm8 ... ok
+test at11_addpd ... ok
+test at11_add_rax_rcx ... ok
+test at11_addps ... ok
+test at11_aesenc ... ok
+test at11_and_rsi_rdi ... ok
+test at11_bswap_r9 ... ok
+test at11_bswap_rax ... ok
+test at11_cmov_e_rax_rcx ... ok
+test at11_cmp_rax_rcx ... ok
+test at11_cpuid ... ok
+test at11_cqo ... ok
+test at11_imul_rax_rcx ... ok
+test at11_isb_sequence ... ok
+test at11_jcc_z_rel32 ... ok
+test at11_jmp_r64 ... ok
+test at11_lfence ... ok
+test at11_jmp_r8 ... ok
+test at11_jmp_rel32_forward ... ok
+test at11_lock_cmpxchg_mem64 ... ok
+test at11_lock_xadd_mem64 ... ok
+test at11_lzcnt_rax_rcx ... ok
+test at11_mfence ... ok
+test at11_mov_mem_r64_nodisp ... ok
+test at11_mov_r10_imm64 ... ok
+test at11_mov_r64_mem_disp8 ... ok
+test at11_mov_r64_mem_rax_nodisp ... ok
+test at11_mov_r64_rbp_nodisp ... ok
+test at11_mov_r64_rsp_mem ... ok
+test at11_mov_r8_rax ... ok
+test at11_mov_rax_imm32_42 ... ok
+test at11_mov_rax_imm32_zero ... ok
+test at11_mov_rax_r9 ... ok
+test at11_mov_rax_rcx ... ok
+test at11_mov_rcx_imm64 ... ok
+test at11_mov_rcx_rax ... ok
+test at11_movdqa_rr ... ok
+test at11_movsx_r64_r32 ... ok
+test at11_movzx_r64_mem8 ... ok
+test at11_movzx_r64_r8 ... ok
+test at11_mul_rsi ... ok
+test at11_neg_rbp ... ok
+test at11_nop ... ok
+test at11_not_rax ... ok
+test at11_or_r11_r12 ... ok
+test at11_opcode_coverage_100pct ... ok
+test at11_paddd ... ok
+test at11_pclmulqdq ... ok
+test at11_pmulld ... ok
+test at11_pshufb ... ok
+test at11_pxor ... ok
+test at11_ret ... ok
+test at11_ror_rcx_cl ... ok
+test at11_sar_rbx_cl ... ok
+test at11_setcc_z_al ... ok
+test at11_sfence ... ok
+test at11_shl_rax_cl ... ok
+test at11_shl_rax_imm8_3 ... ok
+test at11_shr_rdx_cl ... ok
+test at11_sub_rcx_imm32 ... ok
+test at11_sub_rdx_rbx ... ok
+test at11_test_rdx_rdx ... ok
+test at11_ud2 ... ok
+test at11_xchg_r64_mem64 ... ok
+test at11_xor_rax_rax ... ok
+test at11_xor_zero_r9d ... ok
+test at11_xor_zero_rax ... ok
+
+test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at12_int_lower.rs (target\debug\deps\at12_int_lower-7948d87aa5e6ce04.exe)
+
+running 20 tests
+test at12_add_different_dst ... ok
+test at12_branch_patches_collected ... ok
+test at12_add_two_regs ... ok
+test at12_cbz_emits_test_jz ... ok
+test at12_const_i64_large ... ok
+test at12_cmp_flags ... ok
+test at12_cpuid_passthrough ... ok
+test at12_hello_world_const_42 ... ok
+test at12_hello_world_const_zero ... ok
+test at12_load_u64 ... ok
+test at12_mfence_passthrough ... ok
+test at12_hello_world_full_pipeline ... ok
+test at12_load_u8_zero_extend ... ok
+test at12_load_spilled_addr_fails_loud ... ok
+test at12_neg ... ok
+test at12_sext_32_to_64 ... ok
+test at12_shr_imm_pipeline ... ok
+test at12_store_u64 ... ok
+test at12_sub ... ok
+test at12_xor_rax_rax ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at13_simd_lower.rs (target\debug\deps\at13_simd_lower-593f201a3ac2507c.exe)
+
+running 19 tests
+test at13_aese_emits_aesenc ... ok
+test at13_aesd_emits_aesdec ... ok
+test at13_fcvt_f32_to_f64 ... ok
+test at13_glm_mat4_mul_inner_loop_pattern ... ok
+test at13_pxor_zero ... ok
+test at13_fcvt_f64_to_f32 ... ok
+test at13_vcmp_eq_i32 ... ok
+test at13_pmull_emits_pclmulqdq ... ok
+test at13_vmax_u8_emits_pmaxub ... ok
+test at13_vadd_f32_emits_addps ... ok
+test at13_vadd_i32_emits_paddd ... ok
+test at13_vand_emits_pand ... ok
+test at13_vlshr_i64_emits_psrlq ... ok
+test at13_vmin_i16_signed_emits_pminsw ... ok
+test at13_vmul_i32_emits_pmulld ... ok
+test at13_vpermute_emits_pshufb ... ok
+test at13_vfadd_f64_emits_addpd ... ok
+test at13_vshl_i32_emits_pslld ... ok
+test at13_vsub_i16_emits_psubw ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at14_atomics.rs (target\debug\deps\at14_atomics-e88dceb69611f842.exe)
+
+running 20 tests
+test at14_atomic_rmw_add_emits_lock_xadd ... ok
+test at14_atomic_rmw_clr_emits_lock_cmpxchg ... ok
+test at14_atomic_rmw_eor_emits_lock_cmpxchg ... ok
+test at14_atomic_rmw_set_emits_lock_cmpxchg ... ok
+test at14_count_lock_cmpxchg_exact_pattern ... ok
+test at14_lock_prefix_present_in_cas ... ok
+test at14_rmw_smin_has_lock_cmpxchg ... ok
+test at14_rmw_eor_has_backward_branch ... ok
+test at14_load_exclusive_emits_mov ... ok
+test at14_lock_cmpxchg_count_one_per_cas ... ok
+test at14_no_naked_cmpxchg_allowed ... ok
+test at14_count_lock_cmpxchg_zero_when_none ... ok
+test at14_atomic_rmw_xchg_emits_xchg ... ok
+test at14_rmw_umax_has_lock_cmpxchg ... ok
+test at14_count_lock_cmpxchg_two_in_sequence ... ok
+test at14_store_exclusive_emits_lock_cmpxchg ... ok
+test at14_stress_surrogate_64_cas_all_have_lock ... ok
+test at14_two_cas_two_lock_cmpxchg ... ok
+test at14_verify_lock_prefixes_finds_0xf0 ... ok
+test at14_verify_lock_prefixes_rejects_no_lock ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at15_code_buf.rs (target\debug\deps\at15_code_buf-ff73ef8ba7c5b3dd.exe)
+
+running 29 tests
+test at15_alloc_block_then_commit_makes_block_committed ... ok
+test at15_capacity_at_least_as_large_as_requested ... ok
+test at15_commit_promotes_to_rx ... ok
+test at15_committed_bytes_match_emitted ... ok
+test at15_executable_after_commit ... ok
+test at15_emit_after_commit_returns_to_rw ... ok
+test at15_emit_bytes_advances_written_len ... ok
+test at15_dirty_after_emit ... ok
+test at15_initial_protection_is_rw ... ok
+test at15_mfence_encoding_survives_commit ... ok
+test at15_multiple_blocks_lookup ... ok
+test at15_invalidate_marks_block_uncommitted ... ok
+test at15_invalidate_nonexistent_pc_is_noop ... ok
+test at15_lookup_guest_pc_finds_committed_block ... ok
+test at15_invalidate_increments_generation ... ok
+test at15_new_buf_is_empty ... ok
+test at15_overflow_returns_error ... ok
+test at15_not_dirty_after_commit ... ok
+test at15_not_executable_when_dirty ... ok
+test at15_reset_allows_fresh_emit ... ok
+test at15_smc_1m_iterations_structural ... ignored
+test at15_reinject_after_invalidate_succeeds ... ok
+test at15_reset_clears_all_state ... ok
+test at15_two_blocks_committed ... ok
+test at15_uncommitted_block_not_returned_by_lookup ... ok
+test at15_xor_rax_rax_ret_survives_commit ... ok
+test at15_smc_generation_advances_after_cycle ... ok
+test at15_smc_single_cycle_succeeds ... ok
+test at15_smc_1k_iterations_structural_fast ... ok
+
+test result: ok. 28 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\at16_block_cache.rs (target\debug\deps\at16_block_cache-3711bc1b7791c56f.exe)
+
+running 9 tests
+test at16_flush_all_clears_both_generations ... ok
+test at16_generational_eviction_promotes_active ... ok
+test at16_load_factor_below_threshold_before_rotation ... ok
+test at16_invalidate_removes_entry ... ok
+test at16_insert_and_hit ... ok
+test at16_miss_returns_none ... ok
+test at16_stat_counters_monotone ... ok
+test at16_update_existing_entry ... ok
+test at16_hit_rate_gate_99pct ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\at17_dispatcher.rs (target\debug\deps\at17_dispatcher-d1b3fb932d3b96e7.exe)
+
+running 7 tests
+test at17_guest_pc_out_of_range ... ok
+test at17_hot_path_max_branches_constant ... ok
+test at17_cold_path_translates_nop ... ok
+test at17_cold_then_hot_hit ... ok
+test at17_hit_rate_after_many_lookups ... ok
+test at17_invalidate_forces_retranslation ... ok
+test at17_p99_latency_structural_gate ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at18_branch_chain.rs (target\debug\deps\at18_branch_chain-69f45c2daaa2c53b.exe)
+
+running 7 tests
+test at18_direct_dispatches_counted_after_settle ... ok
+test at18_gate_passes_when_all_settled_are_patchable ... ok
+test at18_multiple_call_sites_independent ... ok
+test at18_settle_after_threshold ... ok
+test at18_settle_threshold_value ... ok
+test at18_patchable_after_offsets_set ... ok
+test at18_target_change_resets_counter ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at19_context.rs (target\debug\deps\at19_context-7de43261d8859605.exe)
+
+running 17 tests
+test at19_bytes_as_slice_correct_size ... ok
+test at19_epilogue_contains_mov_opcode ... ok
+test at19_gpr_offset_zero ... ok
+test at19_gpr_read_write ... ok
+test at19_layout_constants_correct ... ok
+test at19_nzcv_offset ... ok
+test at19_pc_offset ... ok
+test at19_prologue_contains_mov_opcode ... ok
+test at19_prologue_has_rex_w_prefix ... ok
+test at19_restore_epilogue_non_empty ... ok
+test at19_round_trip_all_registers ... ok
+test at19_save_prologue_non_empty ... ok
+test at19_sp_offset ... ok
+test at19_sp_pc_nzcv_fields ... ok
+test at19_total_size ... ok
+test at19_vec_offset ... ok
+test at19_vec_read_write ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at1_canned_1000.rs (target\debug\deps\at1_canned_1000-ef10ed771b745d1a.exe)
+
+running 1 test
+test at1_canned_1000_vectors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at1_capstone_fuzz.rs (target\debug\deps\at1_capstone_fuzz-e4d6bb33b9408dff.exe)
+
+running 5 tests
+test at1_capstone_full_parity_smoke ... ignored, AT-1 full parity; un-ignore when lift fills + mnemonic formatter land
+test at1_capstone_no_panic_10k ... ok
+test at1_capstone_validates_anchors ... ok
+test at1_capstone_no_false_positives_5k ... ok
+test at1_capstone_coverage_report ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at20_exception_forward.rs (target\debug\deps\at20_exception_forward-070049e8baf2d645.exe)
+
+running 16 tests
+test at20_align_fault_produces_correct_iss ... ok
+test at20_align_gate_passes ... ok
+test at20_bp_is_software_breakpoint ... ok
+test at20_db_is_breakpoint ... ok
+test at20_gp_is_data_abort ... ok
+test at20_esr_il_bit_set ... ok
+test at20_fault_vector_numbers ... ok
+test at20_de_is_unknown ... ok
+test at20_esr_ec_field_correct_for_data_abort ... ok
+test at20_pf_data_gate_passes ... ok
+test at20_pf_instruction_fetch_is_insn_abort ... ok
+test at20_pf_not_present_data_is_data_abort ... ok
+test at20_pf_present_write_is_permission_abort ... ok
+test at20_ss_is_data_abort ... ok
+test at20_ud_is_unknown ... ok
+test at20_esr_iss_preserved ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at21_aot.rs (target\debug\deps\at21_aot-0a6f6c857c5e1d18.exe)
+
+running 19 tests
+     Running tests\at22_cache_persist.rs (target\debug\deps\at22_cache_persist-9ab47edacaaf525e.exe)
+test at21_config_aether_defaults_valid ... ok
+test at21_default_library_count_is_21 ... ok
+test at21_blocks_pretranslated_counter_increments ... ok
+test at21_gate_fails_if_no_frames_recorded ... ok
+test at21_library_list_contains_libart ... ok
+test at21_library_list_contains_libvulkan ... ok
+test at21_library_list_no_duplicates ... ok
+test at21_init_pipeline_succeeds ... ok
+test at21_p99_99th_percentile_correct ... ok
+test at21_p99_gate_fails_above_target ... ok
+test at21_p99_gate_passes_below_target ... ok
+test at21_p99_no_samples_returns_max ... ok
+test at21_gate_passes_after_good_frames ... ok
+test at21_p99_single_sample ... ok
+test at21_p99_target_constant ... ok
+test at21_queue_enqueue_and_pop ... ok
+test at21_queue_capacity_constant ... ok
+test at21_queue_full_returns_error ... ok
+test at21_queue_invalid_lib_idx_returns_error ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 19 tests
+test at22_config_aether_defaults_valid ... ok
+test at22_config_zero_queue_depth_invalid ... ok
+test at22_crc32_deterministic ... ok
+test at22_entry_new_fields ... ok
+test at22_crc32_known_value ... ok
+test at22_queue_depth_constant ... ok
+test at22_init_pipeline_succeeds ... ok
+test at22_crc32_empty_input ... ok
+test at22_gate_fails_below_reduction_target ... ok
+test at22_reduction_pct_100_pct ... ok
+test at22_reduction_pct_below_target ... ok
+test at22_nvme_lba_base_nonzero ... ok
+test at22_reduction_pct_80_pct ... ok
+test at22_reduction_pct_zero_when_no_baseline ... ok
+test at22_spill_accumulates_block_count ... ok
+test at22_spill_queue_full_returns_error ... ok
+test at22_spill_queue_enqueue_and_drain ... ok
+test at22_spill_then_restore_gate ... ok
+test at22_target_reduction_constant ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at23_smc_handler.rs (target\debug\deps\at23_smc_handler-3edd4aa3b1fa99dd.exe)
+
+running 15 tests
+test at23_config_aether_defaults_wx_strict ... ok
+test at23_gate_passes_after_range_registered_and_no_stale ... ok
+test at23_init_pipeline_phase ... ok
+test at23_gate_fails_after_stale_execution ... ok
+test at23_rx_range_overlaps ... ok
+test at23_range_count_correct ... ok
+test at23_rx_range_add_guest_pc_dedup ... ok
+test at23_watcher_register_and_fault ... ok
+test at23_watcher_bind_block_to_range ... ok
+test at23_watcher_stale_execution_recorded ... ok
+test at23_write_fault_returns_pcs_and_clears_range ... ok
+test at23_watcher_fault_outside_range_no_invalidation ... ok
+test at23_watcher_bind_to_nonexistent_range_fails ... ok
+test at23_watcher_duplicate_range_returns_error ... ok
+test at23_rx_range_contains_pa ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at24_dbt_ffi.rs (target\debug\deps\at24_dbt_ffi-0f9082fb973dc078.exe)
+
+running 25 tests
+test at24_audit_fails_when_fex_symbol_present ... ok
+test at24_check_dbt_present_all_present ... ok
+test at24_check_dbt_present_detects_missing ... ok
+test at24_check_fex_absent_clean_input ... ok
+test at24_check_fex_absent_detects_fex_init ... ok
+test at24_dbt_required_symbols_count ... ok
+test at24_fex_forbidden_symbols_count ... ok
+test at24_config_overlapping_regions_invalid ... ok
+test at24_config_unaligned_jit_cache_invalid ... ok
+test at24_config_aether_defaults_valid ... ok
+test at24_config_bump_arena_too_small_invalid ... ok
+test at24_dbt_symbols_all_prefixed ... ok
+test at24_config_jit_cache_too_small_invalid ... ok
+test at24_fex_symbols_all_prefixed ... ok
+test at24_gate_passes_after_elf_and_audit ... ok
+test at24_init_pipeline_phase_advances ... ok
+test at24_stub_init_returns_ok ... ok
+test at24_stub_load_elf_rejects_zero_pa ... ok
+test at24_dispatch_block_returns_ok_on_cached ... ok
+test at24_stub_load_elf_rejects_zero_size ... ok
+test at24_stub_load_elf_valid_descriptor ... ok
+test at24_stub_shutdown_returns_ok ... ok
+test at24_translate_block_fails_on_unknown_encoding ... ok
+test at24_version_nonzero ... ok
+test at24_translate_block_returns_ok_on_valid_arm64 ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at25_forbidden_symbols.rs (target\debug\deps\at25_forbidden_symbols-481b0fc72a975478.exe)
+
+running 22 tests
+test at25_forbidden_list_contains_exit ... ok
+test at25_forbidden_list_contains_fopen ... ok
+test at25_forbidden_list_contains_libc_start_main ... ok
+test at25_forbidden_list_nonempty ... ok
+test at25_forbidden_list_contains_mmap ... ok
+test at25_forbidden_list_contains_malloc ... ok
+test at25_forbidden_list_size_matches_ch52 ... ok
+test at25_nm_with_fopen_detected ... ok
+test at25_clean_nm_output_no_violations ... ok
+test at25_gate_struct_fails_on_malloc ... ok
+test at25_forbidden_list_contains_pthread_create ... ok
+test at25_gate_passes_clean_archive ... ok
+test at25_gate_fails_dirty_archive ... ok
+test at25_nm_with_malloc_detected ... ok
+test at25_gate_struct_passes_on_clean_output ... ok
+test at25_nm_with_pthread_create_detected ... ok
+test at25_nm_with_multiple_violations_detected ... ok
+test at25_no_false_positive_on_aether_write ... ok
+test at25_no_false_positive_on_malloc_trim ... ok
+test at25_run_gate_empty_input_fails ... ok
+test at25_run_gate_clean_succeeds ... ok
+test at25_run_gate_dirty_fails ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at26_hello_world.rs (target\debug\deps\at26_hello_world-7f7b3358f0c2cc82.exe)
+
+running 20 tests
+test at26_block_limit_nonzero ... ok
+test at26_config_aether_defaults_valid ... ok
+test at26_config_tiny_cache_invalid ... ok
+test at26_config_zero_jit_base_invalid ... ok
+test at26_expected_uart_lines_four_entries ... ok
+test at26_gate_fails_with_libc_symbol ... ok
+test at26_gate_fails_without_hello ... ok
+test at26_init_pipeline_succeeds ... ok
+test at26_gate_from_log_full_sequence ... ok
+test at26_process_block_translated_line ... ok
+test at26_gate_from_log_no_hello_fails ... ok
+test at26_process_dispatcher_start_line ... ok
+test at26_hello_world_expected_string ... ok
+test at26_init_starts_with_clean_no_libc_flag ... ok
+test at26_mark_hello_observed_advances_phase ... ok
+test at26_gate_passes_after_full_sequence ... ok
+test at26_process_hello_world_line ... ok
+test at26_gate_from_log_libc_symbol_fails ... ok
+test at26_record_block_increments_counter ... ok
+test at26_uart_sigs_non_empty ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at27_bionic_libart.rs (target\debug\deps\at27_bionic_libart-9a1ecb2c71a560dc.exe)
+
+running 20 tests
+test at27_config_aether_defaults_valid ... ok
+test at27_config_tiny_cache_invalid ... ok
+test at27_config_unaligned_jit_base_invalid ... ok
+test at27_default_config_interpret_only ... ok
+test at27_gate_from_log_missing_hello ... ok
+test at27_gate_fails_without_hello ... ok
+test at27_hello_dex_class_name ... ok
+test at27_hello_dex_expected_output ... ok
+test at27_gate_passes_after_full_sequence ... ok
+test at27_gate_from_log_full ... ok
+test at27_hello_dex_classpath ... ok
+test at27_gate_fails_without_dalvikvm ... ok
+test at27_mark_dalvikvm_started ... ok
+test at27_mark_hello_observed_triggers_gate ... ok
+test at27_mark_libart_loaded ... ok
+test at27_process_dalvikvm_start_line ... ok
+test at27_init_pipeline_succeeds ... ok
+test at27_process_hello_line ... ok
+test at27_process_libart_init_line ... ok
+test at27_uart_sigs_non_empty ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at28_zygote_launch.rs (target\debug\deps\at28_zygote_launch-dfa1bdd0eea42cc9.exe)
+
+running 20 tests
+test at28_boot_completed_prop_name ... ok
+test at28_boot_timeout_nonzero ... ok
+test at28_fork_count_increments_per_zygote_line ... ok
+test at28_config_zero_timeout_invalid ... ok
+test at28_gate_fails_without_system_server ... ok
+test at28_gate_fails_without_boot_completed ... ok
+test at28_gate_passes_after_full_sequence ... ok
+test at28_config_aether_defaults_valid ... ok
+test at28_gate_fails_without_zygote ... ok
+test at28_process_system_server_line ... ok
+test at28_gate_fails_without_logcat ... ok
+test at28_gate_from_log_missing_logcat_fails ... ok
+test at28_init_pipeline_succeeds ... ok
+test at28_process_logcat_alive_line ... ok
+test at28_gate_from_log_empty_fails ... ok
+test at28_gate_from_log_full ... ok
+test at28_process_zygote_forked_line ... ok
+test at28_process_boot_completed_line ... ok
+test at28_process_zygote_started_line ... ok
+test at28_uart_sigs_non_empty ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at29_app_compat_x86.rs (target\debug\deps\at29_app_compat_x86-5ad35426b60d6239.exe)
+
+running 20 tests
+test at29_attestation_only_bug_is_not_unresolved ... ok
+test at29_attestation_only_excluded_from_denominator ... ok
+test at29_config_aether_defaults_valid ... ok
+test at29_config_min_pass_exceeds_total_invalid ... ok
+test at29_config_zero_total_invalid ... ok
+test at29_min_pass_is_950 ... ok
+test at29_init_pipeline_succeeds ... ok
+test at29_init_starts_with_no_unresolved_bugs ... ok
+test at29_process_app_pass_advances_phase ... ok
+test at29_pass_rate_zero_with_no_tests ... ok
+test at29_process_harness_ready_line ... ok
+test at29_gate_passes_after_resolving_bugs ... ok
+test at29_gate_passes_after_full_run ... ok
+test at29_total_apps_is_1000 ... ok
+test at29_gate_fails_with_unresolved_bug ... ok
+test at29_total_tested_counts_pass_plus_fail ... ok
+test at29_translation_failed_bug_is_not_attestation_only ... ok
+test at29_stats_pass_rate_949_fails ... ok
+test at29_stats_pass_rate_950_of_1000 ... ok
+test at29_uart_sigs_non_empty ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at2_ir_roundtrip.rs (target\debug\deps\at2_ir_roundtrip-f6fdc98af4495ead.exe)
+
+running 4 tests
+test at2_every_variant_roundtrips ... ignored, AT-2 full gate; un-ignore when NEON/FP/crypto/sysreg codecs land
+test at2_tag_smoke ... ok
+test at2_implemented_tags_unique ... ok
+test at2_every_implemented_variant_roundtrips ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at30_perf_bench.rs (target\debug\deps\at30_perf_bench-731329fddc4da52a.exe)
+
+running 25 tests
+test at30_bench_score_fails_threshold ... ok
+test at30_bench_score_meets_threshold ... ok
+test at30_bench_score_ratio_exact ... ok
+test at30_bench_score_zero_native_returns_zero ... ok
+test at30_config_zero_int_threshold_invalid ... ok
+test at30_config_aether_defaults_valid ... ok
+test at30_config_threshold_above_one_invalid ... ok
+test at30_config_zero_baseline_invalid ... ok
+test at30_gate_fails_if_int_below_threshold ... ok
+test at30_gate_fails_without_suites_done ... ok
+test at30_gate_passes_after_all_three_suites ... ok
+test at30_int_threshold_is_70_pct ... ok
+test at30_js_threshold_is_60_pct ... ok
+test at30_overall_geomean_all_at_threshold ... ok
+test at30_overall_geomean_zero_when_no_scores ... ok
+test at30_init_pipeline_succeeds ... ok
+test at30_process_bench_start_line ... ok
+test at30_record_int_score_above_threshold ... ok
+test at30_process_full_uart_sequence ... ok
+test at30_record_int_score_below_threshold_fails_gate ... ok
+test at30_record_js_score_above_threshold ... ok
+test at30_record_simd_score_above_threshold ... ok
+test at30_simd_threshold_is_80_pct ... ok
+test at30_subtests_completed_counter ... ok
+test at30_uart_sigs_non_empty ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at3_neon_corpus.rs (target\debug\deps\at3_neon_corpus-484cb7ddef831255.exe)
+
+running 2 tests
+test at3_libcrypto_has_zero_unknowns ... ignored, AT-3 gate: needs corpus/libcrypto.so.aarch64 from a GSI extract; run with --features linux_corpus on a Linux host
+test at3_neon_compile_o_has_zero_unknowns ... ignored, AT-3 gate: needs aarch64-linux-gnu-gcc-compiled neon_compile.o; run with --features linux_corpus on a Linux host or via the corpus-gates CI lane
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at4_system_corpus.rs (target\debug\deps\at4_system_corpus-2f2276d6ccc5cc20.exe)
+
+running 2 tests
+test at4_bionic_libc_zero_unknowns ... ignored, AT-4 gate: needs corpus/libc.so.aarch64 from a GSI extract; run with --features linux_corpus on a Linux host
+test at4_vmlinux_zero_unknowns ... ignored, AT-4 gate: needs corpus/vmlinux-gki.aarch64 (decompressed GKI vmlinux); run with --features linux_corpus on a Linux host
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at5_aether_efi_corpus.rs (target\debug\deps\at5_aether_efi_corpus-92cbedd945828d3b.exe)
+
+running 1 test
+test at5_audit_aether_arm64_efi ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at5_system_img.rs (target\debug\deps\at5_system_img-e8938b8acdab4c45.exe)
+
+running 1 test
+test at5_all_21_libs_zero_unknowns ... ignored, AT-5 gate: needs 21 AOT libs from a GSI extract; run scripts/fetch_gsi.sh then `cargo test --features linux_corpus`
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at6_ssa.rs (target\debug\deps\at6_ssa-bc177e71af0e826d.exe)
+
+running 7 tests
+test at6_nop_sequence ... ok
+test at6_verifier_accepts_empty_function ... ok
+test at6_multiblock_def_reaches_successor ... ok
+test at6_load_store_sequence ... ok
+test at6_single_block_no_reg_access_after_ssa ... ok
+test at6_verifier_full_check ... ok
+test at6_corpus_no_reg_access ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\at7_optimizer.rs (target\debug\deps\at7_optimizer-726a4dcd1b37f1d8.exe)
+
+running 9 tests
+test at7_const_fold_chain ... ok
+test at7_const_fold_add ... ok
+test at7_copy_prop_zext_same_width ... ok
+test at7_dce_removes_unused_const ... ok
+test at7_dce_keeps_side_effects ... ok
+test at7_semantic_equiv_dce_preserves_output ... ok
+test at7_semantic_equiv_const_fold ... ok
+test at7_pipeline_reduces_op_count ... ok
+test at7_corpus_pipeline_non_increasing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\at8_flag_elision.rs (target\debug\deps\at8_flag_elision-3d72114302d50f25.exe)
+
+running 4 tests
+test at8_flags_kept_when_consumed ... ok
+test at8_elision_flags_from_cmp_no_branch ... ok
+test at8_elision_on_straight_line_code ... ok
+test at8_corpus_60pct_gate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\at9_regalloc.rs (target\debug\deps\at9_regalloc-1588671de8e38152.exe)
+
+running 5 tests
+test at9_empty_function_ok ... ok
+test at9_nop_sequence ... ok
+test at9_basic_allocation ... ok
+test at9_every_value_assigned ... ok
+test at9_corpus_spill_gate ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\at_exec_proof.rs (target\debug\deps\at_exec_proof-570e087bb711dc65.exe)
+
+running 30 tests
+test m4a_silicon_proof_program ... ok
+test m4a_sysreg_roundtrip ... ok
+test m4a_csinc_single_transform_and_flags ... ok
+test m4a_nzcv_beq_branch ... ok
+test m4a_nzcv_subs_polarity ... ok
+test m4b_adcs_carry_chain ... ok
+test m4a_spill_sixteen_live_values ... ok
+test m4b_ccmp_branched ... ok
+test m4a_csinv_csneg_single_transform_and_flags ... ok
+test m4b_ccmn_add_polarity ... ok
+test m4b_eret_restores_pc_and_nzcv ... ok
+test m3_cbz_cbnz_next_pc ... ok
+test m4b_flat_access_when_mmu_off ... ok
+test m3_multiblock_store_load_dispatch ... ok
+test m4b_live_regs_survive_mmu_call ... ok
+test m4b_barriers_execute_no_ud2 ... ok
+test m4b_sbcs_borrow_chain ... ok
+test m4b_str_ldr_roundtrip_through_mmu ... ok
+test m4b_tlbi_emits_expected_calls ... ok
+test m4b_msr_ttbr0_flushes_tlb ... ok
+test movz_then_add_executes_and_updates_regfile ... ok
+test m4b_msr_sctlr_does_not_flush_tlb ... ok
+test m4b2_synthetic_enable_mmu_then_load ... ok
+test m4b_ttbr0_msr_emits_flush_call_sctlr_does_not ... ok
+test m4b_unmapped_load_faults_and_early_rets ... ok
+test m4b2_unmapped_va_after_enable_mmu_faults ... ok
+test m4b_dbt_invalidate_all_resets_cache ... ok
+test m4b_tlbi_broad_flushes_tlb ... ok
+test m4b_tlbi_va_flushes_one_page ... ok
+test public_api_translate_resolve_execute ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\at_step_a_pipeline.rs (target\debug\deps\at_step_a_pipeline-8c104f3ef5704e9b.exe)
+
+running 8 tests
+test step_a_rejects_empty_guest_mem ... ok
+test step_a_dispatch_cold_path_translates ... ok
+test step_a_dispatch_hits_cache_after_translate ... ok
+test step_a_translates_a_single_ret ... ok
+test step_a_rejects_truncated_guest_mem ... ok
+test step_a_stops_at_branch_terminator ... ok
+test step_a_translates_arithmetic_then_ret ... ok
+test step_a_counter_increments_per_block ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests aether_translator
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

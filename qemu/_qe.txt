@@ -1,0 +1,3 @@
+D:\qemu-v11e\qemu-system-x86_64.exe: warning: this feature is conflict with APX: CPUID[eax=07h,ecx=00h].EBX.mpx [bit 14]
+D:\qemu-v11e\qemu-system-x86_64.exe: warning: this feature is conflict with MPX: CPUID[eax=07h,ecx=01h].EDX.apxf [bit 21]
+D:\qemu-v11e\qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0

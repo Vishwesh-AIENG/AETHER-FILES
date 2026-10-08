@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\AETHER\qemu\run-x86-auto.py", line 229, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\AETHER\qemu\run-x86-auto.py", line 126, in main
+    stage_binary()
+    ~~~~~~~~~~~~^^
+  File "D:\AETHER\qemu\run-x86-auto.py", line 51, in stage_binary
+    os.remove(SERIAL_LOG)
+    ~~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\AETHER\\qemu\\com1.log'

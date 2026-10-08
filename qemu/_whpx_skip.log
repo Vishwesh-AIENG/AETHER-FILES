@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @182s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4783:[  188.046676][    T1] init: Using vendor ramdisk copy of snapuserd /system/bin/snapuserd
+4784:[  188.083028][    T1] init: hard linking /system/bin/snapuserd to /first_stage_ramdisk/system/bin/snapuserd succeeded
+4788:[  188.334676][    T1] init: Switching root to '/first_stage_ramdisk'
+4790:[  188.486185][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+4792:[  188.534057][    T1] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+4794:[  188.842921][    T1] init: [libfstab] ReadDefaultFstab(): failed to find device default fstab
+4796:[  188.866815][    T1] init: Failed to create FirstStageMount : failed to read default fstab for first stage mount
+4797:[  188.902356][    T1] init: FirstStageMount not available
+--- last iter ---
+[dbt] #0x0000000004a00000

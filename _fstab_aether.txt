@@ -1,0 +1,71 @@
+=== fstab.aether ===
+# fstab.aether — partition mount table for the AETHER Android partition.
+#
+# Consumed by Android init's first-stage mount. Copied to both
+# $TARGET_COPY_OUT_RAMDISK/fstab.aether and $TARGET_COPY_OUT_VENDOR/etc/fstab.aether
+# by BoardConfig.mk PRODUCT_COPY_FILES.
+#
+# Format: <source>   <mount_point>   <fs_type>   <mount_options>   <fs_mgr_flags>
+#
+# fs_mgr_flags:
+#   wait              — block first-stage init until the device appears
+#   slotselect        — A/B partition (boot_a / boot_b chosen at boot)
+#   avb               — AVB-verified (verifyatboot in older codebases)
+#   logical           — lives inside the dynamic super partition
+#   first_stage_mount — mounted by first-stage init before SELinux load
+#   formattable       — userdata can be reformatted on factory reset
+#   fileencryption=…  — FBE (file-based encryption) parameters
+#   reservedsize=…    — reserve free space for filesystem metadata
+
+# System partition (A/B + dynamic + AVB).
+system    /system    ext4    ro,barrier=1,discard    wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+
+# Vendor partition (A/B + dynamic + AVB).
+vendor    /vendor    ext4    ro,barrier=1,discard    wait,slotselect,avb=vbmeta_vendor,logical,first_stage_mount
+
+# Product partition (A/B + dynamic + AVB-extended via vbmeta_system).
+product   /product   ext4    ro,barrier=1,discard    wait,slotselect,avb,logical,first_stage_mount
+
+# Userdata partition — F2FS, encrypted, single-slot (no A/B).
+/dev/block/by-name/userdata   /data   f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier    latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+
+# Metadata partition — small partition used by vold for encryption keys.
+/dev/block/by-name/metadata   /metadata   ext4    noatime,nosuid,nodev,discard,sync    wait,formattable,first_stage_mount
+
+# Misc — boot control block (A/B slot state), read/write, no A/B suffix.
+/dev/block/by-name/misc       /misc       emmc    defaults    defaults
+=== top-level listing ===
+total 3128
+drwxr-xr-x 10 root root    4096 Jun 19 17:00 .
+drwxr-xr-x  3 root root    4096 Jun 19 17:00 ..
+drwxr-xr-x  2 root root    4096 Jan  1  1970 debug_ramdisk
+drwxr-xr-x  2 root root    4096 Jan  1  1970 dev
+-rw-r-----  1 root root    2106 Jan  1  1970 fstab.aether
+-rwxr-x---  1 root root 3156000 Jan  1  1970 init
+drwxr-xr-x  2 root root    4096 Jan  1  1970 metadata
+drwxr-xr-x  2 root root    4096 Jan  1  1970 mnt
+drwxr-xr-x  2 root root    4096 Jan  1  1970 proc
+drwxr-xr-x  2 root root    4096 Jan  1  1970 second_stage_resources
+drwxr-xr-x  2 root root    4096 Jan  1  1970 sys
+drwxr-xr-x  3 root root    4096 Jun 19 17:00 system
+=== build.prop (ramdisk) ===
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.bootimage.brand=AETHER
+ro.product.bootimage.device=aether_arm64
+ro.product.bootimage.manufacturer=AETHER
+ro.product.bootimage.model=AETHER X1
+ro.product.bootimage.name=aether_arm64
+ro.bootimage.build.date=Wed May 27 11:37:19 UTC 2026
+ro.bootimage.build.date.utc=1779881839
+ro.bootimage.build.fingerprint=AETHER/aether_arm64/aether_arm64:14/AD1A.240905.004/eng.root.20260527.113720:user/test-keys
+ro.bootimage.build.id=AD1A.240905.004
+ro.bootimage.build.tags=test-keys
+ro.bootimage.build.type=user
+ro.bootimage.build.version.incremental=eng.root.20260527.113720
+ro.bootimage.build.version.release=14
+ro.bootimage.build.version.release_or_codename=14
+ro.bootimage.build.version.sdk=34
+# end of file

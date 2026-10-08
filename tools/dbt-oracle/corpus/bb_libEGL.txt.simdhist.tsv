@@ -1,0 +1,7 @@
+mnemonic	count
+FP_int_cvt	24
+SIMD_CNT/NOT/RBIT	10
+SIMD_SADDLV/UADDLV	10
+FP_FMUL	2
+FCMP	2
+FP_FDIV	2

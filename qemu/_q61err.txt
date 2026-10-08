@@ -1,0 +1,3 @@
+WHPX: setting APIC emulation mode in the hypervisor
+Windows Hypervisor Platform accelerator is operational
+D:\qemu-old\qemu-system-x86_64.exe: unable to find CPU model 'host'

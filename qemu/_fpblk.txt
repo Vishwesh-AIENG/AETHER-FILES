@@ -1,0 +1,31 @@
+
+/tmp/fpblk.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	53147f49 	lsr	w9, w26, #20
+   4:	d2e7fe08 	mov	x8, #0x3ff0000000000000    	// #4607182418800017408
+   8:	b340cea8 	bfxil	x8, x21, #0, #52
+   c:	510ffd20 	sub	w0, w9, #0x3ff
+  10:	9e670100 	fmov	d0, x8
+  14:	1e7f1001 	fmov	d1, #-1.500000000000000000e+00
+  18:	f0fffb48 	adrp	x8, 0xfffffffffff6b000
+  1c:	1e620002 	scvtf	d2, w0
+  20:	f81d03ad 	stur	x13, [x29, #-48]
+  24:	1e612800 	fadd	d0, d0, d1
+  28:	fd410901 	ldr	d1, [x8, #528]
+  2c:	f0fffb48 	adrp	x8, 0xfffffffffff6b000
+  30:	1e610800 	fmul	d0, d0, d1
+  34:	fd40fd01 	ldr	d1, [x8, #504]
+  38:	f0fffb48 	adrp	x8, 0xfffffffffff6b000
+  3c:	fd410103 	ldr	d3, [x8, #512]
+  40:	1e612800 	fadd	d0, d0, d1
+  44:	1e630841 	fmul	d1, d2, d3
+  48:	1e602820 	fadd	d0, d1, d0
+  4c:	1e780008 	fcvtzs	w8, d0
+  50:	1e602008 	fcmp	d0, #0.0
+  54:	1e620101 	scvtf	d1, w8
+  58:	1a9f57e9 	cset	w9, mi	// mi = first
+  5c:	1e612000 	fcmp	d0, d1

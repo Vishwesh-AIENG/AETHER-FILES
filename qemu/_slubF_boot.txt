@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @1319s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+7777:[  598.816424][    T1] init: Forked subcontext for 'u:r:vendor_init:s0' with pid 62
+7780:[  598.945363][    T1] init: Subcontext received signal 11
+7784:[  599.064915][    T1] init: Subcontext did not have an associated service entry and will not be reaped
+7832:[  604.429779][    T1] init: starting service 'apexd-bootstrap'...
+7980:[  623.129597][    T1] init: ... started service 'apexd-bootstrap' has pid 63
+7991:[  623.941586][    T1] init: SVC_EXEC service 'apexd-bootstrap' pid 63 (uid 0 gid 1000+0 context default) started; waiting...
+7995:[  624.302120][    T1] init: Command 'exec_start apexd-bootstrap' action=early-init (/system/etc/init/hw/init.rc:76) took 24467ms and succeeded
+8345:[  668.266664][   T63] Kernel panic - not syncing: Oops: Fatal exception
+--- last iter ---
+[dbt] #0x000000000f4f0000

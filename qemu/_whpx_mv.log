@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @197s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4806:[  189.555113][    T1] init: InitFatalReboot: signal 6
+4848:[  194.362964][    T1] init:   #00 pc 00000000001ccdbc  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4849:[  194.418815][    T1] init:   #01 pc 000000000015c030  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4851:[  194.467071][    T1] init:   #02 pc 0000000000025ca0  /system/lib64/libbase.so (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4866:[  194.739455][   T55] init: Reboot ending, jumping to kernel
+4882:[  195.022164][    T1] init:   #03 pc 00000000000251a0  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+352) (BuildId: bc0db7056a88dd8c2b1183cafff1b719)
+4891:[  195.166633][    T1] init:   #04 pc 00000000001d857c  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+4892:[  195.214804][    T1] init:   #05 pc 0000000000188f9c  /system/bin/init (BuildId: e91963d48db96d9139aefa2d9fb564aa)
+--- last iter ---
+[dbt] #0x0000000004ba0000

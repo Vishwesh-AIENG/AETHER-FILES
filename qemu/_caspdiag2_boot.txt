@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+(clean exit — no watchdog intervention)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+4344:[  192.956841][    T1] init: [libfs_mgr] __mount(source=/dev/block/pmem1,target=/vendor,type=ext4)=0: Success
+4355:[  194.212905][    T1] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+5117:[  234.418729][    T1] init: [libfstab] Using Android DT directory /sys/firmware/devicetree/base/firmware/android/
+5132:[  236.572500][    T1] init: Skipping mount of system_ext, system is not dynamic.
+5133:[  236.593876][    T1] init: Skipping mount of product, system is not dynamic.
+5135:[  236.637140][    T1] init: Opening SELinux policy
+5147:[  238.173353][    T1] init: Loading SELinux policy
+6127:[  373.474857][    T1] init: init second stage started!
+--- last iter ---
+[dbt] #0x00000000092e0000

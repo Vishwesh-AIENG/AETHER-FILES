@@ -1,0 +1,15 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+WALL_TIMEOUT @910s — killed qemu
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+7033:[  506.957523][    T1] init: Added '/system/etc/init/hw/init.zygote64_32.rc' to import list
+7055:[  510.275112][    T1] init: Added '/system/etc/init/hw/init.boringssl.zygote64_32.rc' to import list
+7129:[  519.710931][    T1] init: Parsing file /init.environ.rc...
+7139:[  520.890707][    T1] init: Parsing file /system/etc/init/hw/init.usb.rc...
+7150:[  522.529192][    T1] init: Parsing file /init.aether.rc...
+7151:[  522.606590][    T1] init: Unable to read config file '/init.aether.rc': open() failed: No such file or directory
+7153:[  522.738515][    T1] init: Parsing file /vendor/etc/init/hw/init.aether.rc...
+7154:[  522.855080][    T1] init: Unable to read config file '/vendor/etc/init/hw/init.aether.rc': open() failed: No such file or directory
+--- last iter ---
+[dbt] #0x000000000c0e0000

@@ -1,0 +1,17 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @2078s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+[dbt] block UNSAFE -> inject undef at pc=0x0000007faa2ec1c8 iter=0x00000000181da733 cnt=0x0000000000000001
+[dbt] block UNSAFE -> inject undef at pc=0x0000007faa2ec1c8 iter=0x000000001893b502 cnt=0x0000000000000002
+--- init / panic / mount ---
+9658:[  861.119527][    T1] init: Untracked pid 70 did not have an associated service entry and will not be reaped
+9661:[  861.488551][    T1] init: starting service 'ueventd'...
+9855:[  881.019559][    T1] init: ... started service 'ueventd' has pid 71
+11081:[ 1033.369553][  T106] EXT4-fs (loop1): mounted filesystem without journal. Quota mode: none.
+11089:[ 1034.425468][  T105] EXT4-fs (loop0): mounted filesystem without journal. Quota mode: none.
+11228:[ 1051.020795][    T1] init: Service 'ueventd' (pid 71) received signal 11
+11229:[ 1051.084625][    T1] init: Sending signal 9 to service 'ueventd' (pid 71) process group...
+11521:[ 1083.159846][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004
+--- last iter ---
+[dbt] #0x0000000018950000

@@ -1,0 +1,47 @@
+
+/root/gki-src/out/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+ffffffc00831a8e0 <kmem_cache_alloc+0x2e0>:
+ffffffc00831a8e0:	f100001f 	cmp	x0, #0x0
+ffffffc00831a8e4:	0a1402d4 	and	w20, w22, w20
+ffffffc00831a8e8:	7a401824 	ccmp	w1, #0x0, #0x4, ne	// ne = any
+ffffffc00831a8ec:	54fff4a0 	b.eq	ffffffc00831a780 <kmem_cache_alloc+0x180>  // b.none
+ffffffc00831a8f0:	b9401e62 	ldr	w2, [x19, #28]
+ffffffc00831a8f4:	52800001 	mov	w1, #0x0                   	// #0
+ffffffc00831a8f8:	942e46f2 	bl	ffffffc008eac4c0 <__memset>
+ffffffc00831a8fc:	17ffffa1 	b	ffffffc00831a780 <kmem_cache_alloc+0x180>
+ffffffc00831a900:	f9800091 	prfm	pstl1strm, [x4]
+ffffffc00831a904:	c87f6c80 	ldxp	x0, x27, [x4]
+ffffffc00831a908:	ca050000 	eor	x0, x0, x5
+ffffffc00831a90c:	ca01037b 	eor	x27, x27, x1
+ffffffc00831a910:	aa1b001b 	orr	x27, x0, x27
+ffffffc00831a914:	b500007b 	cbnz	x27, ffffffc00831a920 <kmem_cache_alloc+0x320>
+ffffffc00831a918:	c8200c94 	stxp	w0, x20, x3, [x4]
+ffffffc00831a91c:	35ffff40 	cbnz	w0, ffffffc00831a904 <kmem_cache_alloc+0x304>
+ffffffc00831a920:	17ffff87 	b	ffffffc00831a73c <kmem_cache_alloc+0x13c>
+ffffffc00831a924:	b9400a60 	ldr	w0, [x19, #8]
+ffffffc00831a928:	d34822c1 	ubfx	x1, x22, #8, #1
+ffffffc00831a92c:	12152000 	and	w0, w0, #0xff800
+ffffffc00831a930:	720d6000 	ands	w0, w0, #0xfff80fff
+ffffffc00831a934:	1a9f1421 	csinc	w1, w1, wzr, ne	// ne = any
+ffffffc00831a938:	17ffffe8 	b	ffffffc00831a8d8 <kmem_cache_alloc+0x2d8>
+ffffffc00831a93c:	2a1a03e4 	mov	w4, w26
+ffffffc00831a940:	aa1903e3 	mov	x3, x25
+ffffffc00831a944:	2a1603e1 	mov	w1, w22
+ffffffc00831a948:	aa1303e0 	mov	x0, x19
+ffffffc00831a94c:	12800002 	mov	w2, #0xffffffff            	// #-1
+ffffffc00831a950:	97fffd18 	bl	ffffffc008319db0 <__slab_alloc.constprop.0>
+ffffffc00831a954:	f90033e0 	str	x0, [sp, #96]
+ffffffc00831a958:	d503201f 	nop
+ffffffc00831a95c:	17ffff84 	b	ffffffc00831a76c <kmem_cache_alloc+0x16c>
+ffffffc00831a960:	f9402bfb 	ldr	x27, [sp, #80]
+ffffffc00831a964:	d2800014 	mov	x20, #0x0                   	// #0
+ffffffc00831a968:	17ffff8e 	b	ffffffc00831a7a0 <kmem_cache_alloc+0x1a0>
+ffffffc00831a96c:	f9002bfb 	str	x27, [sp, #80]
+ffffffc00831a970:	942f44cc 	bl	ffffffc008eebca0 <__stack_chk_fail>
+ffffffc00831a974:	d503201f 	nop
+ffffffc00831a978:	d503201f 	nop
+ffffffc00831a97c:	d503201f 	nop

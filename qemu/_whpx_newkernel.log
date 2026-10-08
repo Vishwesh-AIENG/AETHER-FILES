@@ -1,0 +1,8 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @30s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+--- init / panic / mount ---
+1025:[    7.913429][    T1] Kernel panic - not syncing: Oops - BUG: Fatal exception
+--- last iter ---
+[dbt] #0x00000000008d0000

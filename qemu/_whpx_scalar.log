@@ -1,0 +1,9 @@
+=== GRIND BOOT DONE rc=0 ===
+--- watchdog verdict ---
+TERMINAL @167s (runner exits on its own)
+--- next gap (UD2 / TranslateFail) ---
+[dbt] TranslateFail pc=0x0000007fb84e00d8 word=0x000000000d408001 kind=0x0000000000000001 (1=decode 2=lift 3=short 4=empty) iter=0x0000000004717805
+--- init / panic / mount ---
+3494:[  145.909716][    T1] VFS: Mounted root (ext4 filesystem) readonly on device 259:0.
+--- last iter ---
+[dbt] #0x0000000004700000

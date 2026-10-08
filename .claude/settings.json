@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/_blobs/restore.sh\"",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}
